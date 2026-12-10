@@ -79,7 +79,7 @@ fun HomeGlassBar(
     val hostView = LocalView.current
     val surface = Color(MaterialColors.getColor(hostView, com.google.android.material.R.attr.colorSurface, android.graphics.Color.WHITE))
     val onSurface = Color(MaterialColors.getColor(hostView, com.google.android.material.R.attr.colorOnSurface, android.graphics.Color.BLACK))
-    val primary = Color(MaterialColors.getColor(hostView, com.google.android.material.R.attr.colorPrimary, android.graphics.Color.DKGRAY))
+    val primary = Color(MaterialColors.getColor(hostView, androidx.appcompat.R.attr.colorPrimary, android.graphics.Color.DKGRAY))
     val onPrimary = Color(MaterialColors.getColor(hostView, com.google.android.material.R.attr.colorOnPrimary, android.graphics.Color.WHITE))
 
     var selected by remember { mutableIntStateOf(pager.currentItem) }
