@@ -15,7 +15,6 @@
     <string name="intro_welcome_privacy">개인정보 보호. 데이터는 기기에만 저장됩니다.</string>
     <string name="intro_welcome_clean">광고도, 사용자 추적도 없습니다.</string>
     <string name="intro_welcome_foss">무료 오픈소스 앱입니다.</string>
-    <string name="intro_made_by">&lt;a href="https://mudlej.com"&gt;Mudlej&lt;/a&gt; 제작</string>
     <string name="intro_access_title">파일 접근 권한 허용</string>
     <string name="intro_access_find">사본을 만들지 않고 기기의 모든 PDF를 검색하고 열 수 있습니다.</string>
     <string name="intro_access_recent">원본이 기기에 있다면 공유한 앱이 접근 권한을 해제해도 최근 파일을 계속 열 수 있습니다.</string>

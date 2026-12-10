@@ -16,7 +16,6 @@
     <string name="intro_welcome_privacy">Özel. Verileriniz cihazınızda kalır.</string>
     <string name="intro_welcome_clean">Reklam yok. Takip yok.</string>
     <string name="intro_welcome_foss">Ücretsiz ve açık kaynak.</string>
-    <string name="intro_made_by"><![CDATA[<a href="https://mudlej.com">Mudlej</a> tarafından yapıldı]]></string>
     <string name="intro_access_title">Dosya erişimine izin ver</string>
     <string name="intro_access_find">Bu cihazdaki tüm PDF\'leri kopya oluşturmadan bulup açın</string>
     <string name="intro_access_recent">Paylaşan uygulama erişimi kaldırdığında Son sekmesindeki belgeleri açmaya devam edin, asıl dosya bu cihazdaysa</string>

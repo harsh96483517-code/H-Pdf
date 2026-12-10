@@ -16,7 +16,6 @@
     <string name="intro_welcome_privacy">خصوصی. داده‌های شما روی دستگاهتان می‌مانند.</string>
     <string name="intro_welcome_clean">بدون تبلیغ. بدون ردیابی.</string>
     <string name="intro_welcome_foss">رایگان و متن‌باز.</string>
-    <string name="intro_made_by"><![CDATA[ساخته شده توسط <a href="https://mudlej.com">Mudlej</a>]]></string>
     <string name="intro_access_title">اجازه دسترسی به پرونده‌ها</string>
     <string name="intro_access_find">همه PDFهای این دستگاه را بدون ساختن نسخه پیدا و باز کنید</string>
     <string name="intro_access_recent">حتی وقتی برنامه هم‌رسان دسترسی را لغو می‌کند، سندها را از بخش اخیر باز کنید، اگر فایل اصلی روی این دستگاه باشد</string>

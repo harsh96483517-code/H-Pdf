@@ -16,7 +16,6 @@
     <string name="intro_welcome_privacy">Privé. Je gegevens blijven op je apparaat.</string>
     <string name="intro_welcome_clean">Geen advertenties. Geen tracking.</string>
     <string name="intro_welcome_foss">Gratis en open source.</string>
-    <string name="intro_made_by"><![CDATA[Gemaakt door <a href="https://mudlej.com">Mudlej</a>]]></string>
     <string name="intro_access_title">Bestandstoegang toestaan</string>
     <string name="intro_access_find">Vind en open alle PDF\'s op dit apparaat zonder kopieën te maken</string>
     <string name="intro_access_recent">Blijf documenten in Recent openen wanneer de app die ze deelde de toegang intrekt, als het origineel op dit apparaat staat</string>

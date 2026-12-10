@@ -16,7 +16,6 @@
     <string name="intro_welcome_privacy">निजी। आपका डेटा आपके डिवाइस पर रहता है।</string>
     <string name="intro_welcome_clean">कोई विज्ञापन नहीं। कोई ट्रैकिंग नहीं।</string>
     <string name="intro_welcome_foss">निःशुल्क और ओपन सोर्स।</string>
-    <string name="intro_made_by"><![CDATA[<a href="https://mudlej.com">Mudlej</a> द्वारा निर्मित]]></string>
     <string name="intro_access_title">फ़ाइल एक्सेस की अनुमति दें</string>
     <string name="intro_access_find">बिना प्रतियां बनाए इस डिवाइस की सभी PDF ढूंढें और खोलें</string>
     <string name="intro_access_recent">साझा करने वाला ऐप एक्सेस वापस ले ले, तब भी हाल ही में के दस्तावेज़ खोलते रहें, अगर मूल फ़ाइल इस डिवाइस पर हो</string>

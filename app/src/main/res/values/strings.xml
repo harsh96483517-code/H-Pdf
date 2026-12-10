@@ -17,7 +17,7 @@
     <string name="intro_welcome_privacy">Private. Your data stay on your device.</string>
     <string name="intro_welcome_clean">No ads. No tracking.</string>
     <string name="intro_welcome_foss">Free and open source.</string>
-    <string name="intro_made_by"><![CDATA[Made by <a href="https://mudlej.com">Mudlej</a>]]></string>
+    <string name="intro_made_by">H PDF</string>
     <string name="intro_access_title">Allow file access</string>
     <string name="intro_access_find">Find and open every PDF on this device, without making copies</string>
     <string name="intro_access_recent">Keep documents in Recent working when the sharing app withdraws access, if the original is on this device</string>

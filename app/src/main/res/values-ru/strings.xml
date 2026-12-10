@@ -16,7 +16,6 @@
     <string name="intro_welcome_privacy">Конфиденциально. Ваши данные остаются на вашем устройстве.</string>
     <string name="intro_welcome_clean">Без рекламы. Без отслеживания.</string>
     <string name="intro_welcome_foss">Бесплатное приложение с открытым исходным кодом.</string>
-    <string name="intro_made_by"><![CDATA[Сделано <a href="https://mudlej.com">Mudlej</a>]]></string>
     <string name="intro_access_title">Разрешить доступ к файлам</string>
     <string name="intro_access_find">Находите и открывайте все PDF на этом устройстве без создания копий</string>
     <string name="intro_access_recent">Открывайте документы в разделе Недавние, даже если передавшее их приложение отзовёт доступ, если оригинал хранится на этом устройстве</string>

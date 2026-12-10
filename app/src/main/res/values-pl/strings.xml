@@ -16,7 +16,6 @@
     <string name="intro_welcome_privacy">Prywatnie. Twoje dane pozostają na Twoim urządzeniu.</string>
     <string name="intro_welcome_clean">Bez reklam. Bez śledzenia.</string>
     <string name="intro_welcome_foss">Darmowa i otwartoźródłowa.</string>
-    <string name="intro_made_by"><![CDATA[Stworzone przez <a href="https://mudlej.com">Mudlej</a>]]></string>
     <string name="intro_access_title">Zezwól na dostęp do plików</string>
     <string name="intro_access_find">Znajduj i otwieraj wszystkie pliki PDF na tym urządzeniu bez tworzenia kopii</string>
     <string name="intro_access_recent">Otwieraj dokumenty w Ostatnich nawet po cofnięciu dostępu przez aplikację, która je udostępniła, jeśli oryginał znajduje się na tym urządzeniu</string>

@@ -16,7 +16,6 @@
     <string name="intro_welcome_privacy">خاص. تبقى بياناتك على جهازك.</string>
     <string name="intro_welcome_clean">بلا إعلانات. بلا تتبع.</string>
     <string name="intro_welcome_foss">مجاني ومفتوح المصدر.</string>
-    <string name="intro_made_by"><![CDATA[بواسطة <a href="https://mudlej.com">Mudlej</a>]]></string>
     <string name="intro_access_title">السماح بالوصول إلى الملفات</string>
     <string name="intro_access_find">اعثر على كل ملفات PDF على هذا الجهاز وافتحها دون إنشاء نسخ</string>
     <string name="intro_access_recent">استمر في فتح المستندات في الأخيرة عندما يسحب التطبيق الذي شاركها إذن الوصول، إذا كان الملف الأصلي على هذا الجهاز</string>

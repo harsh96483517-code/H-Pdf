@@ -16,7 +16,6 @@
     <string name="intro_welcome_privacy">私密安全。您的数据保留在您的设备上。</string>
     <string name="intro_welcome_clean">无广告。无跟踪。</string>
     <string name="intro_welcome_foss">免费且开放源代码。</string>
-    <string name="intro_made_by"><![CDATA[由 <a href="https://mudlej.com">Mudlej</a> 制作]]></string>
     <string name="intro_access_title">允许访问文件</string>
     <string name="intro_access_find">查找并打开此设备上的所有 PDF，无需创建副本</string>
     <string name="intro_access_recent">即使分享文件的应用撤销访问权限，也能继续打开最近中的文档（原始文件须位于此设备上）</string>

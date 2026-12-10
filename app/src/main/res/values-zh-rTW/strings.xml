@@ -16,7 +16,6 @@
     <string name="intro_welcome_privacy">隱私安全。您的資料保留在您的裝置上。</string>
     <string name="intro_welcome_clean">沒有廣告。沒有追蹤。</string>
     <string name="intro_welcome_foss">免費且開放原始碼。</string>
-    <string name="intro_made_by"><![CDATA[由 <a href="https://mudlej.com">Mudlej</a> 製作]]></string>
     <string name="intro_access_title">允許檔案存取權限</string>
     <string name="intro_access_find">尋找並開啟此裝置上的所有 PDF，無需建立副本</string>
     <string name="intro_access_recent">即使分享檔案的應用程式撤銷存取權限，也能繼續開啟最近中的文件（原始檔案須位於此裝置上）</string>

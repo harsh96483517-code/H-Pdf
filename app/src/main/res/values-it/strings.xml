@@ -16,7 +16,6 @@
     <string name="intro_welcome_privacy">Privato. I tuoi dati restano sul tuo dispositivo.</string>
     <string name="intro_welcome_clean">Nessuna pubblicità. Nessun tracciamento.</string>
     <string name="intro_welcome_foss">Gratuito e open source.</string>
-    <string name="intro_made_by"><![CDATA[Realizzato da <a href="https://mudlej.com">Mudlej</a>]]></string>
     <string name="intro_access_title">Consenti l\'accesso ai file</string>
     <string name="intro_access_find">Trova e apri tutti i PDF su questo dispositivo senza creare copie</string>
     <string name="intro_access_recent">Continua ad aprire i documenti in Recenti quando l\'app che li ha condivisi revoca l\'accesso, se l\'originale si trova su questo dispositivo</string>

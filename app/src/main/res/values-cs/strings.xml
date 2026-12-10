@@ -16,7 +16,6 @@
     <string name="intro_welcome_privacy">Soukromí. Vaše data zůstávají ve vašem zařízení.</string>
     <string name="intro_welcome_clean">Bez reklam. Bez sledování.</string>
     <string name="intro_welcome_foss">Svobodný software s otevřeným zdrojovým kódem.</string>
-    <string name="intro_made_by"><![CDATA[Vytvořil <a href="https://mudlej.com">Mudlej</a>]]></string>
     <string name="intro_access_title">Povolte přístup k souborům</string>
     <string name="intro_access_find">Vyhledávejte a otevírejte všechny dokumenty PDF v zařízení bez vytváření kopií</string>
     <string name="intro_access_recent">Zachovejte přístup k dokumentům v části Nedávné i po odebrání přístupu sdílející aplikací, pokud je originál v tomto zařízení</string>

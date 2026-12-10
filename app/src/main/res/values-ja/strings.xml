@@ -15,7 +15,6 @@
     <string name="intro_welcome_privacy">プライバシーを重視。データは端末内に保存されます。</string>
     <string name="intro_welcome_clean">広告なし。追跡なし。</string>
     <string name="intro_welcome_foss">無料のオープンソースアプリです。</string>
-    <string name="intro_made_by"><![CDATA[開発者：<a href="https://mudlej.com">Mudlej</a>]]></string>
     <string name="intro_access_title">ファイルへのアクセスを許可</string>
     <string name="intro_access_find">コピーを作成せずに、この端末内のすべてのPDFを探して開けます</string>
     <string name="intro_access_recent">共有元のアプリがアクセスを取り消しても、最近のドキュメントを引き続き開けます（元のファイルがこのデバイスにある場合）</string>
