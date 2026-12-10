@@ -5,6 +5,9 @@ on:
   push:
     branches: [main]
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -37,7 +40,6 @@ jobs:
       - name: Build tools
         run: sudo apt-get update && sudo apt-get install -y cmake ninja-build git build-essential
 
-      # The first run builds PDFium from source (slow). Later runs reuse this cache.
       - name: Cache native libraries
         id: native-cache
         uses: actions/cache@v4
@@ -57,7 +59,23 @@ jobs:
           chmod +x gradlew
           ./gradlew :app:assembleDebug -Pandroid.injected.build.abi=arm64-v8a --no-daemon
 
+      - name: Show APK files
+        run: find . -name "*.apk" -not -path "*/node_modules/*"
+
+      - name: Rename APK
+        run: |
+          APK="$(find app/build/outputs -name '*.apk' | head -1)"
+          cp "$APK" HPDF.apk
+
       - uses: actions/upload-artifact@v4
         with:
           name: HPDF-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          path: HPDF.apk
+          if-no-files-found: error
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: H PDF build ${{ github.run_number }}
+          files: HPDF.apk
