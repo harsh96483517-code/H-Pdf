@@ -213,11 +213,11 @@ dependencies {
     implementation 'androidx.exifinterface:exifinterface:1.4.1'
 
     // Liquid glass (same library Artefact uses): Kyant0's Backdrop, on Jetpack Compose.
-    implementation 'io.github.kyant0:backdrop:2.0.1'
-    implementation 'androidx.compose.ui:ui:1.12.0'
-    implementation 'androidx.compose.foundation:foundation:1.12.0'
-    implementation 'androidx.compose.runtime:runtime:1.12.0'
-    implementation 'androidx.compose.animation:animation:1.12.0'
+    implementation 'io.github.kyant0:backdrop:1.0.6'
+    implementation 'androidx.compose.ui:ui:1.10.0'
+    implementation 'androidx.compose.foundation:foundation:1.10.0'
+    implementation 'androidx.compose.runtime:runtime:1.10.0'
+    implementation 'androidx.compose.animation:animation:1.10.0'
     implementation 'androidx.work:work-runtime-ktx:2.10.1'
 
     // Activity
