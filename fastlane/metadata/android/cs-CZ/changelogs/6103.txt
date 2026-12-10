@@ -1,0 +1,7 @@
+MJ PDF 3.2.2: rychlejší zvýraznění, plynulejší výběr a opravy:
+• Moje zvýraznění a Moje poznámky se otevřou hned
+• Úchytky výběru sledují prst bez zpoždění
+• Stránky plné zvýraznění scrollují plynule
+• Nové nastavení Odstranit okraje stránek vrátí stránky od okraje k okraji
+• Už žádné pády u PDF s vysokými stránkami či mnoha fonty
+• Korejština a nová ikona aplikace

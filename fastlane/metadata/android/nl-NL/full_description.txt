@@ -1,0 +1,55 @@
+<i>MJ PDF</i> is een snelle, eenvoudige maar krachtige en volledig gratis PDF-lezer. Hij combineert een krachtige lezer met een volledige bibliotheekbeheerder en respecteert je privacy.
+
+<b>Bibliotheek</b>
+
+* Startscherm met de tabbladen Recent, Bibliotheek en Mappen.
+* Verdergaan met lezen precies waar je gebleven was, met een uitgebreide leesgeschiedenis.
+* Organiseer met leesstatussen (te lezen, aan het lezen, voltooid en meer).
+* Blader door je apparaat als een bestandsbeheerder, ook door SD-kaarten.
+* Doorzoek elke PDF op je apparaat.
+* Sorteer op datum, grootte, pagina's of voortgang, en filter op boeken die niet begonnen zijn, met bladwijzer of met notities.
+* Zet een PDF op je startscherm.
+
+<b>Lezer</b>
+
+* Snel en soepel, met scherpe tekst en een donkere modus voor de app en de PDF zelf.
+* Ontwerp met Material 3 Expressive en kleurenthema's, ook de dynamische kleuren van je apparaat.
+* Echt volledig scherm met instelbare snelknoppen.
+* Markeer of onderstreep tekst, voeg notities en plaknotities toe en sla ze op in de PDF.
+* Teken handgeschreven handtekeningen en sla ze op in de PDF als scherpe vectorlijnen.
+* Vul PDF-formulieren in.
+* Selecteer tekst met acties voor kopiëren, delen, zoeken op internet, vertalen en een woordenboek.
+* Deel citaten als afbeeldingen, met de naam van het boek en een keuze uit thema's.
+* Tekstmodus: lees elke PDF als een e-book, met koppen, afbeeldingen, grafieken, lettertypen en thema's.
+* Dubbele pagina die pagina's paart als een opengeslagen boek.
+* Krachtig zoeken met live resultaten en volgende/vorige binnen de lezer.
+* Inhoudsopgave, eigen bladwijzers, ingesloten koppelingen en een navigatiegeschiedenis als in een browser.
+* Lezen van rechts naar links, marges verbergen, automatisch scrollen, helderheid regelen, zoom-vergrendeling.
+* Open PDF's met wachtwoord en online PDF's, deel ze, druk ze af en sla een kopie op.
+* Incognitomodus die niets opslaat over wat je leest.
+* Maak een back-up van je instellingen en leesvoortgang en herstel ze.
+
+<b>Machtigingen en privacy</b>
+
+Je PDF's en leesgegevens blijven op je apparaat. MJ PDF heeft geen advertenties of tracking van welke aard dan ook.
+
+Als de app vastloopt, kun je een technisch rapport sturen om het probleem te helpen opsporen. Het rapport bevat een stacktrace, de app-versie, het tijdstip van de crash, de pakketnaam, de Android-versie, het telefoonmodel, logcat en het beschikbare geheugen. Het bevat je PDF-documenten niet en wordt nooit zonder jouw toestemming verstuurd.
+
+De volgende machtigingen zijn nodig voor bepaalde functies:
+
+* Internet: PDF's openen via koppelingen en crashrapporten sturen, alleen als je het goedkeurt.
+* Opslag / toegang tot alle bestanden: PDF's vinden, openen, hernoemen, verwijderen en beheren op het apparaat en verwisselbare opslag.
+
+<b>Koppelingen</b>
+
+* Officiële pagina: https://mudlej.com/projects/mj-pdf
+* Broncode: https://gitlab.com/mudlej_android/mj_pdf_reader
+* Problemen en verzoeken: https://github.com/mudlej/mj_pdf/
+
+<b>Auteur</b>
+
+* MJ PDF is gemaakt door Mudlej (https://mudlej.com).
+
+<b>Licentie</b>
+
+MJ PDF gebruikt de GPLv3-licentie.

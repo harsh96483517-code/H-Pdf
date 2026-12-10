@@ -1,0 +1,9 @@
+MJ PDF 3.2.0: a new look and many of your requests:
+• Material 3 Expressive redesign, new icon and color themes
+• Text Mode can now show images, charts and headings
+• Notes anywhere, underline, and any highlight color
+• New ways to sort and filter the library
+• Sharper text, and dark mode no longer inverts photos by default
+• Save a copy, Add to Home Screen and Rename any PDF
+• A bottom bar, and links that land on the exact line
+• Japanese and Czech translations, and many improvements

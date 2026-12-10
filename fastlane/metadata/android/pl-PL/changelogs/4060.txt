@@ -1,0 +1,7 @@
+MJ PDF 3.2.1: Pełny ekran dla każdego pliku, nowsze wyżej i poprawki:
+• Pełny ekran pamięta obrót, powiększenie, blokady, Ukryj marginesy i Automatyczne przewijanie
+• Biblioteka: najnowsze pliki pierwsze
+• Ciemne strony widoczne na brzegach w ciemnych motywach
+• Skanowanie folderów znajduje każdy PDF
+• Klawiatura od razu w formularzach
+• Tłumaczenia w 16 językach

@@ -1,0 +1,7 @@
+MJ PDF 3.2.1: PDF başına Tam Ekran, önce yeniler ve düzeltmeler:
+• Tam Ekran her PDF'in döndürme, yakınlaştırma, kilit, Kenar boşluklarını gizle ve Otomatik Kaydırma ayarını hatırlar
+• Kitaplık önce en yeni PDF'leri listeler
+• Koyu sayfalar koyu temada kenar gösterir
+• Seçili klasörler taranınca tüm PDF'ler bulunur
+• Klavye form alanlarında hemen açılır
+• 16 dilde çeviri güncellemesi

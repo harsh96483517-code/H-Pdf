@@ -1,0 +1,62 @@
+name: Build H PDF APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Install SDK parts
+        run: |
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager "platforms;android-36" "build-tools;36.0.0" "ndk;28.2.13676358" "cmake;3.22.1"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Python deps
+        run: pip install requests cryptography
+
+      - name: Build tools
+        run: sudo apt-get update && sudo apt-get install -y cmake ninja-build git build-essential
+
+      # The first run builds PDFium from source (slow). Later runs reuse this cache.
+      - name: Cache native libraries
+        id: native-cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            PdfiumAndroid/src/main/jni/lib
+            build_dependencies/pdfium_source
+            build_dependencies/depot_tools
+          key: native-arm64-${{ hashFiles('build_dependencies/**/*.py', 'build_dependencies/patches/**', 'PdfiumAndroid/src/main/jni/**/*.cpp', 'PdfiumAndroid/src/main/jni/**/*.h') }}
+
+      - name: Build native libraries (arm64-v8a)
+        if: steps.native-cache.outputs.cache-hit != 'true'
+        env:
+          ANDROID_NDK: ${{ env.ANDROID_HOME }}/ndk/28.2.13676358
+        run: python3 build_dependencies.py --abi arm64-v8a
+
+      - name: Build debug APK
+        run: |
+          chmod +x gradlew
+          ./gradlew :app:assembleDebug -Pandroid.injected.build.abi=arm64-v8a --no-daemon
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HPDF-debug-apk
+          path: app/build/outputs/apk/debug/*.apk

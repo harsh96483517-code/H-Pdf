@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by Mudlej. License is GPLv3. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application>
+        <provider
+            android:name="com.gitlab.mudlej.MjPdfReader.suite.fixtures.StubTranslatorSwitch"
+            android:authorities="${applicationId}.stubtranslators"
+            android:exported="true" />
+        <activity
+            android:name="com.gitlab.mudlej.MjPdfReader.suite.fixtures.StubTranslatorActivity"
+            android:exported="false"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <activity-alias
+            android:name="com.gitlab.mudlej.MjPdfReader.suite.fixtures.StubTranslatorOne"
+            android:enabled="false"
+            android:exported="true"
+            android:label="Stub Translator One"
+            android:targetActivity="com.gitlab.mudlej.MjPdfReader.suite.fixtures.StubTranslatorActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.PROCESS_TEXT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name="com.gitlab.mudlej.MjPdfReader.suite.fixtures.StubTranslatorTwo"
+            android:enabled="false"
+            android:exported="true"
+            android:label="Stub Translator Two"
+            android:targetActivity="com.gitlab.mudlej.MjPdfReader.suite.fixtures.StubTranslatorActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.PROCESS_TEXT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity-alias>
+    </application>
+
+</manifest>

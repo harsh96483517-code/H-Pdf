@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by Mudlej. License is GPLv3. -->
+<resources>
+    <dimen name="home_overline_padding_top">18dp</dimen>
+    <dimen name="home_headline_padding_bottom">10dp</dimen>
+    <dimen name="home_tabs_height">76dp</dimen>
+    <dimen name="home_open_pdf_margin_bottom">108dp</dimen>
+    <dimen name="home_glass_bar_height">164dp</dimen>
+    <dimen name="home_page_bottom_inset">168dp</dimen>
+
+    <dimen name="home_chip_min_height">40dp</dimen>
+    <dimen name="home_chip_min_height_wide">44dp</dimen>
+    <dimen name="home_chip_gap_wide">3dp</dimen>
+
+    <dimen name="home_grid_cell_padding_bottom">14dp</dimen>
+    <dimen name="home_grid_cover_corner">18dp</dimen>
+    <dimen name="home_grid_options_width">36dp</dimen>
+    <dimen name="home_grid_options_height">44dp</dimen>
+    <dimen name="home_grid_options_offset_top">-8dp</dimen>
+    <dimen name="home_grid_options_offset_end">-8dp</dimen>
+    <dimen name="home_grid_progress_thickness">6dp</dimen>
+    <dimen name="home_progress_ring_badge">40dp</dimen>
+    <dimen name="home_progress_ring_size">34dp</dimen>
+    <dimen name="home_progress_ring_thickness">4dp</dimen>
+    <dimen name="home_progress_ring_text_size">10sp</dimen>
+
+    <dimen name="home_hero_min_height">132dp</dimen>
+    <dimen name="home_hero_cover_width">78dp</dimen>
+    <dimen name="home_hero_cover_height">104dp</dimen>
+    <dimen name="home_hero_title_size">18sp</dimen>
+    <dimen name="home_hero_progress_thickness">8dp</dimen>
+    <dimen name="home_hero_progress_corner">4dp</dimen>
+
+    <dimen name="home_list_cover_width">48dp</dimen>
+    <dimen name="home_list_cover_height">64dp</dimen>
+    <dimen name="home_list_row_padding_vertical">10dp</dimen>
+
+    <dimen name="home_options_cover_width">72dp</dimen>
+    <dimen name="home_options_cover_height">96dp</dimen>
+    <dimen name="home_options_progress_thickness">6dp</dimen>
+
+    <dimen name="home_menu_choice_min_height">60dp</dimen>
+    <dimen name="home_menu_tile_icon">40dp</dimen>
+    <dimen name="home_menu_tile_icon_padding">8dp</dimen>
+
+    <dimen name="home_empty_state_padding_top">48dp</dimen>
+    <dimen name="home_crumb_separator">18dp</dimen>
+    <dimen name="home_stat_row_min_height">40dp</dimen>
+</resources>

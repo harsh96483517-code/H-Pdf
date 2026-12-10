@@ -1,0 +1,36 @@
+diff --git a/BUILD.gn b/BUILD.gn
+index 6834a5e159e75f95067e0dfb3c2f1f37fa0831e3..ece66a2916fc4f99b93b974008864e0eb1d90528 100644
+--- a/BUILD.gn
++++ b/BUILD.gn
+@@ -133,7 +133,12 @@ config("pdfium_common_config") {
+ }
+ 
+ config("pdfium_implementation_config") {
+-  defines = [ "FPDF_IMPLEMENTATION" ]
++  # Export the public API from the standalone shared library without making
++  # all dependencies shared components.
++  defines = [
++    "FPDF_IMPLEMENTATION",
++    "COMPONENT_BUILD",
++  ]
+   visibility = [ ":pdfium_public_headers" ]
+ }
+ 
+@@ -229,12 +234,16 @@ group("pdfium_public_headers") {
+   ]
+ }
+ 
+-component("pdfium") {
++shared_library("pdfium") {
+   output_name = "pdfium"
+   libs = []
+   configs += [ ":pdfium_strict_config" ]
+   public_configs = [ ":pdfium_public_config" ]
+ 
++  if (is_android) {
++    configs -= [ "//build/config/android:hide_all_but_jni_onload" ]
++  }
++
+   deps = [
+     "constants",
+     "core/fpdfapi/page",

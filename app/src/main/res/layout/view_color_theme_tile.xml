@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by Mudlej. License is GPLv3. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Widget.App.Settings.ColorThemeScreen"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <View
+        style="@style/Widget.App.Settings.ColorThemeScreen.SearchBar"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/color_theme_bar_height" />
+
+    <LinearLayout
+        style="@style/Widget.App.Settings.ColorThemeScreen.Row"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <View
+            style="@style/Widget.App.Settings.ColorThemeScreen.ChipSelected"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/color_theme_chip_height"
+            android:layout_weight="4" />
+
+        <View
+            style="@style/Widget.App.Settings.ColorThemeScreen.Chip"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/color_theme_chip_height"
+            android:layout_weight="3" />
+
+        <View
+            style="@style/Widget.App.Settings.ColorThemeScreen.ChipTertiary"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/color_theme_chip_height"
+            android:layout_weight="3" />
+    </LinearLayout>
+
+    <LinearLayout
+        style="@style/Widget.App.Settings.ColorThemeScreen.Card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <View
+            style="@style/Widget.App.Settings.ColorThemeScreen.CardTile"
+            android:layout_width="@dimen/color_theme_card_tile"
+            android:layout_height="@dimen/color_theme_card_tile" />
+
+        <LinearLayout
+            style="@style/Widget.App.Settings.ColorThemeScreen.CardLines"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1">
+
+            <View
+                style="@style/Widget.App.Settings.ColorThemeScreen.LineStrong"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/color_theme_line_height" />
+
+            <View
+                style="@style/Widget.App.Settings.ColorThemeScreen.LineSoft"
+                android:layout_width="@dimen/color_theme_line_short"
+                android:layout_height="@dimen/color_theme_line_height" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <FrameLayout
+        style="@style/Widget.App.Settings.ColorThemeScreen.Row"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <View
+            style="@style/Widget.App.Settings.ColorThemeScreen.Tab"
+            android:layout_width="@dimen/color_theme_tab_width"
+            android:layout_height="@dimen/color_theme_chip_height" />
+
+        <View
+            style="@style/Widget.App.Settings.ColorThemeScreen.Fab"
+            android:layout_width="@dimen/color_theme_fab"
+            android:layout_height="@dimen/color_theme_fab" />
+    </FrameLayout>
+</LinearLayout>

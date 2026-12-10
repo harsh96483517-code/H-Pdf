@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by Mudlej. License is GPLv3. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Widget.App.ListScreen.Recycler" parent="">
+        <item name="android:background">?attr/colorSurface</item>
+        <item name="android:clipToPadding">false</item>
+        <item name="android:paddingStart">@dimen/screen_margin_card_list</item>
+        <item name="android:paddingEnd">@dimen/screen_margin_card_list</item>
+        <item name="android:paddingTop">@dimen/spacing_small</item>
+        <item name="android:paddingBottom">@dimen/section_gap</item>
+        <item name="android:scrollbars">vertical</item>
+        <item name="android:scrollbarStyle">outsideOverlay</item>
+        <item name="android:defaultFocusHighlightEnabled" tools:targetApi="o">false</item>
+    </style>
+
+    <style name="Widget.App.ListScreen.Progress" parent="Widget.App.LinearProgressIndicator">
+        <item name="android:layout_marginStart">@dimen/screen_margin</item>
+        <item name="android:layout_marginEnd">@dimen/screen_margin</item>
+        <item name="android:indeterminate">true</item>
+        <item name="android:visibility">gone</item>
+    </style>
+
+    <style name="Widget.App.ListScreen.Progress.Scan" parent="Widget.App.LinearProgressIndicator.Wavy">
+        <item name="android:layout_marginStart">@dimen/screen_margin</item>
+        <item name="android:layout_marginEnd">@dimen/screen_margin</item>
+        <item name="android:indeterminate">false</item>
+        <item name="android:visibility">gone</item>
+    </style>
+
+    <style name="Widget.App.ListScreen.Row" parent="Widget.App.ListGroup">
+        <item name="android:layout_marginBottom">@dimen/list_group_gap</item>
+    </style>
+
+    <style name="Widget.App.ListScreen.RowCard" parent="Widget.App.ListGroup.Row">
+        <item name="cardBackgroundColor">@color/list_group_row_background</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="contentPaddingLeft">@dimen/spacing_extra_small</item>
+        <item name="contentPaddingRight">@dimen/spacing_extra_small</item>
+        <item name="contentPaddingTop">@dimen/spacing_extra_small</item>
+        <item name="contentPaddingBottom">@dimen/spacing_extra_small</item>
+    </style>
+
+    <style name="Widget.App.ListScreen.RowContent" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">@dimen/touch_target</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:paddingStart">@dimen/spacing_medium</item>
+        <item name="android:paddingEnd">@dimen/spacing_medium</item>
+    </style>
+
+    <style name="Widget.App.ListScreen.RowContent.LeadingAction">
+        <item name="android:paddingStart">0dp</item>
+    </style>
+
+    <style name="Widget.App.ListScreen.RowContent.TrailingAction">
+        <item name="android:paddingEnd">0dp</item>
+    </style>
+
+    <style name="Widget.App.ListScreen.RowContent.Actions">
+        <item name="android:paddingStart">0dp</item>
+        <item name="android:paddingEnd">0dp</item>
+    </style>
+
+    <style name="Widget.App.ListScreen.Texts" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:paddingTop">@dimen/spacing_small</item>
+        <item name="android:paddingBottom">@dimen/spacing_small</item>
+    </style>
+
+    <style name="Widget.App.ListScreen.Texts.AfterTile">
+        <item name="android:layout_marginStart">@dimen/spacing_large</item>
+    </style>
+
+    <style name="Widget.App.ListScreen.Texts.AfterAction">
+        <item name="android:layout_marginStart">@dimen/spacing_extra_small</item>
+    </style>
+
+    <style name="Widget.App.ListScreen.Title" parent="Widget.App.RowTitle">
+        <item name="android:textColor">@color/list_row_title</item>
+        <item name="android:textAlignment">viewStart</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:breakStrategy">high_quality</item>
+        <item name="android:hyphenationFrequency">normal</item>
+    </style>
+
+    <style name="Widget.App.ListScreen.Supporting" parent="Widget.App.RowSupportingText">
+        <item name="android:layout_marginTop">@dimen/list_screen_line_gap</item>
+        <item name="android:textColor">@color/list_row_supporting</item>
+        <item name="android:textAlignment">viewStart</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <style name="Widget.App.ListScreen.Caption" parent="">
+        <item name="android:textAppearance">?attr/textAppearanceLabelMedium</item>
+        <item name="android:textColor">@color/list_row_supporting</item>
+        <item name="android:textAlignment">viewStart</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <style name="Widget.App.ListScreen.PagePill" parent="Widget.App.MetaPill.Page">
+        <item name="android:backgroundTint">@color/list_page_pill_background</item>
+        <item name="android:textColor">@color/list_page_pill_text</item>
+    </style>
+
+    <style name="Widget.App.ListScreen.PagePill.Trailing">
+        <item name="android:layout_marginStart">@dimen/spacing_medium</item>
+    </style>
+
+    <style name="Widget.App.ListScreen.PagePill.Action">
+        <item name="android:background">@drawable/bg_list_page_pill_target</item>
+        <item name="android:minHeight">@dimen/touch_target</item>
+        <item name="android:minWidth">@dimen/touch_target</item>
+        <item name="android:layout_marginStart">@dimen/spacing_small</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <style name="Widget.App.ListScreen.LabelPill" parent="Widget.App.MetaPill.Neutral">
+        <item name="android:ellipsize">end</item>
+        <item name="android:drawablePadding">@dimen/spacing_extra_small</item>
+        <item name="drawableTint">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <style name="Widget.App.ListScreen.RowAction" parent="Widget.App.IconButton">
+        <item name="iconTint">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <style name="Widget.App.ListScreen.ColorMarker" parent="">
+        <item name="android:layout_width">@dimen/list_screen_color_marker_size</item>
+        <item name="android:layout_height">@dimen/list_screen_color_marker_size</item>
+        <item name="android:background">@drawable/bg_list_color_dot</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+
+    <style name="Widget.App.ListScreen.PageTile" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">@dimen/list_screen_page_tile_size</item>
+        <item name="android:minWidth">@dimen/list_screen_page_tile_size</item>
+        <item name="android:paddingStart">@dimen/list_screen_page_tile_padding</item>
+        <item name="android:paddingEnd">@dimen/list_screen_page_tile_padding</item>
+        <item name="android:gravity">center</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:background">@drawable/bg_list_page_tile</item>
+        <item name="android:textAppearance">?attr/textAppearanceTitleMedium</item>
+        <item name="android:textColor">?attr/colorOnSecondaryContainer</item>
+        <item name="android:fontFeatureSettings">tnum</item>
+    </style>
+
+    <style name="Widget.App.ListScreen.NoteRow" parent="Widget.App.ListGroup">
+        <item name="android:layout_marginBottom">@dimen/card_gap</item>
+    </style>
+
+    <style name="Widget.App.ListScreen.NoteCard" parent="Widget.App.ListScreen.RowCard">
+        <item name="shapeAppearance">@style/ShapeAppearance.App.Row</item>
+        <item name="contentPaddingLeft">@dimen/spacing_extra_small</item>
+        <item name="contentPaddingRight">@dimen/spacing_extra_small</item>
+        <item name="contentPaddingTop">@dimen/spacing_extra_small</item>
+        <item name="contentPaddingBottom">@dimen/card_padding</item>
+    </style>
+
+    <style name="Widget.App.ListScreen.ColorChip" parent="Widget.App.Chip.Filter">
+        <item name="chipIcon">@drawable/bg_list_color_dot</item>
+        <item name="chipIconSize">@dimen/icon_size_small</item>
+        <item name="chipIconVisible">true</item>
+    </style>
+
+    <style name="Widget.App.ListScreen.State" parent="Widget.App.EmptyState">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_gravity">center</item>
+    </style>
+
+    <style name="Widget.App.ListScreen.State.Message" parent="Widget.App.EmptyState.Body">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textAlignment">center</item>
+        <item name="android:lineSpacingExtra">@dimen/spacing_extra_small</item>
+    </style>
+
+    <style name="TextAppearance.App.ListScreen.TableOfContents.Chapter" parent="TextAppearance.App.TitleMedium">
+        <item name="android:textColor">@color/list_row_title</item>
+    </style>
+
+    <style name="TextAppearance.App.ListScreen.TableOfContents.Section" parent="TextAppearance.App.BodyLarge">
+        <item name="android:textColor">@color/list_row_title</item>
+    </style>
+
+    <style name="TextAppearance.App.ListScreen.TableOfContents.Subsection" parent="TextAppearance.App.BodyMedium">
+        <item name="android:textColor">@color/list_row_title</item>
+    </style>
+
+    <style name="TextAppearance.App.ListScreen.Quote" parent="TextAppearance.App.BodyLarge">
+        <item name="android:fontFamily">serif</item>
+        <item name="fontFamily">serif</item>
+        <item name="android:textColor">@color/list_row_title</item>
+    </style>
+
+    <style name="TextAppearance.App.ListScreen.Note" parent="TextAppearance.App.BodyLarge">
+        <item name="android:textColor">@color/list_row_title</item>
+    </style>
+
+    <style name="TextAppearance.App.ListScreen.Quote.Supporting" parent="TextAppearance.App.BodyMedium">
+        <item name="android:fontFamily">serif</item>
+        <item name="fontFamily">serif</item>
+        <item name="android:textStyle">italic</item>
+        <item name="android:textColor">@color/list_row_supporting</item>
+    </style>
+
+    <style name="TextAppearance.App.ListScreen.Note.Supporting" parent="TextAppearance.App.BodyMedium">
+        <item name="android:textColor">@color/list_row_supporting</item>
+    </style>
+</resources>

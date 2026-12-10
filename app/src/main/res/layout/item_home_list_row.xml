@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by Mudlej. License is GPLv3. -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/listCard"
+    style="@style/Widget.App.Home.BookRow"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/card_gap_dense"
+    android:checkable="true"
+    android:clickable="true"
+    android:focusable="true">
+
+    <LinearLayout style="@style/Widget.App.Home.BookRow.Content">
+
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.App.Card.Cover"
+            android:layout_width="@dimen/home_list_cover_width"
+            android:layout_height="@dimen/home_list_cover_height">
+
+            <ImageView
+                android:id="@+id/cover"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/cover_placeholder"
+                android:contentDescription="@string/home_cover_description"
+                android:scaleType="centerCrop" />
+        </com.google.android.material.card.MaterialCardView>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/spacing_large"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <com.gitlab.mudlej.MjPdfReader.ui.home.FilenameTextView
+                android:id="@+id/title"
+                android:textAlignment="viewStart"
+                style="@style/Widget.App.RowTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="2"
+                tools:text="Title of the PDF File" />
+
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/metaBadges"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_small"
+                android:visibility="gone"
+                app:chipSpacingHorizontal="@dimen/card_gap_dense"
+                app:chipSpacingVertical="@dimen/spacing_extra_small"
+                tools:visibility="visible" />
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/optionsButton"
+            style="@style/Widget.App.Home.OptionsButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/spacing_extra_small"
+            android:contentDescription="@string/home_menu_title" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

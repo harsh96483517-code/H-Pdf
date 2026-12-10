@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by Mudlej. License is GPLv3. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true">
+        <layer-list>
+            <item
+                android:end="@dimen/page_grid_thumb_inset_end"
+                android:start="@dimen/page_grid_thumb_inset_start">
+                <shape android:shape="rectangle">
+                    <corners android:radius="@dimen/corner_full" />
+                    <solid android:color="?attr/colorPrimary" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+    <item>
+        <layer-list>
+            <item
+                android:end="@dimen/page_grid_thumb_inset_end"
+                android:start="@dimen/page_grid_thumb_inset_start">
+                <shape android:shape="rectangle">
+                    <corners android:radius="@dimen/corner_full" />
+                    <solid android:color="?attr/colorOutline" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+</selector>

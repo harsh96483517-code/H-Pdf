@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by Mudlej. License is GPLv3. -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Widget.App.Settings.ReadingModeTile"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        style="@style/Widget.App.Settings.ReadingModeTileContent"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <com.gitlab.mudlej.MjPdfReader.ui.settings.ReadingModePreviewView
+            android:id="@+id/readingModePreview"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/reading_mode_preview_height"
+            android:importantForAccessibility="no" />
+
+        <TextView
+            android:id="@+id/readingModeLabel"
+            style="@style/Widget.App.Settings.ReadingModeLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <TextView
+            android:id="@+id/readingModeSummary"
+            style="@style/Widget.App.Settings.ReadingModeSummary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

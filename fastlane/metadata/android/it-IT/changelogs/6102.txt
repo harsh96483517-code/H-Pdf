@@ -1,0 +1,7 @@
+MJ PDF 3.2.2: evidenziazioni più veloci, selezione più fluida e correzioni:
+• Le mie evidenziazioni e Le mie note si aprono subito
+• Le maniglie di selezione seguono il dito senza ritardi
+• Le pagine piene di evidenziazioni scorrono fluide
+• Rimuovi i bordi della pagina, una nuova impostazione, riporta le pagine a schermo intero
+• Niente più arresti anomali con PDF con pagine molto alte o molti caratteri
+• Coreano e una nuova icona dell'app

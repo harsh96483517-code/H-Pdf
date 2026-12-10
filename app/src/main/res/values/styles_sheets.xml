@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by Mudlej. License is GPLv3. -->
+<resources>
+    <style name="ThemeOverlay.App.BottomSheetDialog" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/Widget.App.BottomSheet.Modal</item>
+    </style>
+
+    <style name="Widget.App.BottomSheet.Modal" parent="Widget.Material3.BottomSheet.Modal" />
+
+    <style name="Widget.App.BottomSheet.DragHandle" parent="Widget.Material3.BottomSheet.DragHandle" />
+
+    <style name="Widget.App.SheetTitle" parent="">
+        <item name="android:textAppearance">@style/TextAppearance.App.SheetTitle</item>
+        <item name="android:paddingStart">@dimen/spacing_extra_large</item>
+        <item name="android:paddingEnd">@dimen/spacing_extra_large</item>
+        <item name="android:paddingBottom">@dimen/spacing_large</item>
+    </style>
+</resources>

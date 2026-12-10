@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by Mudlej. License is GPLv3. -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/heroInnerCard"
+    style="@style/Widget.App.Home.HeroCard"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:checkable="true"
+    android:clickable="true"
+    android:focusable="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:minHeight="@dimen/home_hero_min_height"
+        android:orientation="horizontal"
+        android:padding="@dimen/spacing_medium">
+
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.App.Home.HeroCover"
+            android:layout_width="@dimen/home_hero_cover_width"
+            android:layout_height="@dimen/home_hero_cover_height">
+
+            <ImageView
+                android:id="@+id/cover"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/cover_placeholder"
+                android:contentDescription="@string/home_cover_description"
+                android:scaleType="centerCrop" />
+        </com.google.android.material.card.MaterialCardView>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/spacing_large"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/title"
+                android:textAlignment="viewStart"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="2"
+                android:textAppearance="@style/TextAppearance.App.Home.HeroTitle"
+                android:textColor="?attr/colorOnSurface"
+                tools:text="Title of the PDF File" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_small"
+                android:orientation="horizontal">
+
+                <include
+                    android:id="@+id/progressLabel"
+                    layout="@layout/home_meta_badge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+
+                <include
+                    android:id="@+id/pageCountLabel"
+                    layout="@layout/home_meta_badge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/card_gap_dense" />
+
+                <include
+                    android:id="@+id/lastOpenedLabel"
+                    layout="@layout/home_meta_badge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/card_gap_dense" />
+            </LinearLayout>
+
+            <com.google.android.material.progressindicator.LinearProgressIndicator
+                android:id="@+id/progress"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_medium"
+                app:indicatorTrackGapSize="0dp"
+                app:trackColor="?attr/colorSurfaceContainerHighest"
+                app:trackCornerRadius="@dimen/home_hero_progress_corner"
+                app:trackStopIndicatorSize="0dp"
+                app:trackThickness="@dimen/home_hero_progress_thickness"
+                tools:progress="42" />
+        </LinearLayout>
+
+        <ImageView
+            android:layout_width="@dimen/touch_target"
+            android:layout_height="@dimen/touch_target"
+            android:layout_marginStart="@dimen/spacing_medium"
+            android:background="@drawable/bg_icon_medallion"
+            android:importantForAccessibility="no"
+            android:padding="@dimen/icon_tile_padding"
+            android:src="@drawable/ic_play_arrow"
+            app:tint="?attr/colorOnSecondaryContainer" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

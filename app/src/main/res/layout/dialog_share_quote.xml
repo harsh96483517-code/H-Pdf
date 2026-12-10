@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by Mudlej. License is GPLv3. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        style="@style/Widget.App.Annotation.DialogBody"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.App.Annotation.QuotePreviewFrame"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content">
+
+            <ImageView
+                android:id="@+id/sharePreview"
+                style="@style/Widget.App.Annotation.QuotePreview"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:contentDescription="@string/share_quote" />
+        </com.google.android.material.card.MaterialCardView>
+
+        <TextView
+            android:id="@+id/shortenedNotice"
+            style="@style/Widget.App.Annotation.QuoteNotice"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/share_quote_shortened"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/customizeHeader"
+            style="@style/Widget.App.Annotation.QuoteCustomizeHeader"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <TextView
+                style="@style/Widget.App.RowTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/customize" />
+
+            <ImageView
+                android:id="@+id/customizeChevron"
+                android:layout_width="@dimen/icon_size"
+                android:layout_height="@dimen/icon_size"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_small_arrow_down"
+                app:tint="?attr/colorOnSurfaceVariant" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/customizeSection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.App.Annotation.QuoteField"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/share_quote_book_name">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/bookNameInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="text"
+                    android:maxLines="1" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.App.Annotation.QuoteField"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/share_quote_author">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/authorInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textPersonName"
+                    android:maxLines="1" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <LinearLayout
+                style="@style/Widget.App.Annotation.QuoteThemeRow.First"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/themeLight"
+                    style="@style/Widget.App.Annotation.QuoteThemeChip"
+                    android:checked="true"
+                    android:text="@string/light" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/themeDark"
+                    style="@style/Widget.App.Annotation.QuoteThemeChip"
+                    android:text="@string/dark" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/themeSepia"
+                    style="@style/Widget.App.Annotation.QuoteThemeChip.RowEnd"
+                    android:text="@string/sepia" />
+            </LinearLayout>
+
+            <LinearLayout
+                style="@style/Widget.App.Annotation.QuoteThemeRow"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/themeRose"
+                    style="@style/Widget.App.Annotation.QuoteThemeChip"
+                    android:text="@string/theme_rose" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/themeLavender"
+                    style="@style/Widget.App.Annotation.QuoteThemeChip"
+                    android:text="@string/theme_lavender" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/themeMint"
+                    style="@style/Widget.App.Annotation.QuoteThemeChip.RowEnd"
+                    android:text="@string/theme_mint" />
+            </LinearLayout>
+
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/madeBySwitch"
+                style="@style/Widget.App.Annotation.QuoteSwitch"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:text="@string/share_quote_show_made_by" />
+
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/reflowSwitch"
+                style="@style/Widget.App.Annotation.QuoteSwitch"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/share_quote_reflow" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

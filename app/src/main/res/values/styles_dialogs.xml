@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by Mudlej. License is GPLv3. -->
+<resources>
+    <style name="ThemeOverlay.App.MaterialAlertDialog" parent="ThemeOverlay.Material3Expressive.MaterialAlertDialog">
+        <item name="alertDialogStyle">@style/MaterialAlertDialog.App</item>
+        <item name="materialAlertDialogTitleTextStyle">@style/MaterialAlertDialog.App.Title.Text</item>
+        <item name="materialAlertDialogBodyTextStyle">@style/MaterialAlertDialog.App.Body.Text</item>
+        <item name="buttonBarPositiveButtonStyle">@style/Widget.App.Button.Dialog.Main</item>
+        <item name="buttonBarNegativeButtonStyle">@style/Widget.App.Button.Dialog</item>
+        <item name="buttonBarNeutralButtonStyle">@style/Widget.App.Button.Dialog</item>
+    </style>
+
+    <style name="ThemeOverlay.App.MaterialAlertDialog.Compact">
+        <item name="windowFixedWidthMajor">@dimen/dialog_compact_width</item>
+        <item name="windowFixedWidthMinor">@dimen/dialog_compact_width</item>
+    </style>
+
+    <style name="ThemeOverlay.App.MaterialAlertDialog.Destructive">
+        <item name="buttonBarPositiveButtonStyle">@style/Widget.App.Button.Dialog.Main.Destructive</item>
+    </style>
+
+    <style name="ThemeOverlay.App.MaterialAlertDialog.NegativeMain">
+        <item name="buttonBarPositiveButtonStyle">@style/Widget.App.Button.Dialog</item>
+        <item name="buttonBarNegativeButtonStyle">@style/Widget.App.Button.Dialog.Main</item>
+    </style>
+
+    <style name="ThemeOverlay.App.MaterialAlertDialog.DestructiveNeutral">
+        <item name="buttonBarNeutralButtonStyle">@style/Widget.App.Button.Dialog.Destructive</item>
+    </style>
+
+    <style name="MaterialAlertDialog.App" parent="MaterialAlertDialog.Material3Expressive">
+        <item name="android:layout">@layout/dialog_alert</item>
+        <item name="singleChoiceItemLayout">@layout/item_dialog_single_choice</item>
+        <item name="multiChoiceItemLayout">@layout/item_dialog_multi_choice</item>
+        <item name="listLayout">@layout/dialog_choice_list</item>
+    </style>
+
+    <style name="ThemeOverlay.App.DialogChoiceList" parent="">
+        <item name="android:colorForeground">@android:color/transparent</item>
+    </style>
+
+    <style name="Widget.App.DialogChoiceList" parent="">
+        <item name="android:paddingStart">@dimen/spacing_extra_small</item>
+        <item name="android:paddingEnd">@dimen/spacing_extra_small</item>
+        <item name="android:clipToPadding">false</item>
+        <item name="android:scrollbarStyle">insideOverlay</item>
+        <item name="android:scrollIndicators">none</item>
+        <item name="android:overScrollMode">ifContentScrolls</item>
+    </style>
+
+    <style name="Widget.App.DialogChoice" parent="">
+        <item name="android:background">@drawable/bg_dialog_choice</item>
+        <item name="android:minHeight">@dimen/row_min_height</item>
+        <item name="android:gravity">start|center_vertical</item>
+        <item name="android:paddingLeft">@dimen/dialog_choice_padding_start</item>
+        <item name="android:paddingRight">@dimen/dialog_choice_padding_start</item>
+        <item name="android:paddingStart">@dimen/dialog_choice_padding_start</item>
+        <item name="android:paddingEnd">@dimen/dialog_choice_padding_start</item>
+        <item name="android:paddingTop">@dimen/spacing_medium</item>
+        <item name="android:paddingBottom">@dimen/spacing_medium</item>
+        <item name="android:drawablePadding">@dimen/spacing_medium</item>
+        <item name="android:textAlignment">viewStart</item>
+        <item name="android:textAppearance">?attr/textAppearanceBodyLarge</item>
+        <item name="android:textColor">@color/dialog_choice_text</item>
+    </style>
+
+    <style name="Widget.App.DialogChoice.Single">
+        <item name="android:drawableLeft">?android:attr/listChoiceIndicatorSingle</item>
+        <item name="android:drawableStart">?android:attr/listChoiceIndicatorSingle</item>
+    </style>
+
+    <style name="Widget.App.DialogChoice.Multiple">
+        <item name="android:drawableLeft">?android:attr/listChoiceIndicatorMultiple</item>
+        <item name="android:drawableStart">?android:attr/listChoiceIndicatorMultiple</item>
+    </style>
+
+    <style name="Widget.App.DialogChoice.Radio" parent="Widget.App.DialogChoice.Single">
+        <item name="android:button">@null</item>
+        <item name="buttonCompat">@null</item>
+    </style>
+
+    <style name="MaterialAlertDialog.App.Title.Text" parent="MaterialAlertDialog.Material3Expressive.Title.Text">
+        <item name="android:textAppearance">@style/TextAppearance.App.HeadlineSmall</item>
+    </style>
+
+    <style name="MaterialAlertDialog.App.Body.Text" parent="MaterialAlertDialog.Material3.Body.Text">
+        <item name="android:textAppearance">?attr/textAppearanceBodyMedium</item>
+    </style>
+
+    <style name="Widget.App.Button.Dialog" parent="Widget.Material3.Button.TextButton.Dialog" />
+
+    <style name="Widget.App.Button.Dialog.Main" parent="Widget.Material3.Button">
+        <item name="android:layout_marginStart">@dimen/dialog_button_gap</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:paddingLeft">@dimen/dialog_button_padding_horizontal</item>
+        <item name="android:paddingRight">@dimen/dialog_button_padding_horizontal</item>
+    </style>
+
+    <style name="Widget.App.Button.Dialog.Destructive">
+        <item name="android:textColor">?attr/colorError</item>
+        <item name="rippleColor">?attr/colorErrorContainer</item>
+    </style>
+
+    <style name="Widget.App.Button.Dialog.Main.Destructive">
+        <item name="backgroundTint">@color/button_destructive_background</item>
+        <item name="android:textColor">@color/button_destructive_content</item>
+        <item name="rippleColor">?attr/colorOnError</item>
+    </style>
+
+    <style name="ThemeOverlay.App.MaterialTimePicker" parent="ThemeOverlay.Material3.MaterialTimePicker">
+        <item name="colorTertiaryContainer">?attr/colorSecondaryContainer</item>
+        <item name="colorOnTertiaryContainer">?attr/colorOnSecondaryContainer</item>
+    </style>
+</resources>

@@ -1,0 +1,9 @@
+MJ PDF 3.2.0: um novo visual e muitos pedidos seus:
+• Visual Material 3 Expressive, novo ícone e temas de cores
+• Modo texto agora mostra imagens, gráficos e títulos
+• Notas em qualquer lugar, sublinhado e cor de destaque
+• Novas formas de ordenar e filtrar a biblioteca
+• Texto mais nítido e o modo escuro não inverte fotos
+• Salvar uma cópia, Adicionar à tela inicial e Renomear PDFs
+• Uma barra inferior, e links que vão direto à linha exata
+• Traduções em japonês e tcheco, e muitas melhorias

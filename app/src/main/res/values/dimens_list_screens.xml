@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by Mudlej. License is GPLv3. -->
+<resources>
+    <dimen name="list_screen_line_gap">2dp</dimen>
+    <dimen name="list_screen_color_marker_size">10dp</dimen>
+    <dimen name="list_screen_page_tile_size">48dp</dimen>
+    <dimen name="list_screen_page_tile_padding">8dp</dimen>
+    <dimen name="list_screen_note_text_end">12dp</dimen>
+    <dimen name="list_screen_quote_bar_width">4dp</dimen>
+    <dimen name="list_screen_quote_corner">12dp</dimen>
+    <dimen name="list_screen_quote_bar_inset">10dp</dimen>
+    <dimen name="list_screen_quote_padding_start">24dp</dimen>
+    <dimen name="list_screen_quote_padding">10dp</dimen>
+    <dimen name="list_screen_group_gap">@dimen/spacing_medium</dimen>
+    <dimen name="list_screen_guide_start">28dp</dimen>
+    <dimen name="list_screen_pill_target_inset">12dp</dimen>
+</resources>

@@ -1,0 +1,7 @@
+MJ PDF 3.2.2: resaltados más rápidos, selección más fluida y correcciones:
+• Mis Resaltados y Mis Notas se abren al instante
+• Los tiradores de selección siguen el dedo sin retardo
+• Las páginas llenas de resaltados se desplazan con fluidez
+• Quitar Bordes de Página, un nuevo ajuste, devuelve las páginas de lado a lado
+• Sin cierres inesperados con PDF de páginas muy altas o muchas fuentes
+• Coreano y un nuevo icono de aplicación

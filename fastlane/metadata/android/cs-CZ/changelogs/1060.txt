@@ -1,0 +1,7 @@
+MJ PDF 3.2.1: Celá obrazovka pro každé PDF, nejnovější první, opravy:
+• Celá obrazovka si pamatuje otočení, přiblížení, uzamčení, Skrýt okraje a Automatické posouvání u každého PDF
+• Knihovna řadí nejnovější PDF první
+• Tmavé stránky mají v tmavých tématech okraje
+• Prohledání zvolených složek najde všechna PDF
+• Klávesnice se ve formulářích otevře hned
+• Překlady v 16 jazycích aktualizovány

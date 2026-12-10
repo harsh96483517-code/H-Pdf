@@ -1,0 +1,55 @@
+<i>MJ PDF</i> je rychlá, jednoduchá, přesto výkonná a zcela zdarma dostupná čtečka PDF. Spojuje výkonnou čtečku s kompletním správcem knihovny a respektuje vaše soukromí.
+
+<b>Knihovna</b>
+
+* Domovská obrazovka s kartami Nedávné, Knihovna a Složky.
+* Pokračovat ve čtení přesně tam, kde jste skončili, s podrobnou historií čtení.
+* Uspořádání pomocí stavů čtení (ke čtení, čtení, dokončeno a další).
+* Procházejte zařízení jako ve správci souborů, včetně karet SD.
+* Prohledávejte všechny dokumenty PDF v zařízení.
+* Řaďte podle data, velikosti, počtu stránek nebo postupu a filtrujte nezačaté knihy, knihy se záložkou nebo s poznámkami.
+* Připněte dokument PDF na plochu.
+
+<b>Čtečka</b>
+
+* Rychlá a plynulá, s ostrým textem a tmavým režimem pro aplikaci i samotné PDF.
+* Design Material 3 Expressive s barevnými motivy, včetně dynamických barev zařízení.
+* Skutečně celá obrazovka s nastavitelnými zástupnými tlačítky.
+* Zvýrazňujte nebo podtrhávejte text, přidávejte poznámky a vkládejte je do PDF.
+* Kreslete ručně psané podpisy a ukládejte je do PDF jako ostré vektorové tahy.
+* Vyplňujte formuláře PDF.
+* Vyberte text s akcemi kopírování, sdílení, hledání na webu, překladu a slovníku.
+* Sdílejte citáty jako obrázky s názvem knihy a volbou motivu.
+* Textový režim: čtěte jakékoli PDF jako e-knihu, s nadpisy, obrázky, grafy, písmy a motivy.
+* Režim Dvě stránky, který páruje stránky jako rozevřenou knihu.
+* Výkonné hledání s živými výsledky a pohybem na další a předchozí přímo ve čtečce.
+* Obsah, uživatelské záložky, vložené odkazy a historie pohybu jako v prohlížeči.
+* Čtení zprava doleva, skrytí okrajů, automatické posouvání, ovládání jasu, uzamčení přiblížení.
+* Otevírejte dokumenty PDF chráněné heslem i online, sdílejte je, tiskněte a ukládejte kopii.
+* Režim inkognito, který o tom, co čtete, nic neukládá.
+* Zálohování a obnovení nastavení a postupu čtení.
+
+<b>Oprávnění a soukromí</b>
+
+Vaše PDF a data o čtení zůstávají ve vašem zařízení. MJ PDF neobsahuje žádné reklamy ani žádné sledování.
+
+Pokud aplikace spadne, můžete odeslat technický záznam, který pomůže problém zjistit. Záznam obsahuje výpis volání, verzi aplikace, čas pádu, název balíčku, verzi systému Android, model telefonu, logcat a dostupnou paměť. Neobsahuje vaše dokumenty PDF a nikdy se neodešle bez vašeho schválení.
+
+Pro poskytování určitých funkcí jsou nutná tato oprávnění:
+
+* Internet: otevírání PDF z odkazů a odesílání záznamů o pádu pouze s vaším schválením.
+* Úložiště / přístup ke všem souborům: vyhledávání, otevírání, přejmenování, mazání a správa PDF v zařízení i na odnímatelném úložišti.
+
+<b>Odkazy</b>
+
+* Oficiální stránka: https://mudlej.com/projects/mj-pdf
+* Zdrojový kód: https://gitlab.com/mudlej_android/mj_pdf_reader
+* Hlášení problémů a žádosti: https://github.com/mudlej/mj_pdf/
+
+<b>Autor</b>
+
+* MJ PDF vytvořil Mudlej (https://mudlej.com).
+
+<b>Licence</b>
+
+MJ PDF používá licenci GPLv3.

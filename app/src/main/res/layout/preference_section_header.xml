@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by Mudlej. License is GPLv3. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingStart="@dimen/card_padding"
+    android:paddingTop="@dimen/section_gap"
+    android:paddingEnd="@dimen/card_padding"
+    android:paddingBottom="@dimen/spacing_small">
+
+    <TextView
+        android:id="@android:id/title"
+        style="@style/Widget.App.SectionLabel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+</FrameLayout>

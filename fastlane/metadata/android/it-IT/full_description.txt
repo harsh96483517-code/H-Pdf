@@ -1,0 +1,55 @@
+<i>MJ PDF</i> è un lettore PDF veloce, semplice ma potente e del tutto gratuito. Unisce un lettore potente a un gestore completo della libreria, e rispetta la tua privacy.
+
+<b>Libreria</b>
+
+* Schermata iniziale con le schede Recenti, Libreria e Cartelle.
+* Continua a leggere esattamente da dove avevi lasciato, con una cronologia di lettura dettagliata.
+* Organizza con gli stati di lettura (da leggere, in lettura, completato e altri).
+* Esplora il dispositivo come un gestore di file, comprese le schede SD.
+* Cerca in tutti i PDF sul tuo dispositivo.
+* Ordina per data, dimensione, pagine o avanzamento, e filtra i libri non iniziati, con segnalibri o con note.
+* Fissa un PDF alla schermata Home.
+
+<b>Lettore</b>
+
+* Veloce e fluido, con testo nitido e modalità scura per l'app e per il PDF stesso.
+* Design Material 3 Expressive con temi di colore, compresi i colori dinamici del dispositivo.
+* Vero schermo intero con pulsanti di scorciatoia configurabili.
+* Evidenzia o sottolinea il testo, aggiungi note e note adesive e salvale nel PDF.
+* Disegna firme a mano libera e salvale nel PDF come tratti vettoriali nitidi.
+* Compila i moduli PDF.
+* Seleziona testo con azioni di copia, condivisione, ricerca sul web, traduzione e dizionario.
+* Condividi citazioni come immagini, con il nome del libro e una scelta di temi.
+* Modalità testo: leggi qualsiasi PDF come un e-book, con titoli, immagini, grafici, caratteri e temi.
+* Doppia pagina che affianca le pagine come un libro aperto.
+* Ricerca potente con risultati in tempo reale e navigazione avanti/indietro nel lettore.
+* Indice dei contenuti, segnalibri personali, link incorporati e cronologia di navigazione simile a un browser.
+* Lettura da destra a sinistra, nascondi margini, scorrimento automatico, controllo della luminosità, blocco dello zoom.
+* Apri PDF protetti da password e online, condividi, stampa e salva una copia.
+* Modalità in incognito che non salva nulla di ciò che leggi.
+* Backup e ripristino delle impostazioni e dell'avanzamento di lettura.
+
+<b>Permessi e privacy</b>
+
+I tuoi PDF e i dati di lettura restano sul dispositivo. MJ PDF non ha pubblicità né tracciamento di alcun tipo.
+
+Se l'app si blocca, puoi scegliere di inviare un rapporto tecnico per aiutare a capire il problema. Il rapporto contiene lo stack trace, la versione dell'app, l'ora del blocco, il nome del pacchetto, la versione di Android, il modello del telefono, il logcat e la memoria disponibile. Non include i tuoi documenti PDF e non viene mai inviato senza la tua approvazione.
+
+Per alcune funzioni servono i seguenti permessi:
+
+* Internet: aprire PDF da link e inviare rapporti di errore solo con la tua approvazione.
+* Spazio di archiviazione / accesso a tutti i file: trovare, aprire, rinominare, eliminare e gestire i PDF su memoria del dispositivo e memoria rimovibile.
+
+<b>Link</b>
+
+* Pagina ufficiale: https://mudlej.com/projects/mj-pdf
+* Codice sorgente: https://gitlab.com/mudlej_android/mj_pdf_reader
+* Problemi e richieste: https://github.com/mudlej/mj_pdf/
+
+<b>Autore</b>
+
+* MJ PDF è realizzato da Mudlej (https://mudlej.com).
+
+<b>Licenza</b>
+
+MJ PDF usa la licenza GPLv3.

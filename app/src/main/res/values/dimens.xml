@@ -1,0 +1,85 @@
+<!-- Written by Mudlej. License is GPLv3. -->
+<resources>
+    <dimen name="fs_button_icon_padding">7dp</dimen>
+    <dimen name="fs_button_text_size">12sp</dimen>
+    <dimen name="fs_button_max_width">160dp</dimen>
+    <dimen name="text_mode_controls_max_width">560dp</dimen>
+    <dimen name="text_mode_content_max_width">640dp</dimen>
+
+    <dimen name="bookmark_indent_step">20dp</dimen>
+
+    <dimen name="intro_dot_margin">4dp</dimen>
+
+    <dimen name="spacing_hairline">2dp</dimen>
+    <dimen name="spacing_extra_small">4dp</dimen>
+    <dimen name="spacing_small">8dp</dimen>
+    <dimen name="spacing_medium">12dp</dimen>
+    <dimen name="spacing_large">16dp</dimen>
+    <dimen name="spacing_extra_large">24dp</dimen>
+    <dimen name="spacing_huge">32dp</dimen>
+
+    <dimen name="screen_margin">@dimen/spacing_large</dimen>
+    <dimen name="screen_margin_card_list">@dimen/spacing_medium</dimen>
+    <dimen name="card_padding">@dimen/spacing_large</dimen>
+    <dimen name="card_gap">@dimen/spacing_small</dimen>
+    <dimen name="card_gap_dense">6dp</dimen>
+    <dimen name="list_group_gap">@dimen/spacing_hairline</dimen>
+    <dimen name="section_gap">@dimen/spacing_extra_large</dimen>
+    <dimen name="row_min_height">56dp</dimen>
+
+    <dimen name="corner_extra_small">4dp</dimen>
+    <dimen name="corner_small">14dp</dimen>
+    <dimen name="corner_medium">22dp</dimen>
+    <dimen name="corner_large">30dp</dimen>
+    <dimen name="corner_extra_large">40dp</dimen>
+    <dimen name="corner_section">28dp</dimen>
+    <dimen name="corner_icon_tile">16dp</dimen>
+    <dimen name="corner_cover">12dp</dimen>
+    <dimen name="corner_popup">18dp</dimen>
+    <dimen name="corner_open_pdf">18dp</dimen>
+    <dimen name="corner_full">100dp</dimen>
+    <dimen name="corner_sheet_tile">20dp</dimen>
+
+    <dimen name="icon_size_small">18dp</dimen>
+    <dimen name="icon_size">24dp</dimen>
+    <dimen name="icon_size_large">32dp</dimen>
+    <dimen name="icon_tile_size">48dp</dimen>
+    <dimen name="icon_tile_padding">12dp</dimen>
+    <dimen name="icon_medallion_size">72dp</dimen>
+    <dimen name="icon_medallion_padding">20dp</dimen>
+    <dimen name="touch_target">48dp</dimen>
+    <dimen name="meta_pill_min_height">24dp</dimen>
+    <dimen name="meta_pill_padding_horizontal">10dp</dimen>
+    <dimen name="meta_pill_padding_vertical">2dp</dimen>
+    <dimen name="stroke_width">1dp</dimen>
+    <dimen name="swatch_ring_width">2dp</dimen>
+    <dimen name="swatch_color_inset">8dp</dimen>
+    <dimen name="chip_corner_radius">20dp</dimen>
+    <dimen name="chip_padding_horizontal">10dp</dimen>
+
+    <dimen name="elevation_level0">0dp</dimen>
+    <dimen name="elevation_level1">1dp</dimen>
+    <dimen name="elevation_level2">3dp</dimen>
+    <dimen name="elevation_level3">6dp</dimen>
+
+    <dimen name="top_bar_pill_inset_horizontal">12dp</dimen>
+    <dimen name="top_bar_pill_inset_top">4dp</dimen>
+    <dimen name="top_bar_pill_inset_bottom">6dp</dimen>
+    <dimen name="top_bar_pill_content_shift">2dp</dimen>
+    <dimen name="top_bar_reader_pill_inset_horizontal">8dp</dimen>
+    <dimen name="top_bar_reader_pill_inset_bottom">10dp</dimen>
+    <dimen name="top_bar_reader_pill_content_shift">6dp</dimen>
+    <dimen name="top_bar_padding_horizontal">10dp</dimen>
+    <dimen name="top_bar_title_min_text_size">16sp</dimen>
+
+    <dimen name="snackbar_margin">16dp</dimen>
+    <dimen name="snackbar_extra_padding_vertical">6dp</dimen>
+    <dimen name="dialog_compact_width">420dp</dimen>
+    <dimen name="dialog_button_gap">8dp</dimen>
+    <dimen name="dialog_choice_inset">8dp</dimen>
+    <dimen name="dialog_choice_inset_vertical">1dp</dimen>
+    <dimen name="dialog_choice_padding_start">20dp</dimen>
+    <dimen name="dialog_button_padding_horizontal">20dp</dimen>
+    <dimen name="tab_indicator_height">4dp</dimen>
+    <dimen name="sheet_top_gap">@dimen/spacing_medium</dimen>
+</resources>

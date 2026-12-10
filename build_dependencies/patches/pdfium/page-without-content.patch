@@ -1,0 +1,102 @@
+diff --git a/fpdfsdk/fpdf_annot_embeddertest.cpp b/fpdfsdk/fpdf_annot_embeddertest.cpp
+index 8ac1e72914351470c4f675db60f1c186ead89dd9..11a1eeab46c78c5ae4c5fc0074e98dc28261b099 100644
+--- a/fpdfsdk/fpdf_annot_embeddertest.cpp
++++ b/fpdfsdk/fpdf_annot_embeddertest.cpp
+@@ -624,6 +624,33 @@ TEST_F(FPDFAnnotEmbedderTest, ExtractHighlightLongContent) {
+   UnloadPageNoEvents(page);
+ }
+ 
++TEST_F(FPDFAnnotEmbedderTest, AnnotationsOfPageLoadedWithoutContent) {
++  ASSERT_TRUE(OpenDocument("annotation_highlight_long_content.pdf"));
++  EXPECT_FALSE(FPDF_LoadPageWithoutContent(document(), -1));
++  EXPECT_FALSE(FPDF_LoadPageWithoutContent(document(), 1));
++  EXPECT_FALSE(FPDF_LoadPageWithoutContent(nullptr, 0));
++
++  ScopedFPDFPage page(FPDF_LoadPageWithoutContent(document(), 0));
++  ASSERT_TRUE(page);
++  EXPECT_EQ(0, FPDFPage_CountObjects(page.get()));
++  ASSERT_EQ(1, FPDFPage_GetAnnotCount(page.get()));
++  {
++    ScopedFPDFAnnotation annot(FPDFPage_GetAnnot(page.get(), 0));
++    ASSERT_TRUE(annot);
++    EXPECT_EQ(FPDF_ANNOT_HIGHLIGHT, FPDFAnnot_GetSubtype(annot.get()));
++    EXPECT_EQ(2690u,
++              FPDFAnnot_GetStringValue(
++                  annot.get(), pdfium::annotation::kContents, nullptr, 0));
++    FS_RECTF rect;
++    EXPECT_TRUE(FPDFAnnot_GetRect(annot.get(), &rect));
++  }
++
++  ScopedFPDFPage parsed(FPDF_LoadPage(document(), 0));
++  ASSERT_TRUE(parsed);
++  EXPECT_LT(0, FPDFPage_CountObjects(parsed.get()));
++  EXPECT_EQ(1, FPDFPage_GetAnnotCount(parsed.get()));
++}
++
+ TEST_F(FPDFAnnotEmbedderTest, ExtractInkMultiple) {
+   // Open a file with three annotations and load its first page.
+   ASSERT_TRUE(OpenDocument("annotation_ink_multiple.pdf"));
+diff --git a/fpdfsdk/fpdf_view.cpp b/fpdfsdk/fpdf_view.cpp
+index 1c7abd348e612069ee3bc4b520e22618700cb246..eea956a9b64fdbaf0f58302f3ea3880e2ef04a69 100644
+--- a/fpdfsdk/fpdf_view.cpp
++++ b/fpdfsdk/fpdf_view.cpp
+@@ -506,6 +506,33 @@ FPDF_EXPORT FPDF_PAGE FPDF_CALLCONV FPDF_LoadPage(FPDF_DOCUMENT document,
+   return FPDFPageFromIPDFPage(pPage.Leak());
+ }
+ 
++FPDF_EXPORT FPDF_PAGE FPDF_CALLCONV
++FPDF_LoadPageWithoutContent(FPDF_DOCUMENT document, int page_index) {
++  auto* doc = CPDFDocumentFromFPDFDocument(document);
++  if (!doc) {
++    return nullptr;
++  }
++
++  if (page_index < 0 || page_index >= FPDF_GetPageCount(document)) {
++    return nullptr;
++  }
++
++#ifdef PDF_ENABLE_XFA
++  auto* context = static_cast<CPDFXFA_Context*>(doc->GetExtension());
++  if (context) {
++    return FPDFPageFromIPDFPage(context->GetOrCreateXFAPage(page_index).Leak());
++  }
++#endif
++
++  RetainPtr<CPDF_Dictionary> dict = doc->GetMutablePageDictionary(page_index);
++  if (!CPDF_Page::IsValidPageDictLoose(dict)) {
++    return nullptr;
++  }
++
++  auto pPage = pdfium::MakeRetain<CPDF_Page>(doc, std::move(dict));
++  return FPDFPageFromIPDFPage(pPage.Leak());
++}
++
+ FPDF_EXPORT float FPDF_CALLCONV FPDF_GetPageWidthF(FPDF_PAGE page) {
+   IPDF_Page* pPage = IPDFPageFromFPDFPage(page);
+   return pPage ? pPage->GetPageWidth() : 0.0f;
+diff --git a/fpdfsdk/fpdf_view_c_api_test.c b/fpdfsdk/fpdf_view_c_api_test.c
+index d67d4fbb453077acea474ebfa13ea0c056879f48..f8c0499a06c82ee35e90c9b15a3c32073808cb51 100644
+--- a/fpdfsdk/fpdf_view_c_api_test.c
++++ b/fpdfsdk/fpdf_view_c_api_test.c
+@@ -554,6 +554,7 @@ int CheckPDFiumCApi() {
+     CHK(FPDF_LoadMemDocument);
+     CHK(FPDF_LoadMemDocument64);
+     CHK(FPDF_LoadPage);
++    CHK(FPDF_LoadPageWithoutContent);
+     CHK(FPDF_PageToDevice);
+ #ifdef _WIN32
+     CHK(FPDF_RenderPage);
+diff --git a/public/fpdfview.h b/public/fpdfview.h
+index fdf2ec4b0ea8b5a02a517a7b19990e71a89bd970..8fe5311aa7a9c40a4ba6ff8a06a57615b501622c 100644
+--- a/public/fpdfview.h
++++ b/public/fpdfview.h
+@@ -721,6 +721,9 @@ FPDF_EXPORT int FPDF_CALLCONV FPDF_GetPageCount(FPDF_DOCUMENT document);
+ FPDF_EXPORT FPDF_PAGE FPDF_CALLCONV FPDF_LoadPage(FPDF_DOCUMENT document,
+                                                   int page_index);
+ 
++FPDF_EXPORT FPDF_PAGE FPDF_CALLCONV
++FPDF_LoadPageWithoutContent(FPDF_DOCUMENT document, int page_index);
++
+ // Experimental API
+ // Function: FPDF_GetPageWidthF
+ //          Get page width.

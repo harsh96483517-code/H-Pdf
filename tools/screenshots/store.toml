@@ -1,0 +1,90 @@
+width = 1440
+height = 2560
+title_color = "#171B2E"
+subtitle_color = "#4A5070"
+shadow = "#1C2240"
+shadow_strength = 80
+contrast = 1.08
+saturation = 1.2
+
+[[slide]]
+shot = "reader_light"
+theme = "Sand"
+background_top = "#FFE9B0"
+background_bottom = "#FFDF90"
+title_color = "#584400"
+subtitle_color = "#745B0C"
+title = "Reading without\nthe clutter"
+subtitle = "Fast, smooth and built for long books"
+
+[[slide]]
+shot = "reader_dark"
+theme = "Indigo"
+background_top = "#2A2F4F"
+background_bottom = "#14162A"
+title_color = "#FFFFFF"
+subtitle_color = "#BAC3FF"
+shadow = "#000000"
+shadow_strength = 170
+title = "Easy on the eyes\nat night"
+subtitle = "Dark Mode for the page, not just the app"
+
+[[slide]]
+shot = "home_recent"
+theme = "MJ PDF"
+background_top = "#E3EFEE"
+background_bottom = "#C9DFDC"
+title_color = "#001F24"
+subtitle_color = "#3B3B3B"
+title = "Pick up right\nwhere you left off"
+subtitle = "Every book remembers its page"
+
+[[slide]]
+shot = "home_library"
+theme = "Forest"
+background_top = "#D4F7CC"
+background_bottom = "#BDF0B3"
+title_color = "#245023"
+subtitle_color = "#3C6839"
+title = "Your whole library,\nright at home"
+subtitle = "Covers, progress and reading status at a glance"
+
+[[slide]]
+shot = "selection_highlight"
+theme = "Mint"
+background_top = "#C4F7E7"
+background_bottom = "#A2F2D9"
+title_color = "#005141"
+subtitle_color = "#106B57"
+title = "Highlight in\nany colour"
+subtitle = "Highlights and notes saved inside the PDF"
+
+[[slide]]
+shot = "reader_menu"
+theme = "Lagoon"
+background_top = "#C2F5FE"
+background_bottom = "#9EEFFD"
+title_color = "#004F58"
+subtitle_color = "#006874"
+title = "Every tool\none tap away"
+subtitle = "Search, bookmarks, notes, signatures and more"
+
+[[slide]]
+shot = "text_mode"
+theme = "Ruby"
+background_top = "#FFE7E5"
+background_bottom = "#FFDAD7"
+title_color = "#733331"
+subtitle_color = "#904A47"
+title = "Any page as\nclean text"
+subtitle = "Text Mode reflows the page to fit your screen"
+
+[[slide]]
+shot = "dictionary"
+theme = "Lavender"
+background_top = "#F5E8FF"
+background_bottom = "#EEDBFF"
+title_color = "#543B72"
+subtitle_color = "#6C538B"
+title = "Look up any word,\neven offline"
+subtitle = "Built in dictionary and translation"

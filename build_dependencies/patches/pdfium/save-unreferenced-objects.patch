@@ -1,0 +1,146 @@
+diff --git a/core/fpdfapi/edit/cpdf_creator.cpp b/core/fpdfapi/edit/cpdf_creator.cpp
+index 2045815ee91d7d712491e3957a7934250bb74ae3..3cc8c25d2f24f1747fb39d4add8f2bd892e1d601 100644
+--- a/core/fpdfapi/edit/cpdf_creator.cpp
++++ b/core/fpdfapi/edit/cpdf_creator.cpp
+@@ -149,6 +149,13 @@ bool CPDF_Creator::WriteIndirectObj(uint32_t objnum, const CPDF_Object* pObj) {
+   return archive_->WriteString("\r\nendobj\r\n");
+ }
+ 
++const std::set<uint32_t>& CPDF_Creator::ObjectsWithReferences() {
++  if (!objects_with_refs_.has_value()) {
++    objects_with_refs_ = GetObjectsWithReferences(document_);
++  }
++  return objects_with_refs_.value();
++}
++
+ bool CPDF_Creator::WriteOldIndirectObject(uint32_t objnum) {
+   if (parser_->IsObjectFree(objnum)) {
+     return true;
+@@ -180,8 +187,7 @@ bool CPDF_Creator::WriteOldObjs() {
+     return true;
+   }
+ 
+-  const std::set<uint32_t> objects_with_refs =
+-      GetObjectsWithReferences(document_);
++  const std::set<uint32_t>& objects_with_refs = ObjectsWithReferences();
+   uint32_t last_object_number_written = 0;
+   for (uint32_t objnum = cur_obj_num_; objnum <= nLastObjNum; ++objnum) {
+     if (!pdfium::Contains(objects_with_refs, objnum)) {
+@@ -208,6 +214,10 @@ bool CPDF_Creator::WriteNewObjs() {
+   }
+   for (size_t i = cur_obj_num_; i < new_obj_num_array_.size(); ++i) {
+     uint32_t objnum = new_obj_num_array_[i];
++    if (!is_incremental_ && parser_ &&
++        !pdfium::Contains(ObjectsWithReferences(), objnum)) {
++      continue;
++    }
+     RetainPtr<const CPDF_Object> obj = document_->GetIndirectObject(objnum);
+     if (!obj) {
+       continue;
+@@ -629,6 +639,7 @@ bool CPDF_Creator::Create(Mask<CreateFlags> flags, int32_t file_version) {
+   last_obj_num_ = document_->GetLastObjNum();
+   object_offsets_.clear();
+   new_obj_num_array_.clear();
++  objects_with_refs_.reset();
+ 
+   InitID();
+   return Continue();
+diff --git a/core/fpdfapi/edit/cpdf_creator.h b/core/fpdfapi/edit/cpdf_creator.h
+index 55f95245c93a4607bca0cc6f8bbf6ad471b1d01d..301e5c97f9dd07e49b7164a515e0a48cc6128053 100644
+--- a/core/fpdfapi/edit/cpdf_creator.h
++++ b/core/fpdfapi/edit/cpdf_creator.h
+@@ -11,6 +11,8 @@
+ 
+ #include <map>
+ #include <memory>
++#include <optional>
++#include <set>
+ #include <vector>
+ 
+ #include "core/fxcrt/fx_stream.h"
+@@ -72,6 +74,7 @@ class CPDF_Creator {
+   CPDF_Creator::Stage WriteDoc_Stage3();
+   CPDF_Creator::Stage WriteDoc_Stage4();
+ 
++  const std::set<uint32_t>& ObjectsWithReferences();
+   bool WriteOldIndirectObject(uint32_t objnum);
+   bool WriteOldObjs();
+   bool WriteNewObjs();
+@@ -94,6 +97,7 @@ class CPDF_Creator {
+   FX_FILESIZE xref_start_ = 0;
+   std::map<uint32_t, FX_FILESIZE> object_offsets_;
+   std::vector<uint32_t> new_obj_num_array_;  // Sorted, ascending.
++  std::optional<std::set<uint32_t>> objects_with_refs_;
+   RetainPtr<CPDF_Array> id_array_;
+   int32_t file_version_ = 0;
+   bool security_changed_ = false;
+diff --git a/fpdfsdk/fpdf_save_embeddertest.cpp b/fpdfsdk/fpdf_save_embeddertest.cpp
+index 4901d5738e8e1198f07b6cd94b068197831484c2..67d9d06729335e80462058b36227253373ad0f50 100644
+--- a/fpdfsdk/fpdf_save_embeddertest.cpp
++++ b/fpdfsdk/fpdf_save_embeddertest.cpp
+@@ -13,6 +13,7 @@
+ #include "core/fxcrt/fx_string.h"
+ #include "core/fxcrt/span.h"
+ #include "public/cpp/fpdf_scopers.h"
++#include "public/fpdf_annot.h"
+ #include "public/fpdf_edit.h"
+ #include "public/fpdf_ppo.h"
+ #include "public/fpdf_save.h"
+@@ -77,6 +78,57 @@ TEST_F(FPDFSaveEmbedderTest, SaveSimpleDocNoIncremental) {
+   EXPECT_EQ(805u, GetString().size());
+ }
+ 
++TEST_F(FPDFSaveEmbedderTest, SaveLeavesOutAnnotationsRemovedAfterCreation) {
++  ASSERT_TRUE(OpenDocument("annotation_highlight_long_content.pdf"));
++  ScopedPage page = LoadScopedPage(0);
++  ASSERT_TRUE(page);
++  ASSERT_EQ(1, FPDFPage_GetAnnotCount(page.get()));
++
++  ScopedFPDFWideString removed = GetFPDFWideString(L"RemovedBeforeSave");
++  ScopedFPDFWideString kept = GetFPDFWideString(L"KeptThroughSave");
++  {
++    ScopedFPDFAnnotation annot(
++        FPDFPage_CreateAnnot(page.get(), FPDF_ANNOT_HIGHLIGHT));
++    ASSERT_TRUE(annot);
++    ASSERT_TRUE(FPDFAnnot_SetStringValue(annot.get(), "Contents", removed.get()));
++  }
++  ASSERT_TRUE(FPDFPage_RemoveAnnot(page.get(), 1));
++  {
++    ScopedFPDFAnnotation annot(
++        FPDFPage_CreateAnnot(page.get(), FPDF_ANNOT_HIGHLIGHT));
++    ASSERT_TRUE(annot);
++    ASSERT_TRUE(FPDFAnnot_SetStringValue(annot.get(), "Contents", kept.get()));
++  }
++
++  ASSERT_TRUE(FPDF_SaveAsCopy(document(), this, FPDF_NO_INCREMENTAL));
++  EXPECT_THAT(GetString(), Not(HasSubstr("RemovedBeforeSave")));
++  EXPECT_THAT(GetString(), HasSubstr("KeptThroughSave"));
++
++  ScopedSavedDoc saved_doc = OpenScopedSavedDocument();
++  ASSERT_TRUE(saved_doc);
++  ScopedSavedPage saved_page = LoadScopedSavedPage(0);
++  ASSERT_TRUE(saved_page);
++  EXPECT_EQ(2, FPDFPage_GetAnnotCount(saved_page.get()));
++}
++
++TEST_F(FPDFSaveEmbedderTest, IncrementalSaveStillWritesEveryNewObject) {
++  ASSERT_TRUE(OpenDocument("annotation_highlight_long_content.pdf"));
++  ScopedPage page = LoadScopedPage(0);
++  ASSERT_TRUE(page);
++
++  ScopedFPDFWideString removed = GetFPDFWideString(L"RemovedBeforeSave");
++  {
++    ScopedFPDFAnnotation annot(
++        FPDFPage_CreateAnnot(page.get(), FPDF_ANNOT_HIGHLIGHT));
++    ASSERT_TRUE(annot);
++    ASSERT_TRUE(FPDFAnnot_SetStringValue(annot.get(), "Contents", removed.get()));
++  }
++  ASSERT_TRUE(FPDFPage_RemoveAnnot(page.get(), 1));
++
++  ASSERT_TRUE(FPDF_SaveAsCopy(document(), this, FPDF_INCREMENTAL));
++  EXPECT_THAT(GetString(), HasSubstr("RemovedBeforeSave"));
++}
++
+ TEST_F(FPDFSaveEmbedderTest, SaveSimpleDocRemoveSecurityDeprecated) {
+   ASSERT_TRUE(OpenDocument("hello_world.pdf"));
+   EXPECT_TRUE(FPDF_SaveWithVersion(document(), this,

@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by Mudlej. License is GPLv3. -->
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/homeRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.home.HomeActivity">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appBarLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/colorSurface"
+        app:elevation="0dp"
+        app:liftOnScroll="false">
+
+        <TextView
+            android:id="@+id/homeAppName"
+            style="@style/Widget.App.Overline"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="@dimen/screen_margin"
+            android:paddingTop="@dimen/home_overline_padding_top"
+            android:paddingEnd="@dimen/screen_margin"
+            android:text="@string/mj_app_name"
+            android:textAlignment="viewStart"
+            app:layout_scrollFlags="scroll|enterAlways|snap" />
+
+        <TextView
+            android:id="@+id/homeHeadline"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="@dimen/screen_margin"
+            android:paddingTop="@dimen/spacing_hairline"
+            android:paddingBottom="@dimen/home_headline_padding_bottom"
+            android:textAppearance="?attr/textAppearanceDisplaySmall"
+            android:textAlignment="viewStart"
+            android:textColor="?attr/colorOnSurface"
+            app:layout_scrollFlags="scroll|enterAlways|snap"
+            tools:text="Library" />
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_scrollFlags="scroll|enterAlways|snap|snapMargins">
+
+            <com.google.android.material.search.SearchBar
+                android:id="@+id/searchBar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/home_search_hint" />
+
+            <com.google.android.material.appbar.MaterialToolbar
+                android:id="@+id/selectionToolbar"
+                style="@style/Widget.App.Home.SelectionBar"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:visibility="gone"
+                app:navigationContentDescription="@string/cancel"
+                app:navigationIcon="@drawable/ic_close" />
+        </FrameLayout>
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/homePager"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior" />
+
+    <View
+        android:id="@+id/homeStatusBarScrim"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:background="?attr/colorSurface" />
+
+    <com.google.android.material.search.SearchView
+        android:id="@+id/searchView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:hint="@string/home_search_hint"
+        app:backgroundTint="?attr/colorSurface"
+        app:dividerVisible="false"
+        app:layout_anchor="@id/searchBar">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/searchResultsRecyclerView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:paddingHorizontal="@dimen/screen_margin_card_list"
+                android:paddingTop="@dimen/spacing_small"
+                android:paddingBottom="@dimen/section_gap" />
+
+            <LinearLayout
+                android:id="@+id/searchEmptyState"
+                style="@style/Widget.App.EmptyState"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone">
+
+                <ImageView
+                    style="@style/Widget.App.EmptyState.Medallion"
+                    android:src="@drawable/search_icon" />
+
+                <TextView
+                    style="@style/Widget.App.EmptyState.Title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/search_no_results" />
+            </LinearLayout>
+        </FrameLayout>
+    </com.google.android.material.search.SearchView>
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/openPdfFab"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_marginEnd="@dimen/screen_margin"
+        android:layout_marginBottom="@dimen/home_open_pdf_margin_bottom"
+        android:contentDescription="@string/home_open_pdf"
+        android:visibility="gone"
+        app:srcCompat="@drawable/ic_add" />
+
+    <!-- The real tab bar stays (hidden) so the pager wiring and titles keep working. -->
+    <com.google.android.material.tabs.TabLayout
+        android:id="@+id/homeTabs"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/home_tabs_height"
+        android:layout_gravity="bottom"
+        android:visibility="gone"
+        app:tabMode="fixed" />
+
+    <!-- Liquid glass tab bar and open button (Compose + Backdrop). -->
+    <androidx.compose.ui.platform.ComposeView
+        android:id="@+id/homeGlassBar"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/home_glass_bar_height"
+        android:layout_gravity="bottom" />
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

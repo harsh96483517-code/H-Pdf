@@ -1,0 +1,30 @@
+<!-- Written by Mudlej. License is GPLv3. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:tint="?colorOnBackground"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillAlpha="0.4"
+        android:fillColor="#FF000000"
+        android:pathData="M3.5,18.5h12a1.5,1.5 0,0 1,1.5 1.5v1a1.5,1.5 0,0 1,-1.5 1.5h-12a1.5,1.5 0,0 1,-1.5 -1.5v-1a1.5,1.5 0,0 1,1.5 -1.5z" />
+    <group
+        android:pivotX="12"
+        android:pivotY="10"
+        android:rotation="40"
+        android:scaleX="1.12"
+        android:scaleY="1.12"
+        android:translateX="1.5"
+        android:translateY="0.5">
+        <path
+            android:fillColor="#FF000000"
+            android:pathData="M9.5,1.5h5a1.5,1.5 0,0 1,1.5 1.5V10.5H8V3a1.5,1.5 0,0 1,1.5 -1.5z" />
+        <path
+            android:fillColor="#FF000000"
+            android:pathData="M8,11.5h8v2.5h-8z" />
+        <path
+            android:fillColor="#FF000000"
+            android:pathData="M9.5,15h5L13.5,17.5L10.5,19z" />
+    </group>
+</vector>

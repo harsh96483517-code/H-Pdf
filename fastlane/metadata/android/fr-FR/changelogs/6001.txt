@@ -1,0 +1,7 @@
+MJ PDF 3.2.1 : plein écran par PDF, récents d'abord, correctifs :
+• Chaque PDF garde en plein écran rotation, zoom, verrouillages, Masquer les marges et Défilement automatique
+• La Bibliothèque affiche d'abord vos PDF récents
+• Les pages sombres gardent leurs bords en thème sombre
+• Les dossiers choisis sont analysés en entier
+• Le clavier s'ouvre aussitôt dans les formulaires
+• Traductions à jour en 16 langues

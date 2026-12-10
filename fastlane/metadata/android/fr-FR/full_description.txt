@@ -1,0 +1,55 @@
+<i>MJ PDF</i> est un lecteur PDF rapide, simple, puissant et totalement gratuit. Il associe un lecteur puissant à un gestionnaire de bibliothèque complet et respecte votre vie privée.
+
+<b>Bibliothèque</b>
+
+* Écran d'accueil avec les onglets Récents, Bibliothèque et Dossiers.
+* Continuer la lecture là où vous vous êtes arrêté, avec un historique de lecture détaillé.
+* Organisez avec des statuts de lecture (à lire, en cours, terminé et plus).
+* Parcourez votre appareil comme un gestionnaire de fichiers, cartes SD comprises.
+* Recherchez dans tous les PDF de votre appareil.
+* Triez par date, taille, pages ou progression, et filtrez les livres non commencés, avec signet ou avec notes.
+* Épinglez un PDF à votre écran d'accueil.
+
+<b>Lecture</b>
+
+* Rapide et fluide, avec un texte net et un mode sombre pour l'application et pour le PDF lui-même.
+* Design Material 3 Expressive avec des thèmes de couleurs, dont les couleurs dynamiques de votre appareil.
+* Vrai plein écran avec des boutons raccourcis configurables.
+* Surlignez ou soulignez le texte, ajoutez des notes et des notes autocollantes, et enregistrez-les dans le PDF.
+* Tracez des signatures manuscrites et enregistrez-les dans le PDF en traits vectoriels nets.
+* Remplissez les formulaires PDF.
+* Sélectionnez du texte avec les actions Copier, Partager, Rechercher sur le web, Traduire et dictionnaire.
+* Partagez des citations en images, avec le nom du livre et un choix de thèmes.
+* Mode texte : lisez n'importe quel PDF comme un e-book, avec titres, images, graphiques, polices et thèmes.
+* Mode Double page qui associe les pages comme un livre ouvert.
+* Recherche puissante avec résultats en direct et navigation précédent/suivant dans le lecteur.
+* Table des matières, signets personnels, Liens intégrés et historique de navigation façon navigateur.
+* Lecture de droite à gauche, masquage des marges, défilement automatique, réglage de la luminosité, Verrouillage du zoom.
+* Ouvrez des PDF protégés par mot de passe et en ligne, partagez, imprimez et enregistrez une copie.
+* Mode incognito qui n'enregistre rien de ce que vous lisez.
+* Sauvegarde et restauration de vos réglages et de votre progression de lecture.
+
+<b>Autorisations et vie privée</b>
+
+Vos PDF et vos données de lecture restent sur votre appareil. MJ PDF n'a aucune publicité ni aucun suivi.
+
+Si l'application plante, vous pouvez choisir d'envoyer un rapport technique pour aider à diagnostiquer le problème. Le rapport contient une trace de pile, la version de l'application, l'heure du plantage, le nom du paquet, la version d'Android, le modèle du téléphone, le logcat et la mémoire disponible. Il ne contient pas vos documents PDF et n'est jamais envoyé sans votre accord.
+
+Les autorisations suivantes sont nécessaires pour certaines fonctions :
+
+* Internet : ouvrir les PDF depuis des liens et envoyer des rapports de plantage uniquement si vous l'acceptez.
+* Stockage / accès à tous les fichiers : trouver, ouvrir, renommer, supprimer et gérer les PDF sur l'appareil et le stockage amovible.
+
+<b>Liens</b>
+
+* Page officielle : https://mudlej.com/projects/mj-pdf
+* Code source : https://gitlab.com/mudlej_android/mj_pdf_reader
+* Problèmes et demandes : https://github.com/mudlej/mj_pdf/
+
+<b>Auteur</b>
+
+* MJ PDF est créé par Mudlej (https://mudlej.com).
+
+<b>Licence</b>
+
+MJ PDF utilise la licence GPLv3.

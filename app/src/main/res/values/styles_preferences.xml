@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by Mudlej. License is GPLv3. -->
+<resources>
+    <style name="ThemeOverlay.App.Preference" parent="PreferenceThemeOverlay">
+        <item name="preferenceStyle">@style/Widget.App.Preference</item>
+        <item name="switchPreferenceCompatStyle">@style/Widget.App.Preference.Switch</item>
+        <item name="dialogPreferenceStyle">@style/Widget.App.Preference.Dialog</item>
+        <item name="checkBoxPreferenceStyle">@style/Widget.App.Preference.CheckBox</item>
+        <item name="editTextPreferenceStyle">@style/Widget.App.Preference.EditText</item>
+        <item name="preferenceCategoryStyle">@style/Widget.App.Preference.Category</item>
+        <item name="preferenceFragmentCompatStyle">@style/Widget.App.PreferenceFragment</item>
+    </style>
+
+    <style name="Widget.App.Preference" parent="Preference.Material">
+        <item name="android:layout">@layout/preference_row</item>
+        <item name="singleLineTitle">false</item>
+    </style>
+
+    <style name="Widget.App.Preference.Switch" parent="Preference.SwitchPreferenceCompat.Material">
+        <item name="android:layout">@layout/preference_row</item>
+        <item name="android:widgetLayout">@layout/preference_widget_switch</item>
+        <item name="singleLineTitle">false</item>
+    </style>
+
+    <style name="Widget.App.Preference.Dialog" parent="Preference.DialogPreference.Material">
+        <item name="android:layout">@layout/preference_row</item>
+        <item name="singleLineTitle">false</item>
+    </style>
+
+    <style name="Widget.App.Preference.CheckBox" parent="Preference.CheckBoxPreference.Material">
+        <item name="android:layout">@layout/preference_row</item>
+        <item name="singleLineTitle">false</item>
+    </style>
+
+    <style name="Widget.App.Preference.EditText" parent="Preference.DialogPreference.EditTextPreference.Material">
+        <item name="android:layout">@layout/preference_row</item>
+        <item name="singleLineTitle">false</item>
+    </style>
+
+    <style name="Widget.App.Preference.Category" parent="Preference.Category.Material">
+        <item name="android:layout">@layout/preference_section_header</item>
+    </style>
+
+    <style name="Widget.App.PreferenceFragment" parent="PreferenceFragment.Material">
+        <item name="android:divider">@null</item>
+        <item name="allowDividerAfterLastItem">false</item>
+    </style>
+</resources>

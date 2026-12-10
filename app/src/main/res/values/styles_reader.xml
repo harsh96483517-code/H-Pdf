@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by Mudlej. License is GPLv3. -->
+<resources>
+    <style name="TextAppearance.App.Reader.ActionLabel" parent="TextAppearance.App.BodySmall">
+        <item name="android:textSize">13sp</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <style name="Widget.App.Reader.ActionTile" parent="">
+        <item name="android:background">@drawable/bg_reader_action_tile</item>
+        <item name="android:gravity">center_horizontal</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:minHeight">@dimen/reader_action_tile_min_height</item>
+        <item name="android:paddingTop">@dimen/reader_action_tile_padding_top</item>
+    </style>
+
+    <style name="Widget.App.Reader.ActionPill" parent="">
+        <item name="android:background">@drawable/bg_reader_action_pill</item>
+        <item name="android:paddingStart">@dimen/reader_action_pill_padding_horizontal</item>
+        <item name="android:paddingEnd">@dimen/reader_action_pill_padding_horizontal</item>
+        <item name="android:paddingTop">@dimen/reader_action_pill_padding_vertical</item>
+        <item name="android:paddingBottom">@dimen/reader_action_pill_padding_vertical</item>
+        <item name="android:scaleType">fitCenter</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="tint">@color/reader_action_icon</item>
+    </style>
+
+    <style name="Widget.App.Reader.ActionLabel" parent="">
+        <item name="android:textAppearance">@style/TextAppearance.App.Reader.ActionLabel</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:gravity">center_horizontal</item>
+        <item name="android:maxLines">3</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:lineSpacingMultiplier">0.92</item>
+        <item name="android:hyphenationFrequency">normal</item>
+        <item name="android:breakStrategy">balanced</item>
+        <item name="android:paddingStart">@dimen/reader_action_label_padding_horizontal</item>
+        <item name="android:paddingEnd">@dimen/reader_action_label_padding_horizontal</item>
+        <item name="android:paddingTop">@dimen/reader_action_label_padding_top</item>
+    </style>
+
+    <style name="Widget.App.Reader.ActionSection" parent="Widget.App.Card.Section.InSheet">
+        <item name="contentPaddingLeft">@dimen/spacing_hairline</item>
+        <item name="contentPaddingRight">@dimen/spacing_hairline</item>
+        <item name="contentPaddingTop">@dimen/reader_action_section_padding_top</item>
+        <item name="contentPaddingBottom">@dimen/reader_action_section_padding_bottom</item>
+    </style>
+
+    <style name="Widget.App.Reader.ActionSectionTitle" parent="Widget.App.SectionLabel">
+        <item name="android:paddingStart">@dimen/reader_action_section_title_padding_start</item>
+        <item name="android:paddingEnd">@dimen/spacing_extra_large</item>
+        <item name="android:paddingTop">@dimen/reader_action_section_title_padding_top</item>
+        <item name="android:paddingBottom">@dimen/reader_action_section_title_padding_bottom</item>
+    </style>
+
+    <style name="Widget.App.Reader.ActionMore" parent="Widget.App.Button.Tonal">
+        <item name="android:minHeight">@dimen/reader_action_more_min_height</item>
+        <item name="icon">@drawable/ic_small_arrow_down</item>
+        <item name="iconGravity">textEnd</item>
+    </style>
+
+    <style name="Widget.App.Reader.OverlayPanel" parent="">
+        <item name="android:background">@drawable/bg_reader_overlay_panel</item>
+        <item name="android:elevation">@dimen/elevation_level2</item>
+        <item name="android:requiresFadingEdge">vertical</item>
+        <item name="android:fadingEdgeLength">@dimen/reader_overlay_panel_fading_edge</item>
+        <item name="android:scrollbars">none</item>
+    </style>
+
+    <style name="Widget.App.Reader.OverlayPill" parent="">
+        <item name="android:background">@drawable/bg_reader_overlay_pill</item>
+        <item name="android:elevation">@dimen/elevation_level2</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:minHeight">@dimen/touch_target</item>
+        <item name="android:paddingStart">@dimen/reader_overlay_pill_padding_horizontal</item>
+        <item name="android:paddingEnd">@dimen/reader_overlay_pill_padding_horizontal</item>
+        <item name="android:paddingTop">@dimen/reader_overlay_pill_padding_vertical</item>
+        <item name="android:paddingBottom">@dimen/reader_overlay_pill_padding_vertical</item>
+    </style>
+
+    <style name="Widget.App.Reader.OverlayToolbar" parent="Widget.App.Reader.OverlayPill">
+        <item name="android:paddingStart">@dimen/reader_toolbar_padding</item>
+        <item name="android:paddingEnd">@dimen/reader_toolbar_padding</item>
+        <item name="android:paddingTop">@dimen/reader_toolbar_padding</item>
+        <item name="android:paddingBottom">@dimen/reader_toolbar_padding</item>
+    </style>
+
+    <style name="Widget.App.Reader.OverlayButton" parent="Widget.App.Button.FullscreenOverlay">
+        <item name="android:textAppearance">?attr/textAppearanceLabelLarge</item>
+        <item name="android:maxWidth">@dimen/reader_overlay_button_max_width</item>
+        <item name="android:minHeight">@dimen/touch_target</item>
+        <item name="android:minWidth">@dimen/touch_target</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:paddingStart">@dimen/reader_overlay_button_padding</item>
+        <item name="android:paddingEnd">@dimen/reader_overlay_button_padding_end</item>
+        <item name="android:paddingTop">@dimen/spacing_small</item>
+        <item name="android:paddingBottom">@dimen/spacing_small</item>
+        <item name="android:layout_marginTop">@dimen/list_group_gap</item>
+        <item name="android:layout_marginBottom">@dimen/list_group_gap</item>
+        <item name="iconSize">@dimen/icon_size</item>
+        <item name="iconPadding">@dimen/reader_overlay_button_icon_padding</item>
+        <item name="iconGravity">start</item>
+        <item name="toggleCheckedStateOnClick">false</item>
+    </style>
+
+    <style name="Widget.App.Reader.OverlayValue" parent="">
+        <item name="android:textAppearance">?attr/textAppearanceLabelLarge</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:gravity">center</item>
+        <item name="android:minWidth">@dimen/reader_overlay_value_min_width</item>
+        <item name="android:maxLines">1</item>
+    </style>
+
+    <style name="Widget.App.Reader.BottomBar" parent="Widget.App.DockedToolbar">
+        <item name="backgroundTint">@color/top_bar_reader_pill</item>
+        <item name="android:paddingStart">0dp</item>
+        <item name="android:paddingEnd">0dp</item>
+        <item name="android:fitsSystemWindows">false</item>
+    </style>
+
+    <style name="Widget.App.Reader.BottomBarButton" parent="Widget.App.IconButton.Tonal" />
+
+    <style name="Widget.App.Reader.TopBarPage" parent="">
+        <item name="android:textAppearance">?attr/textAppearanceTitleMedium</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <style name="Widget.App.Reader.TopBarTitle" parent="">
+        <item name="android:textAppearance">@style/TextAppearance.App.TopBarTitle</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:gravity">center_vertical|start</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:textDirection">firstStrong</item>
+        <item name="android:textAlignment">textStart</item>
+    </style>
+
+    <style name="Widget.App.Reader.MetadataTitle" parent="Widget.App.SheetTitle">
+        <item name="android:paddingStart">@dimen/spacing_extra_large</item>
+        <item name="android:paddingEnd">@dimen/spacing_extra_large</item>
+        <item name="android:paddingBottom">@dimen/spacing_extra_small</item>
+        <item name="android:textAlignment">viewStart</item>
+    </style>
+
+    <style name="Widget.App.Reader.MetadataSection" parent="">
+        <item name="android:paddingStart">@dimen/spacing_extra_large</item>
+        <item name="android:paddingEnd">@dimen/spacing_extra_large</item>
+        <item name="android:paddingTop">@dimen/spacing_large</item>
+        <item name="android:paddingBottom">@dimen/spacing_small</item>
+    </style>
+
+    <style name="Widget.App.Reader.MetadataSection.Icon" parent="">
+        <item name="android:layout_marginEnd">@dimen/spacing_small</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="tint">?attr/colorPrimary</item>
+    </style>
+
+    <style name="Widget.App.Reader.MetadataSection.Title" parent="">
+        <item name="android:textAppearance">?attr/textAppearanceTitleSmall</item>
+        <item name="android:textColor">?attr/colorPrimary</item>
+        <item name="android:textAlignment">viewStart</item>
+    </style>
+
+    <style name="Widget.App.Reader.MetadataLine" parent="">
+        <item name="android:layout_marginStart">@dimen/spacing_large</item>
+        <item name="android:layout_marginEnd">@dimen/spacing_large</item>
+        <item name="android:layout_marginBottom">@dimen/list_group_gap</item>
+    </style>
+
+    <style name="Widget.App.Reader.MetadataCell" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">?attr/colorSurfaceContainerHighest</item>
+        <item name="cardElevation">0dp</item>
+        <item name="strokeWidth">0dp</item>
+        <item name="android:minHeight">@dimen/row_min_height</item>
+        <item name="contentPaddingLeft">@dimen/file_property_cell_padding_horizontal</item>
+        <item name="contentPaddingRight">@dimen/file_property_cell_padding_horizontal</item>
+        <item name="contentPaddingTop">@dimen/file_property_cell_padding_vertical</item>
+        <item name="contentPaddingBottom">@dimen/file_property_cell_padding_vertical</item>
+        <item name="android:longClickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <style name="Widget.App.Reader.MetadataLabel" parent="">
+        <item name="android:textAppearance">?attr/textAppearanceLabelMedium</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+        <item name="android:textAlignment">viewStart</item>
+    </style>
+
+    <style name="Widget.App.Reader.MetadataValue" parent="">
+        <item name="android:textAppearance">?attr/textAppearanceBodyLarge</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:textAlignment">viewStart</item>
+        <item name="android:paddingTop">@dimen/spacing_hairline</item>
+    </style>
+
+    <style name="Widget.App.Reader.FloatingCard" parent="Widget.App.Card">
+        <item name="cardBackgroundColor">?attr/colorSurfaceContainerHigh</item>
+        <item name="cardElevation">@dimen/elevation_level2</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.App.SectionCard</item>
+        <item name="contentPaddingLeft">@dimen/card_padding</item>
+        <item name="contentPaddingRight">@dimen/spacing_small</item>
+        <item name="contentPaddingTop">@dimen/spacing_small</item>
+        <item name="contentPaddingBottom">@dimen/card_padding</item>
+    </style>
+
+    <style name="Widget.App.Reader.PickFileButton" parent="Widget.App.Button">
+        <item name="android:layout_marginTop">@dimen/spacing_extra_large</item>
+        <item name="icon">@drawable/ic_folder</item>
+    </style>
+
+    <style name="Widget.App.Reader.BrightnessSeekBar" parent="Widget.AppCompat.SeekBar">
+        <item name="android:minWidth">@dimen/reader_overlay_slider_min_width</item>
+        <item name="android:paddingTop">@dimen/spacing_medium</item>
+        <item name="android:paddingBottom">@dimen/spacing_medium</item>
+        <item name="android:progressTint">?attr/colorPrimary</item>
+        <item name="android:progressBackgroundTint">?attr/colorOutline</item>
+        <item name="android:thumbTint">?attr/colorPrimary</item>
+    </style>
+
+    <style name="Widget.App.Reader.SnackbarIconButton" parent="Widget.App.IconButton">
+        <item name="iconTint">@color/reader_snackbar_icon</item>
+        <item name="rippleColor">@color/reader_snackbar_ripple</item>
+    </style>
+
+    <style name="TextAppearance.App.Reader.SnackbarAction" parent="TextAppearance.App.LabelLarge">
+        <item name="android:textColor">@color/reader_snackbar_action_text</item>
+    </style>
+
+    <style name="Widget.App.Reader.SearchCounter" parent="">
+        <item name="android:textAppearance">?attr/textAppearanceLabelLarge</item>
+        <item name="android:textColor">?attr/colorOnSurfaceInverse</item>
+        <item name="android:fontFeatureSettings">tnum</item>
+        <item name="android:gravity">center</item>
+        <item name="android:minWidth">@dimen/touch_target</item>
+        <item name="android:paddingStart">@dimen/spacing_extra_small</item>
+        <item name="android:paddingEnd">@dimen/spacing_extra_small</item>
+        <item name="android:maxLines">1</item>
+    </style>
+
+    <style name="Widget.App.Reader.SearchArrowButton" parent="Widget.App.Reader.SnackbarIconButton">
+        <item name="iconTint">?attr/colorOnSurfaceInverse</item>
+    </style>
+</resources>

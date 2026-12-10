@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by Mudlej. License is GPLv3. -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="@color/reader_snackbar_ripple">
+    <item android:id="@android:id/mask">
+        <shape>
+            <corners android:radius="@dimen/corner_full" />
+            <solid android:color="@android:color/white" />
+        </shape>
+    </item>
+</ripple>

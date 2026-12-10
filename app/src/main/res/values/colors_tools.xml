@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by Mudlej. License is GPLv3. -->
+<resources>
+    <color name="text_mode_light_background">#FAFAF7</color>
+    <color name="text_mode_light_text">#1C1C1C</color>
+    <color name="text_mode_light_label">#5E5E5E</color>
+    <color name="text_mode_light_pill">#EDEDE8</color>
+
+    <color name="text_mode_sepia_background">#F4ECD8</color>
+    <color name="text_mode_sepia_text">#2B2118</color>
+    <color name="text_mode_sepia_label">#69523A</color>
+    <color name="text_mode_sepia_pill">#E9DDC2</color>
+
+    <color name="text_mode_dark_background">#1E1F22</color>
+    <color name="text_mode_dark_text">#E8EAED</color>
+    <color name="text_mode_dark_label">#B0B4BA</color>
+    <color name="text_mode_dark_pill">#2E3034</color>
+
+    <color name="text_mode_black_background">#000000</color>
+    <color name="text_mode_black_text">#EEEEEE</color>
+    <color name="text_mode_black_label">#B4B4B4</color>
+    <color name="text_mode_black_pill">#1F1F1F</color>
+
+    <color name="text_mode_dracula_background">#282A36</color>
+    <color name="text_mode_dracula_text">#F8F8F2</color>
+    <color name="text_mode_dracula_label">#9AA5CE</color>
+    <color name="text_mode_dracula_pill">#383A4A</color>
+</resources>

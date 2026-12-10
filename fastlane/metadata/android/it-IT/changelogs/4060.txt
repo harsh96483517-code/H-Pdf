@@ -1,0 +1,7 @@
+MJ PDF 3.2.1: Schermo intero per PDF, recenti prima e correzioni:
+• Schermo intero ricorda per ogni PDF rotazione, zoom, blocchi, Nascondi margini e Scorrimento automatico
+• La Libreria mostra prima i PDF più recenti
+• Pagine scure: bordi visibili nei temi scuri
+• La scansione trova tutti i PDF nelle cartelle scelte
+• Tastiera subito pronta nei campi dei moduli
+• Traduzioni aggiornate in 16 lingue

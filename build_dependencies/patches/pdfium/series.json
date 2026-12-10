@@ -1,0 +1,73 @@
+{
+  "url": "https://pdfium.googlesource.com/pdfium.git",
+  "revision": "1f02bc7d908ab301fa2a2babd87226a19311ff38",
+  "gn_args": [
+    "target_os = \"android\"",
+    "is_debug = false",
+    "is_component_build = false",
+    "pdf_is_standalone = true",
+    "pdf_use_partition_alloc = false",
+    "pdf_enable_v8 = false",
+    "pdf_enable_xfa = false",
+    "pdf_use_skia = false",
+    "enable_rust = false",
+    "clang_use_chrome_plugins = false",
+    "symbol_level = 1",
+    "optimize_for_size = false",
+    "use_thin_lto = false",
+    "use_siso = false",
+    "use_remoteexec = false",
+    "default_min_sdk_version = 23"
+  ],
+  "patches": [
+    {
+      "file": "standalone.patch",
+      "sha256": "200e1c8885d566d82e0e3a013aa6af3f0c8aa11c7a568b266e6cd561fb8bfe16"
+    },
+    {
+      "file": "arabic-01-actualtext.patch",
+      "sha256": "aacb0194ab63b5faffdcd9f0e82f2ce951acbfa7aba984a8e4e758f3868cd884"
+    },
+    {
+      "file": "arabic-02-logical-units.patch",
+      "sha256": "20fab4e7a012c5177a2c9459826909aa2ee78c814e7b723148b3a27bbdb05862"
+    },
+    {
+      "file": "arabic-03-rtl-semantic.patch",
+      "sha256": "0e37dfd1a8ad1b23a729f880e6497e7b5c6afb5762eb580acec2d1a18b1df74e"
+    },
+    {
+      "file": "arabic-04-detached-marks.patch",
+      "sha256": "f8436f8fc37b6a1822123f40927ad63d979a8b6e911957b2a943695546ee89af"
+    },
+    {
+      "file": "save-unreferenced-objects.patch",
+      "sha256": "185fdf6ca0ecc9ca8fb249d963639f699b93aa96e4540bcd0d50374ac905a1ed"
+    },
+    {
+      "file": "libjpeg-arithmetic-decoding.patch",
+      "sha256": "4ddab170cd7766348471e6c1217630d07b584d1cb117a2dc29fecbdbf10ee766",
+      "repository": "third_party/libjpeg_turbo"
+    },
+    {
+      "file": "arithmetic-jpeg-test.patch",
+      "sha256": "4577a0f8f66763ce7dcc30a6c0e1a5bc142d043d18c2fcd8ffdd8bfc9cafccfe"
+    },
+    {
+      "file": "content-stream-budget.patch",
+      "sha256": "c3e8818a16db9dd793b45a93ea57843fd79066e09295d7f844c908ce8867d1f3"
+    },
+    {
+      "file": "missing-glyph-fallback.patch",
+      "sha256": "01b99db6f074c5affe4160442cc970c2279defc67d8f5e70810dcb667960b2d3"
+    },
+    {
+      "file": "page-without-content.patch",
+      "sha256": "bab7d0e727008ca9d715bf9810b7ffb7bd2201bf6961ad0b611b32ee833b7531"
+    },
+    {
+      "file": "tounicode-compact-maps.patch",
+      "sha256": "1e11b64864404cdeebab97b520f35487c327b4973cff21f05915ceae3865e12f"
+    }
+  ]
+}

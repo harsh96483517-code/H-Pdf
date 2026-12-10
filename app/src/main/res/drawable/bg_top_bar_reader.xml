@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by Mudlej. License is GPLv3. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/top_bar_strip">
+        <shape>
+            <solid android:color="?attr/colorSurface" />
+        </shape>
+    </item>
+    <item
+        android:left="@dimen/top_bar_reader_pill_inset_horizontal"
+        android:top="@dimen/top_bar_pill_inset_top"
+        android:right="@dimen/top_bar_reader_pill_inset_horizontal"
+        android:bottom="@dimen/top_bar_reader_pill_inset_bottom">
+        <shape>
+            <corners android:radius="@dimen/corner_full" />
+            <solid android:color="@color/top_bar_reader_pill" />
+        </shape>
+    </item>
+</layer-list>

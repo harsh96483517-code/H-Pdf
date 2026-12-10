@@ -1,0 +1,7 @@
+MJ PDF 3.2.2: snellere markeringen, soepeler selecteren en oplossingen:
+• Mijn markeringen en Mijn notities openen meteen
+• Selectiehandvatten volgen je vinger zonder vertraging
+• Pagina's vol markeringen scrollen soepel
+• Paginaranden verwijderen, een nieuwe instelling, brengt randloze pagina's terug
+• Geen crashes meer bij PDF's met heel lange pagina's of veel lettertypen
+• Koreaans, en een nieuw app-pictogram

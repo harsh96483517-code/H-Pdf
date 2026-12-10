@@ -1,0 +1,171 @@
+diff --git a/core/fpdfapi/font/cpdf_tounicodemap.cpp b/core/fpdfapi/font/cpdf_tounicodemap.cpp
+index b2e53b0f4d398ca504b3434982b9ee04c8767918..f622a5da837d3124f54bfc6b18f6848021d5b819 100644
+--- a/core/fpdfapi/font/cpdf_tounicodemap.cpp
++++ b/core/fpdfapi/font/cpdf_tounicodemap.cpp
+@@ -28,6 +28,8 @@ constexpr uint32_t kCidLimit = 0xffff;
+ // but not too high to prevent fuzzers from slowing down fuzzing.
+ constexpr int kOutOfSpecBFLimit = 160000;
+ 
++constexpr size_t kCompactSlack = 0x20000;
++
+ WideString StringDataAdd(WideString str) {
+   WideString ret;
+   wchar_t value = 1;
+@@ -55,8 +57,8 @@ CPDF_ToUnicodeMap::CPDF_ToUnicodeMap(RetainPtr<const CPDF_Stream> pStream) {
+ CPDF_ToUnicodeMap::~CPDF_ToUnicodeMap() = default;
+ 
+ WideString CPDF_ToUnicodeMap::Lookup(uint32_t charcode) const {
+-  auto it = map_.find(charcode);
+-  if (it == map_.end()) {
++  const std::pair<uint32_t, uint32_t>* it = FindEntry(map_, charcode);
++  if (!it) {
+     if (!base_map_) {
+       return WideString();
+     }
+@@ -75,8 +77,35 @@ WideString CPDF_ToUnicodeMap::Lookup(uint32_t charcode) const {
+ }
+ 
+ uint32_t CPDF_ToUnicodeMap::ReverseLookup(wchar_t unicode) const {
+-  auto it = reverse_map_.find(unicode);
+-  return it != reverse_map_.end() ? it->second : 0;
++  const std::pair<uint32_t, uint32_t>* it = FindEntry(reverse_map_, unicode);
++  return it ? it->second : 0;
++}
++
++const std::pair<uint32_t, uint32_t>* CPDF_ToUnicodeMap::FindEntry(
++    const Entries& entries,
++    uint32_t key) {
++  auto it = std::ranges::lower_bound(entries, key, {},
++                                     &std::pair<uint32_t, uint32_t>::first);
++  return it != entries.end() && it->first == key ? &*it : nullptr;
++}
++
++void CPDF_ToUnicodeMap::CompactLastWins(Entries& entries) {
++  std::ranges::stable_sort(entries, {}, &std::pair<uint32_t, uint32_t>::first);
++  size_t kept = 0;
++  for (size_t i = 0; i < entries.size(); ++i) {
++    if (i + 1 < entries.size() && entries[i + 1].first == entries[i].first) {
++      continue;
++    }
++    entries[kept++] = entries[i];
++  }
++  entries.resize(kept);
++}
++
++void CPDF_ToUnicodeMap::CompactMaps() {
++  CompactLastWins(map_);
++  CompactLastWins(reverse_map_);
++  compact_threshold_ =
++      2 * std::max(map_.size(), reverse_map_.size()) + kCompactSlack;
+ }
+ 
+ size_t CPDF_ToUnicodeMap::GetUnicodeCountByCharcodeForTesting(
+@@ -172,6 +201,9 @@ void CPDF_ToUnicodeMap::Load(RetainPtr<const CPDF_Stream> pStream) {
+   if (cid_set != CIDSet::kUnknown) {
+     base_map_ = CPDF_FontGlobals::GetInstance()->GetCID2UnicodeMap(cid_set);
+   }
++  CompactMaps();
++  map_.shrink_to_fit();
++  reverse_map_.shrink_to_fit();
+ }
+ 
+ ByteStringView CPDF_ToUnicodeMap::HandleBeginBFChar(
+@@ -378,8 +410,11 @@ void CPDF_ToUnicodeMap::InsertIntoMaps(uint32_t code, uint32_t destcode) {
+   // superceded preceding maps." A later bfchar or bfrange entry therefore
+   // replaces an earlier mapping for the same code, which subset fonts rely on
+   // when a catch-all bfrange is followed by overrides for individual codes.
+-  map_[code] = destcode;
+-  reverse_map_[destcode] = code;
++  map_.emplace_back(code, destcode);
++  reverse_map_.emplace_back(destcode, code);
++  if (std::max(map_.size(), reverse_map_.size()) > compact_threshold_) {
++    CompactMaps();
++  }
+ 
+   // TODO(crbug.com/554790604): Two rough edges remain here.
+   //
+diff --git a/core/fpdfapi/font/cpdf_tounicodemap.h b/core/fpdfapi/font/cpdf_tounicodemap.h
+index 1b270ccf21ba635fec60cec20b1d7bea806c95cb..c124b60849ba8bc7cc2aacca4636fe042884d168 100644
+--- a/core/fpdfapi/font/cpdf_tounicodemap.h
++++ b/core/fpdfapi/font/cpdf_tounicodemap.h
+@@ -7,8 +7,8 @@
+ #ifndef CORE_FPDFAPI_FONT_CPDF_TOUNICODEMAP_H_
+ #define CORE_FPDFAPI_FONT_CPDF_TOUNICODEMAP_H_
+ 
+-#include <map>
+ #include <optional>
++#include <utility>
+ #include <vector>
+ 
+ #include "core/fxcrt/fx_string.h"
+@@ -51,17 +51,25 @@ class CPDF_ToUnicodeMap {
+   // Inserts a new entry into `map_` and `reverse_map_`.
+   void InsertIntoMaps(uint32_t code, uint32_t destcode);
+ 
++  using Entries = std::vector<std::pair<uint32_t, uint32_t>>;
++
++  static void CompactLastWins(Entries& entries);
++  void CompactMaps();
++  static const std::pair<uint32_t, uint32_t>* FindEntry(const Entries& entries,
++                                                         uint32_t key);
++
+   // Key: charcode
+   // Value: unicode
+   // If a charcode is mapped more than once, this stores the last mapping, as
+   // later map entries supersede earlier ones.
+-  std::map<uint32_t, uint32_t> map_;
++  Entries map_;
+   // Key: unicode
+   // Value: charcode
+   // Several charcodes may map to one unicode, so `reverse_map_` may have fewer
+   // entries than `map_`. On such a collision this stores the last charcode,
+   // matching how `map_` resolves a charcode mapped more than once.
+-  std::map<uint32_t, uint32_t> reverse_map_;
++  Entries reverse_map_;
++  size_t compact_threshold_ = 0;
+ 
+   UnownedPtr<const CPDF_CID2UnicodeMap> base_map_;
+   std::vector<WideString> multi_char_vec_;
+diff --git a/core/fpdfapi/font/cpdf_tounicodemap_unittest.cpp b/core/fpdfapi/font/cpdf_tounicodemap_unittest.cpp
+index 73cad9924d889405614d3373a1532ac0880f023c..7257b125976e4c114a1372eafe0b4857b7cf52ca 100644
+--- a/core/fpdfapi/font/cpdf_tounicodemap_unittest.cpp
++++ b/core/fpdfapi/font/cpdf_tounicodemap_unittest.cpp
+@@ -4,7 +4,10 @@
+ 
+ #include "core/fpdfapi/font/cpdf_tounicodemap.h"
+ 
++#include <stdio.h>
++
+ #include "core/fpdfapi/parser/cpdf_stream.h"
++#include "core/fxcrt/fx_string_wrappers.h"
+ #include "core/fxcrt/retain_ptr.h"
+ #include "core/fxcrt/span.h"
+ #include "testing/gmock/include/gmock/gmock.h"
+@@ -439,3 +442,27 @@ TEST(CPDFToUnicodeMapTest, NonBmpUnicodeLookup) {
+   EXPECT_EQ(0u, map.ReverseLookup(0x20676));
+ #endif
+ }
++
++TEST(CPDFToUnicodeMapTest, FullRangeMapsKeepTheLastMappingAcrossCompaction) {
++  fxcrt::ostringstream input;
++  auto write_pass = [&input](bool identity) {
++    input << "256 beginbfrange\n";
++    for (int high = 0; high < 256; ++high) {
++      char line[32];
++      snprintf(line, sizeof(line), "<%02X00> <%02XFF> <%04X>\n", high, high,
++               identity ? high << 8 : 0x41);
++      input << line;
++    }
++    input << "endbfrange\n";
++  };
++  write_pass(true);
++  write_pass(false);
++  write_pass(true);
++  CPDF_ToUnicodeMap map(pdfium::MakeRetain<CPDF_Stream>(&input));
++  EXPECT_EQ(L"\u1234", map.Lookup(0x1234));
++  EXPECT_EQ(L"\u00ff", map.Lookup(0x00ff));
++  EXPECT_EQ(0x1234u, map.ReverseLookup(0x1234));
++  EXPECT_EQ(0x0041u, map.ReverseLookup(0x0041));
++  EXPECT_EQ(1u, map.GetUnicodeCountByCharcodeForTesting(0x1234u));
++  EXPECT_EQ(L"", map.Lookup(0x10000));
++}

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by Mudlej. License is GPLv3. -->
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/searchPreviousButton"
+        style="@style/Widget.App.Reader.SearchArrowButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical"
+        android:layout_marginStart="@dimen/spacing_small"
+        android:contentDescription="@string/previous_search_result"
+        app:icon="@drawable/ic_chevron_left" />
+
+    <TextView
+        android:id="@+id/searchCounter"
+        style="@style/Widget.App.Reader.SearchCounter"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/searchNextButton"
+        style="@style/Widget.App.Reader.SearchArrowButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical"
+        android:layout_marginEnd="@dimen/spacing_small"
+        android:contentDescription="@string/next_search_result"
+        app:icon="@drawable/ic_chevron_right" />
+</merge>

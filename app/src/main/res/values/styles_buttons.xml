@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by Mudlej. License is GPLv3. -->
+<resources>
+    <style name="Widget.App.Button" parent="Widget.Material3Expressive.Button" />
+
+    <style name="Widget.App.Button.Tonal" parent="Widget.Material3Expressive.Button.TonalButton" />
+
+    <style name="Widget.App.Button.Outlined" parent="Widget.Material3Expressive.Button.OutlinedButton" />
+
+    <style name="Widget.App.Button.Text" parent="Widget.Material3Expressive.Button.TextButton" />
+
+    <style name="Widget.App.Button.Tonal.Bounded">
+        <item name="android:maxWidth">@dimen/fs_button_max_width</item>
+        <item name="android:maxLines">2</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <style name="Widget.App.Button.Connected" parent="Widget.Material3Expressive.Button.OutlinedButton">
+        <item name="backgroundTint">@color/button_connected_background</item>
+        <item name="android:textColor">@color/button_connected_content</item>
+        <item name="iconTint">@color/button_connected_content</item>
+    </style>
+
+    <style name="Widget.App.ButtonToggleGroup" parent="Widget.Material3Expressive.MaterialButtonToggleGroup" />
+
+    <style name="Widget.App.ButtonGroup" parent="Widget.Material3Expressive.MaterialButtonGroup" />
+
+    <style name="Widget.App.IconButton" parent="Widget.Material3Expressive.Button.IconButton.Standard" />
+
+    <style name="Widget.App.IconButton.Filled" parent="Widget.Material3Expressive.Button.IconButton.Filled" />
+
+    <style name="Widget.App.IconButton.Tonal" parent="Widget.Material3Expressive.Button.IconButton.Tonal" />
+
+    <style name="Widget.App.IconButton.Outlined" parent="Widget.Material3Expressive.Button.IconButton.Outlined" />
+
+    <style name="Widget.App.FloatingActionButton" parent="Widget.Material3.FloatingActionButton.Primary">
+        <item name="backgroundTint">?attr/colorPrimary</item>
+        <item name="tint">?attr/colorOnPrimary</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.App.OpenPdfButton</item>
+    </style>
+
+    <style name="Widget.App.Button.FullscreenOverlay" parent="Widget.App.Button.Tonal.Bounded">
+        <item name="android:gravity">start|center_vertical</item>
+        <item name="strokeWidth">0dp</item>
+        <item name="elevation">@dimen/elevation_level0</item>
+        <item name="android:elevation">@dimen/elevation_level0</item>
+        <item name="backgroundTint">@color/fullscreen_button_background_tint</item>
+        <item name="android:backgroundTint">@color/fullscreen_button_background_tint</item>
+        <item name="android:textColor">@color/fullscreen_button_content_tint</item>
+        <item name="iconTint">@color/fullscreen_button_content_tint</item>
+        <item name="rippleColor">@color/fullscreen_button_ripple</item>
+        <item name="android:textSize">@dimen/fs_button_text_size</item>
+        <item name="iconPadding">@dimen/fs_button_icon_padding</item>
+    </style>
+</resources>

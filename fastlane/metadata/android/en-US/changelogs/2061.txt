@@ -1,0 +1,7 @@
+MJ PDF 3.2.2: faster highlights, smoother selection, and fixes:
+• My Highlights and My Notes open right away
+• Selection handles follow your finger without lag
+• Pages full of highlights scroll smoothly
+• Remove Page Borders, a new setting, brings back edge to edge pages
+• No more crashes on PDFs with very tall pages or many fonts
+• Korean, and a new app icon

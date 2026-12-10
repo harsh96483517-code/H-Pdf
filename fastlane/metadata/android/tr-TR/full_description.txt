@@ -1,0 +1,55 @@
+<i>MJ PDF</i> hızlı, basit ama güçlü ve tamamen ücretsiz bir PDF okuyucudur. Güçlü bir okuyucuyu eksiksiz bir kitaplık yöneticisiyle birleştirir ve gizliliğinize saygı duyar.
+
+<b>Kitaplık</b>
+
+* Son, Kitaplık ve Klasörler sekmeleriyle ana ekran.
+* Kaldığınız yerden okumaya devam edin, ayrıntılı okuma geçmişiyle.
+* Okuma durumlarıyla düzenleyin (okunacak, okunuyor, tamamlandı ve daha fazlası).
+* Cihazınıza bir dosya yöneticisi gibi göz atın, SD kartlar dahil.
+* Cihazınızdaki her PDF'i arayın.
+* Tarihe, boyuta, sayfa sayısına veya ilerlemeye göre sıralayın; başlanmamış, yer imli veya notlu kitapları filtreleyin.
+* Bir PDF'i ana ekranınıza sabitleyin.
+
+<b>Okuyucu</b>
+
+* Hızlı ve akıcı, net metinle ve hem uygulama hem PDF için koyu modla.
+* Cihazınızın dinamik renkleri dahil renk temalı Material 3 Expressive tasarım.
+* Yapılandırılabilir kısayol düğmeleriyle gerçek tam ekran.
+* Metni vurgulayın veya altını çizin, notlar ve yapışkan notlar ekleyin, PDF'e kaydedin.
+* El yazısı imzalar çizin ve keskin vektör çizgiler olarak PDF'e kaydedin.
+* PDF formlarını doldurun.
+* Kopyala, paylaş, web'de ara, çevir ve sözlük eylemleriyle metin seçin.
+* Alıntıları kitabın adı ve tema seçimiyle görsel olarak paylaşın.
+* Metin modu: herhangi bir PDF'i başlıklar, görseller, grafikler, yazı tipleri ve temalarla e-kitap gibi okuyun.
+* Sayfaları açık bir kitap gibi eşleştiren çift sayfa modu.
+* Okuyucu içinde canlı sonuçlar ve ileri/geri gezinmeyle güçlü arama.
+* İçindekiler tablosu, kullanıcı yer imleri, gömülü bağlantılar ve tarayıcı benzeri gezinme geçmişi.
+* Sağdan sola okuma, kenar boşluklarını gizleme, otomatik kaydırma, parlaklık kontrolü, yakınlaştırma kilidi.
+* Parola korumalı ve çevrimiçi PDF'leri açın, paylaşın, yazdırın ve kopya kaydedin.
+* Okuduklarınız hakkında hiçbir şey kaydetmeyen gizli mod.
+* Ayarlarınızı ve okuma ilerlemenizi yedekleyin ve geri yükleyin.
+
+<b>İzinler ve gizlilik</b>
+
+PDF'leriniz ve okuma verileriniz cihazınızda kalır. MJ PDF'te hiçbir türde reklam veya izleme yoktur.
+
+Uygulama çökerse, sorunu teşhis etmeye yardımcı olması için teknik bir rapor göndermeyi seçebilirsiniz. Rapor bir yığın izi, uygulama sürümü, çökme zamanı, paket adı, Android sürümü, telefon modeli, logcat ve kullanılabilir bellek içerir. PDF belgelerinizi içermez ve onayınız olmadan asla gönderilmez.
+
+Belirli özellikleri sunmak için aşağıdaki izinler gereklidir:
+
+* İnternet: bağlantılardan PDF açmak ve yalnızca onaylarsanız çökme raporları göndermek.
+* Depolama / tüm dosyalara erişim: cihaz ve çıkarılabilir depolama genelinde PDF'leri bulmak, açmak, yeniden adlandırmak, silmek ve yönetmek.
+
+<b>Bağlantılar</b>
+
+* Resmi sayfa: https://mudlej.com/projects/mj-pdf
+* Kaynak kodu: https://gitlab.com/mudlej_android/mj_pdf_reader
+* Sorunlar ve istekler: https://github.com/mudlej/mj_pdf/
+
+<b>Yazar</b>
+
+* MJ PDF, Mudlej tarafından yapılmıştır (https://mudlej.com).
+
+<b>Lisans</b>
+
+MJ PDF, GPLv3 lisansını kullanır.

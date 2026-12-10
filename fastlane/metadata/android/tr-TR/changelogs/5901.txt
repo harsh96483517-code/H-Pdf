@@ -1,0 +1,9 @@
+MJ PDF 3.2.0: yeni görünüm ve birçok isteğiniz:
+• Material 3 Expressive tasarım, yeni simge ve renk temaları
+• Metin modu görselleri, grafikleri ve başlıkları gösteriyor
+• Her yere not, altı çizili metin ve istediğiniz vurgu rengi
+• Kitaplık için yeni sıralama ve filtreleme
+• Daha keskin metin, karanlık mod fotoğrafları artık ters çevirmiyor
+• Kopya kaydet, Ana ekrana ekle, PDF'i Yeniden Adlandır
+• Bir alt çubuk ve tam satıra giden bağlantılar
+• Japonca ve Çekçe çeviriler ile birçok iyileştirme

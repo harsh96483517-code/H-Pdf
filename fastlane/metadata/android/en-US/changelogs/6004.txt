@@ -1,0 +1,7 @@
+MJ PDF 3.2.1: fullscreen per PDF, newest first, and fixes:
+• Fullscreen remembers each PDF's own rotation, zoom, locks, Hide Margins and Auto Scroll
+• The Library lists your newest PDFs first
+• Dark pages show their edges in dark themes
+• Scanning chosen folders finds every PDF in them
+• The keyboard opens right away in form fields
+• Translation updates in 16 languages

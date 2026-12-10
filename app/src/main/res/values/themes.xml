@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by Mudlej. License is GPLv3. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Base.Theme.App" parent="Theme.Material3Expressive.DayNight">
+        <item name="colorPrimary">@color/md_theme_primary</item>
+        <item name="colorOnPrimary">@color/md_theme_onPrimary</item>
+        <item name="colorPrimaryContainer">@color/md_theme_primaryContainer</item>
+        <item name="colorOnPrimaryContainer">@color/md_theme_onPrimaryContainer</item>
+        <item name="colorPrimaryInverse">@color/md_theme_inversePrimary</item>
+        <item name="colorSecondary">@color/md_theme_secondary</item>
+        <item name="colorOnSecondary">@color/md_theme_onSecondary</item>
+        <item name="colorSecondaryContainer">@color/md_theme_secondaryContainer</item>
+        <item name="colorOnSecondaryContainer">@color/md_theme_onSecondaryContainer</item>
+        <item name="colorTertiary">@color/md_theme_tertiary</item>
+        <item name="colorOnTertiary">@color/md_theme_onTertiary</item>
+        <item name="colorTertiaryContainer">@color/md_theme_tertiaryContainer</item>
+        <item name="colorOnTertiaryContainer">@color/md_theme_onTertiaryContainer</item>
+        <item name="colorError">@color/md_theme_error</item>
+        <item name="colorOnError">@color/md_theme_onError</item>
+        <item name="colorErrorContainer">@color/md_theme_errorContainer</item>
+        <item name="colorOnErrorContainer">@color/md_theme_onErrorContainer</item>
+        <item name="android:colorBackground">@color/md_theme_surface</item>
+        <item name="colorOnBackground">@color/md_theme_onBackground</item>
+        <item name="colorSurface">@color/md_theme_surface</item>
+        <item name="colorOnSurface">@color/md_theme_onSurface</item>
+        <item name="colorSurfaceVariant">@color/md_theme_surfaceVariant</item>
+        <item name="colorOnSurfaceVariant">@color/md_theme_onSurfaceVariant</item>
+        <item name="colorSurfaceContainerLowest">@color/md_theme_surfaceContainerLowest</item>
+        <item name="colorSurfaceContainerLow">@color/md_theme_surfaceContainerLow</item>
+        <item name="colorSurfaceContainer">@color/md_theme_surfaceContainer</item>
+        <item name="colorSurfaceContainerHigh">@color/md_theme_surfaceContainerHigh</item>
+        <item name="colorSurfaceContainerHighest">@color/md_theme_surfaceContainerHighest</item>
+        <item name="colorSurfaceBright">@color/md_theme_surface</item>
+        <item name="colorSurfaceDim">@color/md_theme_surfaceContainerHigh</item>
+        <item name="colorSurfaceInverse">@color/md_theme_inverseSurface</item>
+        <item name="colorOnSurfaceInverse">@color/md_theme_inverseOnSurface</item>
+        <item name="colorOutline">@color/md_theme_outline</item>
+        <item name="colorOutlineVariant">@color/md_theme_outlineVariant</item>
+        <item name="elevationOverlayEnabled">false</item>
+
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">?attr/colorSurfaceContainerHigh</item>
+        <item name="android:windowLightStatusBar">?attr/isLightTheme</item>
+        <item name="android:enforceStatusBarContrast" tools:targetApi="q">false</item>
+        <item name="android:enforceNavigationBarContrast" tools:targetApi="q">false</item>
+        <item name="android:windowOptOutEdgeToEdgeEnforcement" tools:targetApi="35">true</item>
+
+        <item name="textAppearanceDisplayLarge">@style/TextAppearance.App.DisplayLarge</item>
+        <item name="textAppearanceDisplayMedium">@style/TextAppearance.App.DisplayMedium</item>
+        <item name="textAppearanceDisplaySmall">@style/TextAppearance.App.DisplaySmall</item>
+        <item name="textAppearanceHeadlineLarge">@style/TextAppearance.App.HeadlineLarge</item>
+        <item name="textAppearanceHeadlineMedium">@style/TextAppearance.App.HeadlineMedium</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.App.HeadlineSmall</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.App.TitleLarge</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.App.TitleMedium</item>
+        <item name="textAppearanceTitleSmall">@style/TextAppearance.App.TitleSmall</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.App.BodyLarge</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.App.BodyMedium</item>
+        <item name="textAppearanceBodySmall">@style/TextAppearance.App.BodySmall</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.App.LabelLarge</item>
+        <item name="textAppearanceLabelMedium">@style/TextAppearance.App.LabelMedium</item>
+        <item name="textAppearanceLabelSmall">@style/TextAppearance.App.LabelSmall</item>
+
+        <item name="shapeAppearanceCornerExtraSmall">@style/ShapeAppearance.App.Corner.ExtraSmall</item>
+        <item name="shapeAppearanceCornerSmall">@style/ShapeAppearance.App.Corner.Small</item>
+        <item name="shapeAppearanceCornerMedium">@style/ShapeAppearance.App.Corner.Medium</item>
+        <item name="shapeAppearanceCornerLarge">@style/ShapeAppearance.App.Corner.Large</item>
+        <item name="shapeAppearanceCornerExtraLarge">@style/ShapeAppearance.App.Corner.ExtraLarge</item>
+        <item name="listItemShapeAppearanceFirst">@style/ShapeAppearance.App.ListGroup.First</item>
+        <item name="listItemShapeAppearanceMiddle">@style/ShapeAppearance.App.ListGroup.Middle</item>
+        <item name="listItemShapeAppearanceLast">@style/ShapeAppearance.App.ListGroup.Last</item>
+        <item name="listItemShapeAppearanceSingle">@style/ShapeAppearance.App.ListGroup.Single</item>
+        <item name="listItemShapeAppearanceChecked">@style/ShapeAppearance.App.ListGroup.Pressed</item>
+        <item name="listItemShapeAppearancePressed">@style/ShapeAppearance.App.ListGroup.Pressed</item>
+        <item name="listItemShapeAppearanceFocused">@style/ShapeAppearance.App.ListGroup.Pressed</item>
+        <item name="listItemShapeAppearanceHovered">@style/ShapeAppearance.App.ListGroup.Pressed</item>
+
+        <item name="materialButtonStyle">@style/Widget.App.Button</item>
+        <item name="materialButtonTonalStyle">@style/Widget.App.Button.Tonal</item>
+        <item name="materialButtonOutlinedStyle">@style/Widget.App.Button.Outlined</item>
+        <item name="borderlessButtonStyle">@style/Widget.App.Button.Text</item>
+        <item name="materialIconButtonStyle">@style/Widget.App.IconButton</item>
+        <item name="materialIconButtonFilledStyle">@style/Widget.App.IconButton.Filled</item>
+        <item name="materialIconButtonFilledTonalStyle">@style/Widget.App.IconButton.Tonal</item>
+        <item name="materialIconButtonOutlinedStyle">@style/Widget.App.IconButton.Outlined</item>
+        <item name="materialButtonToggleGroupStyle">@style/Widget.App.ButtonToggleGroup</item>
+        <item name="materialButtonGroupStyle">@style/Widget.App.ButtonGroup</item>
+        <item name="floatingActionButtonStyle">@style/Widget.App.FloatingActionButton</item>
+        <item name="materialCardViewStyle">@style/Widget.App.Card</item>
+        <item name="chipStyle">@style/Widget.App.Chip.Assist</item>
+        <item name="chipGroupStyle">@style/Widget.App.ChipGroup</item>
+        <item name="textInputStyle">@style/Widget.App.TextInputLayout</item>
+        <item name="textInputOutlinedStyle">@style/Widget.App.TextInputLayout</item>
+        <item name="textInputOutlinedExposedDropdownMenuStyle">@style/Widget.App.TextInputLayout.Dropdown</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.App.MaterialAlertDialog</item>
+        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.App.BottomSheetDialog</item>
+        <item name="bottomSheetDragHandleStyle">@style/Widget.App.BottomSheet.DragHandle</item>
+        <item name="listItemLayoutStyle">@style/Widget.App.ListGroup</item>
+        <item name="listItemCardViewStyle">@style/Widget.App.ListGroup.Row</item>
+        <item name="listItemCardViewSegmentedStyle">@style/Widget.App.ListGroup.Row</item>
+        <item name="materialDividerStyle">@style/Widget.App.Divider</item>
+        <item name="materialSwitchStyle">@style/Widget.App.Switch</item>
+        <item name="sliderStyle">@style/Widget.App.Slider</item>
+        <item name="checkboxStyle">@style/Widget.App.CheckBox</item>
+        <item name="radioButtonStyle">@style/Widget.App.RadioButton</item>
+        <item name="linearProgressIndicatorStyle">@style/Widget.App.LinearProgressIndicator</item>
+        <item name="circularProgressIndicatorStyle">@style/Widget.App.CircularProgressIndicator</item>
+        <item name="popupMenuStyle">@style/Widget.App.PopupMenu</item>
+        <item name="listPopupWindowStyle">@style/Widget.App.PopupMenu.ListPopupWindow</item>
+        <item name="actionOverflowMenuStyle">@style/Widget.App.PopupMenu.Overflow</item>
+        <item name="popupMenuBackground">@drawable/bg_popup</item>
+        <item name="actionBarPopupTheme">@style/ThemeOverlay.App.PopupMenu</item>
+        <item name="tooltipStyle">@style/Widget.App.Tooltip</item>
+        <item name="snackbarStyle">@style/Widget.App.Snackbar</item>
+        <item name="snackbarTextViewStyle">@style/Widget.App.Snackbar.TextView</item>
+        <item name="snackbarButtonStyle">@style/Widget.App.Snackbar.Button</item>
+        <item name="actionBarTheme">@style/ThemeOverlay.App.ActionBar</item>
+        <item name="actionBarStyle">@style/Widget.App.ActionBar</item>
+        <item name="toolbarStyle">@style/Widget.App.Toolbar</item>
+        <item name="searchViewStyle">@style/Widget.App.SearchView.ActionBar</item>
+        <item name="materialTimePickerTheme">@style/ThemeOverlay.App.MaterialTimePicker</item>
+        <item name="materialSearchBarStyle">@style/Widget.App.SearchBar</item>
+        <item name="tabStyle">@style/Widget.App.TabLayout</item>
+        <item name="actionModeStyle">@style/Widget.App.ActionMode</item>
+        <item name="actionModeCloseButtonStyle">@style/Widget.App.ActionMode.CloseButton</item>
+        <item name="preferenceTheme">@style/ThemeOverlay.App.Preference</item>
+    </style>
+
+    <style name="Theme.App" parent="Base.Theme.App" />
+
+    <style name="Theme.App.NoActionBar">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowNoTitle">true</item>
+    </style>
+
+    <style name="Theme.App.Home" parent="Theme.App.NoActionBar">
+        <item name="windowActionModeOverlay">true</item>
+    </style>
+
+    <style name="ThemeOverlay.App.Incognito" parent="">
+        <item name="android:colorBackground">@color/incognito_surface</item>
+        <item name="colorSurface">@color/incognito_surface</item>
+        <item name="colorSurfaceBright">@color/incognito_surface</item>
+        <item name="colorSurfaceDim">@color/incognito_surface_container_high</item>
+        <item name="colorSurfaceContainerLowest">@color/incognito_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/incognito_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/incognito_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/incognito_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/incognito_surface_container_highest</item>
+        <item name="colorOnSurface">@color/incognito_on_surface</item>
+        <item name="colorOnBackground">@color/incognito_on_surface</item>
+        <item name="colorSurfaceVariant">@color/incognito_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/incognito_on_surface_variant</item>
+        <item name="colorOutline">@color/incognito_outline</item>
+        <item name="colorOutlineVariant">@color/incognito_outline_variant</item>
+        <item name="colorPrimaryContainer">@color/incognito_container</item>
+        <item name="colorOnPrimaryContainer">@color/incognito_on_surface</item>
+        <item name="colorSecondaryContainer">@color/incognito_container</item>
+        <item name="colorOnSecondaryContainer">@color/incognito_on_surface</item>
+        <item name="colorSecondary">@color/incognito_accent</item>
+        <item name="colorOnSecondary">@color/incognito_on_accent</item>
+        <item name="colorPrimary">@color/md_theme_primary</item>
+        <item name="colorOnPrimary">@color/md_theme_onPrimary</item>
+        <item name="colorPrimaryInverse">@color/md_theme_inversePrimary</item>
+        <item name="colorTertiary">@color/md_theme_tertiary</item>
+        <item name="colorOnTertiary">@color/md_theme_onTertiary</item>
+        <item name="colorTertiaryContainer">@color/md_theme_tertiaryContainer</item>
+        <item name="colorOnTertiaryContainer">@color/md_theme_onTertiaryContainer</item>
+        <item name="colorSurfaceInverse">@color/md_theme_inverseSurface</item>
+        <item name="colorOnSurfaceInverse">@color/md_theme_inverseOnSurface</item>
+    </style>
+
+    <style name="ThemeOverlay.App.ActionBar" parent="ThemeOverlay.Material3">
+        <item name="android:textColorPrimary">?attr/colorOnSurface</item>
+        <item name="colorOnBackground">?attr/colorOnSurface</item>
+        <item name="colorControlNormal">?attr/colorOnSurface</item>
+    </style>
+</resources>

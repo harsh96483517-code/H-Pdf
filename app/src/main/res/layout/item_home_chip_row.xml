@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by Mudlej. License is GPLv3. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/libraryChipRow"
+    style="@style/Widget.App.Home.ChipRow"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/chipAllFiles"
+            style="@style/Widget.App.Home.StatusChip"
+            android:text="@string/home_chip_all_files" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/chipToRead"
+            style="@style/Widget.App.Home.StatusChip"
+            android:text="@string/home_chip_to_read" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/chipReading"
+            style="@style/Widget.App.Home.StatusChip"
+            android:text="@string/home_chip_reading" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/spacing_small"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/chipOnHold"
+            style="@style/Widget.App.Home.StatusChip"
+            android:text="@string/home_chip_on_hold" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/chipCompleted"
+            style="@style/Widget.App.Home.StatusChip"
+            android:text="@string/home_chip_completed" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/chipAbandoned"
+            style="@style/Widget.App.Home.StatusChip"
+            android:text="@string/home_chip_abandoned" />
+    </LinearLayout>
+</LinearLayout>

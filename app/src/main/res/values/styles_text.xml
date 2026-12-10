@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by Mudlej. License is GPLv3. -->
+<resources>
+    <style name="Widget.App.Overline" parent="">
+        <item name="android:textAppearance">@style/TextAppearance.App.Overline</item>
+    </style>
+
+    <style name="Widget.App.SectionLabel" parent="">
+        <item name="android:textAppearance">?attr/textAppearanceTitleSmall</item>
+        <item name="android:textColor">?attr/colorSecondary</item>
+        <item name="android:textAlignment">viewStart</item>
+    </style>
+
+    <style name="Widget.App.MetaPill" parent="">
+        <item name="android:background">@drawable/bg_meta_pill</item>
+        <item name="android:gravity">center</item>
+        <item name="android:minHeight">@dimen/meta_pill_min_height</item>
+        <item name="android:paddingStart">@dimen/meta_pill_padding_horizontal</item>
+        <item name="android:paddingEnd">@dimen/meta_pill_padding_horizontal</item>
+        <item name="android:paddingTop">@dimen/meta_pill_padding_vertical</item>
+        <item name="android:paddingBottom">@dimen/meta_pill_padding_vertical</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textAppearance">@style/TextAppearance.App.MetaPill</item>
+    </style>
+
+    <style name="Widget.App.MetaPill.Neutral">
+        <item name="android:background">@drawable/bg_meta_pill_neutral</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <style name="Widget.App.MetaPill.Page">
+        <item name="android:fontFeatureSettings">tnum</item>
+    </style>
+
+    <style name="Widget.App.RowTitle" parent="">
+        <item name="android:textAppearance">?attr/textAppearanceTitleMedium</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+
+    <style name="Widget.App.RowSupportingText" parent="">
+        <item name="android:textAppearance">?attr/textAppearanceBodyMedium</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <style name="Widget.App.EmptyState" parent="">
+        <item name="android:gravity">center_horizontal</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:paddingStart">@dimen/spacing_huge</item>
+        <item name="android:paddingEnd">@dimen/spacing_huge</item>
+        <item name="android:paddingTop">@dimen/spacing_huge</item>
+        <item name="android:paddingBottom">@dimen/spacing_huge</item>
+    </style>
+
+    <style name="Widget.App.EmptyState.Medallion" parent="">
+        <item name="android:layout_width">@dimen/icon_medallion_size</item>
+        <item name="android:layout_height">@dimen/icon_medallion_size</item>
+        <item name="android:background">@drawable/bg_icon_medallion</item>
+        <item name="android:padding">@dimen/icon_medallion_padding</item>
+        <item name="android:scaleType">fitCenter</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="tint">?attr/colorOnSecondaryContainer</item>
+    </style>
+
+    <style name="Widget.App.EmptyState.Title" parent="">
+        <item name="android:layout_marginTop">@dimen/spacing_large</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textAppearance">@style/TextAppearance.App.EmptyStateTitle</item>
+    </style>
+
+    <style name="Widget.App.EmptyState.Body" parent="">
+        <item name="android:layout_marginTop">@dimen/spacing_small</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textAppearance">?attr/textAppearanceBodyMedium</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+</resources>

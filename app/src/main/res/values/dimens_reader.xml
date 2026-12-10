@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by Mudlej. License is GPLv3. -->
+<resources>
+    <dimen name="reader_snackbar_button_row_margin_end">14dp</dimen>
+    <dimen name="reader_snackbar_button_row_margin_bottom">12dp</dimen>
+    <dimen name="reader_snackbar_button_min_text_size">11sp</dimen>
+
+
+    <dimen name="reader_action_tile_min_height">100dp</dimen>
+    <dimen name="reader_action_tile_padding_top">6dp</dimen>
+    <dimen name="reader_action_pill_width">64dp</dimen>
+    <dimen name="reader_action_pill_height">52dp</dimen>
+    <dimen name="reader_action_pill_padding_horizontal">19dp</dimen>
+    <dimen name="reader_action_pill_padding_vertical">13dp</dimen>
+    <dimen name="reader_action_label_padding_top">6dp</dimen>
+    <dimen name="reader_action_label_padding_horizontal">3dp</dimen>
+    <dimen name="reader_action_grid_padding">10dp</dimen>
+    <dimen name="reader_action_section_padding_top">6dp</dimen>
+    <dimen name="reader_action_section_padding_bottom">@dimen/spacing_extra_small</dimen>
+    <dimen name="reader_action_section_gap">10dp</dimen>
+    <dimen name="reader_action_section_title_padding_start">18dp</dimen>
+    <dimen name="reader_action_section_title_padding_top">10dp</dimen>
+    <dimen name="reader_action_section_title_padding_bottom">@dimen/spacing_hairline</dimen>
+    <dimen name="reader_action_more_min_height">52dp</dimen>
+    <dimen name="reader_action_more_margin_top">6dp</dimen>
+
+    <dimen name="reader_desk_margin">@dimen/spacing_small</dimen>
+
+    <dimen name="reader_overlay_margin">@dimen/spacing_large</dimen>
+    <dimen name="reader_overlay_panel_padding">@dimen/spacing_small</dimen>
+    <dimen name="reader_overlay_panel_margin_top">@dimen/spacing_huge</dimen>
+    <dimen name="reader_overlay_panel_fading_edge">@dimen/spacing_extra_large</dimen>
+    <dimen name="reader_overlay_button_padding">@dimen/spacing_small</dimen>
+    <dimen name="reader_overlay_button_padding_end">@dimen/spacing_medium</dimen>
+    <dimen name="reader_overlay_button_icon_padding">@dimen/spacing_small</dimen>
+    <dimen name="reader_overlay_button_max_width">160dp</dimen>
+    <dimen name="reader_overlay_pill_padding_horizontal">@dimen/spacing_large</dimen>
+    <dimen name="reader_overlay_pill_padding_vertical">@dimen/spacing_small</dimen>
+    <dimen name="reader_overlay_info_max_width">280dp</dimen>
+    <dimen name="reader_overlay_slider_min_width">200dp</dimen>
+    <dimen name="reader_overlay_value_min_width">56dp</dimen>
+    <dimen name="reader_toolbar_padding">@dimen/spacing_extra_small</dimen>
+    <dimen name="reader_bottom_bar_gap">@dimen/top_bar_reader_pill_inset_bottom</dimen>
+
+    <dimen name="reader_progress_margin_top">@dimen/spacing_extra_small</dimen>
+    <dimen name="file_property_cell_padding_horizontal">20dp</dimen>
+    <dimen name="file_property_cell_padding_vertical">10dp</dimen>
+    <dimen name="file_property_corner_outer">@dimen/corner_section</dimen>
+    <dimen name="file_property_corner_inner">@dimen/spacing_small</dimen>
+</resources>

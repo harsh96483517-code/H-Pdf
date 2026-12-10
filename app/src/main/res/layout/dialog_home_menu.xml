@@ -1,0 +1,297 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by Mudlej. License is GPLv3. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/homeMenuScroll"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="@dimen/section_gap">
+
+        <com.google.android.material.bottomsheet.BottomSheetDragHandleView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <LinearLayout
+            android:id="@+id/librarySection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/spacing_extra_large">
+
+            <TextView
+                style="@style/Widget.App.Home.MenuLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingTop="0dp"
+                android:text="@string/home_menu_view" />
+
+            <com.google.android.material.button.MaterialButtonToggleGroup
+                android:id="@+id/viewModeGroup"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:selectionRequired="true"
+                app:singleSelection="true">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/viewGridButton"
+                    style="@style/Widget.App.Home.MenuChoice"
+                    android:text="@string/home_view_grid" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/viewListButton"
+                    style="@style/Widget.App.Home.MenuChoice"
+                    android:text="@string/home_view_list" />
+            </com.google.android.material.button.MaterialButtonToggleGroup>
+
+            <LinearLayout
+                android:id="@+id/gridSizeSection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Widget.App.Home.MenuLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/home_grid_size" />
+
+                <com.google.android.material.button.MaterialButtonToggleGroup
+                    android:id="@+id/gridSizeGroup"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:selectionRequired="true"
+                    app:singleSelection="true">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/gridSizeSmallButton"
+                        style="@style/Widget.App.Home.MenuChoice"
+                        android:text="@string/home_grid_size_small" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/gridSizeMediumButton"
+                        style="@style/Widget.App.Home.MenuChoice"
+                        android:text="@string/home_grid_size_medium" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/gridSizeLargeButton"
+                        style="@style/Widget.App.Home.MenuChoice"
+                        android:text="@string/home_grid_size_large" />
+                </com.google.android.material.button.MaterialButtonToggleGroup>
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/foldersSection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/spacing_extra_large">
+
+            <TextView
+                style="@style/Widget.App.Home.MenuLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingTop="0dp"
+                android:text="@string/home_folders_mode" />
+
+            <com.google.android.material.button.MaterialButtonToggleGroup
+                android:id="@+id/foldersModeGroup"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:selectionRequired="true"
+                app:singleSelection="true">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/foldersHierarchyButton"
+                    style="@style/Widget.App.Home.MenuChoice"
+                    android:text="@string/home_folders_hierarchy" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/foldersFlatButton"
+                    style="@style/Widget.App.Home.MenuChoice"
+                    android:text="@string/home_folders_flat" />
+            </com.google.android.material.button.MaterialButtonToggleGroup>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/sortSection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/spacing_extra_large">
+
+            <TextView
+                style="@style/Widget.App.Home.MenuLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:labelFor="@id/sortDropdown"
+                android:text="@string/home_sort" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:baselineAligned="false"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/sortDropdownLayout"
+                    style="@style/Widget.App.Home.MenuDropdown"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1">
+
+                    <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                        android:id="@+id/sortDropdown"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="none"
+                        android:textAppearance="?attr/textAppearanceLabelLarge" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/sortDirectionButton"
+                    style="@style/Widget.App.Home.SortDirectionButton"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="@dimen/spacing_small"
+                    android:layout_weight="1" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/libraryFilterSection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Widget.App.Home.MenuLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:labelFor="@id/libraryFilterDropdown"
+                    android:text="@string/home_filter" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/libraryFilterDropdownLayout"
+                    style="@style/Widget.App.Home.MenuDropdown"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                        android:id="@+id/libraryFilterDropdown"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="none"
+                        android:textAppearance="?attr/textAppearanceLabelLarge" />
+                </com.google.android.material.textfield.TextInputLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <Space
+            android:id="@+id/menuDivider"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/section_gap" />
+
+        <LinearLayout style="@style/Widget.App.Home.MenuTiles">
+
+            <LinearLayout style="@style/Widget.App.Home.MenuTileRow">
+
+                <LinearLayout
+                    android:id="@+id/statsRow"
+                    style="@style/Widget.App.Home.MenuTile">
+
+                    <ImageView
+                        style="@style/Widget.App.Home.MenuTile.Icon"
+                        android:src="@drawable/ic_stats" />
+
+                    <TextView
+                        style="@style/Widget.App.Home.MenuTile.Label"
+                        android:text="@string/home_menu_stats" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/scanLocationsRow"
+                    style="@style/Widget.App.Home.MenuTile"
+                    android:visibility="gone">
+
+                    <ImageView
+                        style="@style/Widget.App.Home.MenuTile.Icon"
+                        android:src="@drawable/ic_folder" />
+
+                    <TextView
+                        style="@style/Widget.App.Home.MenuTile.Label"
+                        android:text="@string/home_scan_choice_title" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/openOnlineTileRow"
+                style="@style/Widget.App.Home.MenuTileRow">
+
+                <LinearLayout
+                    android:id="@+id/openOnlineRow"
+                    style="@style/Widget.App.Home.MenuTile"
+                    android:visibility="gone">
+
+                    <ImageView
+                        style="@style/Widget.App.Home.MenuTile.Icon"
+                        android:src="@drawable/ic_open_pdf" />
+
+                    <TextView
+                        style="@style/Widget.App.Home.MenuTile.Label"
+                        android:text="@string/home_open_online" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout style="@style/Widget.App.Home.MenuTileRow">
+
+                <LinearLayout
+                    android:id="@+id/imagesToPdfRow"
+                    style="@style/Widget.App.Home.MenuTile">
+
+                    <ImageView
+                        style="@style/Widget.App.Home.MenuTile.Icon"
+                        android:src="@drawable/ic_images_to_pdf" />
+
+                    <TextView
+                        style="@style/Widget.App.Home.MenuTile.Label"
+                        android:text="@string/images_to_pdf" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout style="@style/Widget.App.Home.MenuTileRow">
+
+                <LinearLayout
+                    android:id="@+id/settingsRow"
+                    style="@style/Widget.App.Home.MenuTile">
+
+                    <ImageView
+                        style="@style/Widget.App.Home.MenuTile.Icon"
+                        android:src="@drawable/ic_settings" />
+
+                    <TextView
+                        style="@style/Widget.App.Home.MenuTile.Label"
+                        android:text="@string/settings" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/aboutRow"
+                    style="@style/Widget.App.Home.MenuTile">
+
+                    <ImageView
+                        style="@style/Widget.App.Home.MenuTile.Icon"
+                        android:src="@drawable/info_icon" />
+
+                    <TextView
+                        style="@style/Widget.App.Home.MenuTile.Label"
+                        android:text="@string/action_about" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

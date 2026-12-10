@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by Mudlej. License is GPLv3. -->
+<resources>
+    <dimen name="about_logo_size">96dp</dimen>
+    <dimen name="intro_medallion_size">96dp</dimen>
+    <dimen name="intro_medallion_padding">26dp</dimen>
+    <dimen name="intro_logo_size">@dimen/intro_medallion_size</dimen>
+    <dimen name="intro_content_top">72dp</dimen>
+    <dimen name="intro_dot_size">8dp</dimen>
+    <dimen name="intro_dot_active_width">24dp</dimen>
+    <dimen name="color_theme_ring_corner">20dp</dimen>
+    <dimen name="color_theme_ring_stroke">2dp</dimen>
+    <dimen name="color_theme_ring_gap">4dp</dimen>
+    <dimen name="color_theme_screen_corner">16dp</dimen>
+    <dimen name="color_theme_screen_padding">7dp</dimen>
+    <dimen name="color_theme_screen_gap">5dp</dimen>
+    <dimen name="color_theme_block_corner">6dp</dimen>
+    <dimen name="color_theme_bar_height">11dp</dimen>
+    <dimen name="color_theme_chip_height">8dp</dimen>
+    <dimen name="color_theme_chip_gap">3dp</dimen>
+    <dimen name="color_theme_card_padding">5dp</dimen>
+    <dimen name="color_theme_card_tile">14dp</dimen>
+    <dimen name="color_theme_line_height">3dp</dimen>
+    <dimen name="color_theme_line_short">18dp</dimen>
+    <dimen name="color_theme_tab_width">26dp</dimen>
+    <dimen name="color_theme_fab">16dp</dimen>
+    <dimen name="color_theme_badge">22dp</dimen>
+    <dimen name="title_lines_preview_padding">6dp</dimen>
+    <dimen name="title_lines_preview_grid_cover_width">30dp</dimen>
+    <dimen name="title_lines_preview_list_cover_width">16dp</dimen>
+    <dimen name="title_lines_preview_list_bar_width">38dp</dimen>
+    <dimen name="title_lines_preview_cover_height">22dp</dimen>
+    <dimen name="title_lines_preview_bar_height">3dp</dimen>
+    <dimen name="title_lines_preview_bar_gap">3dp</dimen>
+    <dimen name="title_lines_preview_corner">3dp</dimen>
+    <dimen name="reading_mode_preview_height">112dp</dimen>
+    <dimen name="reading_mode_preview_frame_stroke">1.5dp</dimen>
+    <dimen name="reading_mode_tile_stroke">2dp</dimen>
+    <dimen name="reading_mode_dialog_max_width">560dp</dimen>
+</resources>

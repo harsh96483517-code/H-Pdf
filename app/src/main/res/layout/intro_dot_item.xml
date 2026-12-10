@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by Mudlej. License is GPLv3. -->
+<ImageView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="@dimen/intro_dot_margin"
+    android:layout_marginEnd="@dimen/intro_dot_margin"
+    android:importantForAccessibility="no"
+    android:src="@drawable/intro_dot" />

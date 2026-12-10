@@ -1,0 +1,7 @@
+MJ PDF 3.2.2: daha hızlı vurgular, daha akıcı seçim ve düzeltmeler:
+• Vurgularım ve Notlarım hemen açılır
+• Seçim tutamaçları parmağınızı gecikmesiz takip eder
+• Vurgu dolu sayfalar akıcı kaydırılır
+• Sayfa Kenarlıklarını Kaldır sayfaları yine tam genişlikte gösterir
+• Uzun sayfalı veya çok yazı tipli PDF'lerde çökme yok
+• Korece ve yeni bir uygulama simgesi

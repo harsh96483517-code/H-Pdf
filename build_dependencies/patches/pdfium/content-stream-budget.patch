@@ -1,0 +1,671 @@
+diff --git a/core/fpdfapi/page/cpdf_contentparser.cpp b/core/fpdfapi/page/cpdf_contentparser.cpp
+index fe7a97316ce117cde53a532179842b8612d0e173..9d64376a82c018e751e46a4efe4e9edea080c13f 100644
+--- a/core/fpdfapi/page/cpdf_contentparser.cpp
++++ b/core/fpdfapi/page/cpdf_contentparser.cpp
+@@ -117,7 +117,7 @@ CPDF_ContentParser::CPDF_ContentParser(
+     state.SetSoftMask(nullptr);
+   }
+   single_stream_ = pdfium::MakeRetain<CPDF_StreamAcc>(std::move(pStream));
+-  single_stream_->LoadAllDataFiltered();
++  single_stream_->LoadAllDataFilteredWithMaxSize(kMaxContentSize);
+   data_ = single_stream_->GetSpan();
+ }
+ 
+@@ -167,7 +167,13 @@ CPDF_ContentParser::Stage CPDF_ContentParser::GetContent() {
+       pContent ? pContent->GetDirectObjectAt(current_offset_) : nullptr);
+   stream_array_[current_offset_] =
+       pdfium::MakeRetain<CPDF_StreamAcc>(std::move(pStreamObj));
+-  stream_array_[current_offset_]->LoadAllDataFiltered();
++  stream_array_[current_offset_]->LoadAllDataFilteredWithMaxSize(
++      remaining_content_size_);
++  if (stream_array_[current_offset_]->ExceededMaxSize()) {
++    stream_array_.clear();
++    return Stage::kComplete;
++  }
++  remaining_content_size_ -= stream_array_[current_offset_]->GetSize();
+   current_offset_++;
+ 
+   return current_offset_ == streams_ ? Stage::kPrepareContent
+@@ -277,7 +283,7 @@ CPDF_ContentParser::Stage CPDF_ContentParser::CheckClip() {
+ void CPDF_ContentParser::HandlePageContentStream(const CPDF_Stream* pStream) {
+   single_stream_ =
+       pdfium::MakeRetain<CPDF_StreamAcc>(pdfium::WrapRetain(pStream));
+-  single_stream_->LoadAllDataFiltered();
++  single_stream_->LoadAllDataFilteredWithMaxSize(kMaxContentSize);
+   current_stage_ = Stage::kPrepareContent;
+ }
+ 
+diff --git a/core/fpdfapi/page/cpdf_contentparser.h b/core/fpdfapi/page/cpdf_contentparser.h
+index f6c5cca902b355bfb91fce60b3708bc250144cc6..02fe91eae6d280533a46298a24b43236894ea960 100644
+--- a/core/fpdfapi/page/cpdf_contentparser.h
++++ b/core/fpdfapi/page/cpdf_contentparser.h
+@@ -7,6 +7,7 @@
+ #ifndef CORE_FPDFAPI_PAGE_CPDF_CONTENTPARSER_H_
+ #define CORE_FPDFAPI_PAGE_CPDF_CONTENTPARSER_H_
+ 
++#include <stddef.h>
+ #include <stdint.h>
+ 
+ #include <memory>
+@@ -32,6 +33,8 @@ class PauseIndicatorIface;
+ 
+ class CPDF_ContentParser {
+  public:
++  static constexpr size_t kMaxContentSize = 100 * 1024 * 1024;
++
+   explicit CPDF_ContentParser(CPDF_Page* pPage);
+   CPDF_ContentParser(RetainPtr<const CPDF_Stream> pStream,
+                      CPDF_PageObjectHolder* pPageObjectHolder,
+@@ -79,6 +82,7 @@ class CPDF_ContentParser {
+       data_;
+   uint32_t streams_ = 0;
+   uint32_t current_offset_ = 0;
++  size_t remaining_content_size_ = kMaxContentSize;
+   // Only used when parsing pages.
+   CPDF_Form::RecursionState recursion_state_;
+ 
+diff --git a/core/fpdfapi/parser/cpdf_stream_acc.cpp b/core/fpdfapi/parser/cpdf_stream_acc.cpp
+index a7eeab5055bd71dd151b7d5fda1444bae2628b6a..57dd3e74d50efcc3f3870141f6be01425389a993 100644
+--- a/core/fpdfapi/parser/cpdf_stream_acc.cpp
++++ b/core/fpdfapi/parser/cpdf_stream_acc.cpp
+@@ -51,6 +51,24 @@ void CPDF_StreamAcc::LoadAllDataFilteredWithEstimatedSize(
+   LoadAllData(false, estimated_size, false);
+ }
+ 
++void CPDF_StreamAcc::LoadAllDataFilteredWithMaxSize(size_t max_size) {
++  if (!stream_) {
++    return;
++  }
++
++  if (stream_->GetRawSize() > max_size) {
++    exceeded_max_size_ = true;
++    return;
++  }
++
++  if (!stream_->HasFilter()) {
++    ProcessRawData();
++    return;
++  }
++
++  ProcessFilteredData(0, false, max_size);
++}
++
+ void CPDF_StreamAcc::LoadAllDataImageAcc(uint32_t estimated_size) {
+   LoadAllData(false, estimated_size, true);
+ }
+@@ -120,7 +138,8 @@ void CPDF_StreamAcc::ProcessRawData() {
+ }
+ 
+ void CPDF_StreamAcc::ProcessFilteredData(uint32_t estimated_size,
+-                                         bool bImageAcc) {
++                                         bool bImageAcc,
++                                         size_t max_size) {
+   uint32_t dwSrcSize = stream_->GetRawSize();
+   if (dwSrcSize == 0) {
+     return;
+@@ -149,7 +168,11 @@ void CPDF_StreamAcc::ProcessFilteredData(uint32_t estimated_size,
+   }
+ 
+   std::optional<PDFDataDecodeResult> result = PDF_DataDecode(
+-      src_span, estimated_size, bImageAcc, decoder_array.value());
++      src_span, estimated_size, bImageAcc, decoder_array.value(), max_size);
++  if (result.has_value() && result.value().exceeded_max_size) {
++    exceeded_max_size_ = true;
++    return;
++  }
+   if (!result.has_value()) {
+     data_ = std::move(src_data);
+     return;
+diff --git a/core/fpdfapi/parser/cpdf_stream_acc.h b/core/fpdfapi/parser/cpdf_stream_acc.h
+index 6305985c5f741302cbd8cec7dbdb1efa56379457..02af461d708585398578081c6dfd13a7ef4c23b5 100644
+--- a/core/fpdfapi/parser/cpdf_stream_acc.h
++++ b/core/fpdfapi/parser/cpdf_stream_acc.h
+@@ -7,8 +7,10 @@
+ #ifndef CORE_FPDFAPI_PARSER_CPDF_STREAM_ACC_H_
+ #define CORE_FPDFAPI_PARSER_CPDF_STREAM_ACC_H_
+ 
++#include <stddef.h>
+ #include <stdint.h>
+ 
++#include <limits>
+ #include <memory>
+ #include <variant>
+ 
+@@ -30,6 +32,7 @@ class CPDF_StreamAcc final : public Retainable {
+ 
+   void LoadAllDataFiltered();
+   void LoadAllDataFilteredWithEstimatedSize(uint32_t estimated_size);
++  void LoadAllDataFilteredWithMaxSize(size_t max_size);
+   void LoadAllDataImageAcc(uint32_t estimated_size);
+   void LoadAllDataRaw();
+ 
+@@ -41,6 +44,7 @@ class CPDF_StreamAcc final : public Retainable {
+   uint64_t KeyForCache() const;
+   DataVector<uint8_t> ComputeDigest() const;
+   ByteString GetImageDecoder() const { return image_decoder_; }
++  bool ExceededMaxSize() const { return exceeded_max_size_; }
+   DataVector<uint8_t> DetachData();
+ 
+   int GetLength1ForTest() const;
+@@ -51,7 +55,10 @@ class CPDF_StreamAcc final : public Retainable {
+ 
+   void LoadAllData(bool bRawAccess, uint32_t estimated_size, bool bImageAcc);
+   void ProcessRawData();
+-  void ProcessFilteredData(uint32_t estimated_size, bool bImageAcc);
++  void ProcessFilteredData(
++      uint32_t estimated_size,
++      bool bImageAcc,
++      size_t max_size = std::numeric_limits<size_t>::max());
+ 
+   // Returns the raw data from `stream_`, or no data on failure.
+   DataVector<uint8_t> ReadRawStream() const;
+@@ -61,6 +68,7 @@ class CPDF_StreamAcc final : public Retainable {
+   }
+ 
+   ByteString image_decoder_;
++  bool exceeded_max_size_ = false;
+   RetainPtr<const CPDF_Dictionary> image_param_;
+   // Needs to outlive `data_` when the data is not owned.
+   RetainPtr<const CPDF_Stream> const stream_;
+diff --git a/core/fpdfapi/parser/fpdf_parser_decode.cpp b/core/fpdfapi/parser/fpdf_parser_decode.cpp
+index fa47584f7e8418d806a4792fb265786193003e0f..43d5b137f070a69c3fa6a832d443ad0138c238df 100644
+--- a/core/fpdfapi/parser/fpdf_parser_decode.cpp
++++ b/core/fpdfapi/parser/fpdf_parser_decode.cpp
+@@ -136,7 +136,8 @@ std::optional<fxcodec::DecodeParams> GetAndCheckDecodeParams(
+   return ret;
+ }
+ 
+-DataAndBytesConsumed A85Decode(pdfium::span<const uint8_t> src_span) {
++DataAndBytesConsumed A85Decode(pdfium::span<const uint8_t> src_span,
++                               size_t max_size) {
+   if (src_span.empty()) {
+     return {DataVector<uint8_t>(), 0u};
+   }
+@@ -168,6 +169,11 @@ DataAndBytesConsumed A85Decode(pdfium::span<const uint8_t> src_span) {
+   if (!size.IsValid()) {
+     return {DataVector<uint8_t>(), FX_INVALID_OFFSET};
+   }
++  if (size.ValueOrDie() > max_size) {
++    DataAndBytesConsumed exceeded(DataVector<uint8_t>(), FX_INVALID_OFFSET);
++    exceeded.exceeded_max_size = true;
++    return exceeded;
++  }
+ 
+   DataVector<uint8_t> dest_buf(size.ValueOrDie());
+   pdfium::span<uint8_t> dest_span(dest_buf);
+@@ -393,7 +399,8 @@ DataAndBytesConsumed BrotliDecode(pdfium::span<const uint8_t> src_span,
+ DataAndBytesConsumed FlateOrLZWDecode(bool use_lzw,
+                                       pdfium::span<const uint8_t> src_span,
+                                       const CPDF_Dictionary* pParams,
+-                                      uint32_t estimated_size) {
++                                      uint32_t estimated_size,
++                                      size_t max_size) {
+   std::optional<fxcodec::DecodeParams> decode_params =
+       GetAndCheckDecodeParams(pParams);
+   if (!decode_params.has_value()) {
+@@ -403,7 +410,7 @@ DataAndBytesConsumed FlateOrLZWDecode(bool use_lzw,
+   return FlateModule::FlateOrLZWDecode(
+       use_lzw, src_span, decode_vars.early_change, decode_vars.predictor,
+       decode_vars.colors, decode_vars.bits_per_component, decode_vars.columns,
+-      estimated_size);
++      estimated_size, max_size);
+ }
+ 
+ std::optional<DecoderArray> GetDecoderArray(
+@@ -463,7 +470,8 @@ std::optional<PDFDataDecodeResult> PDF_DataDecode(
+     pdfium::span<const uint8_t> src_span,
+     uint32_t last_estimated_size,
+     bool bImageAcc,
+-    const DecoderArray& decoder_array) {
++    const DecoderArray& decoder_array,
++    size_t max_size) {
+   PDFDataDecodeResult result;
+   // May be changed to point to `result.data` in the for-loop below. So put it
+   // below `result` and let it get destroyed first.
+@@ -476,6 +484,7 @@ std::optional<PDFDataDecodeResult> PDF_DataDecode(
+         ToDictionary(decoder_array[i].second);
+     DataVector<uint8_t> new_buf;
+     uint32_t bytes_consumed = FX_INVALID_OFFSET;
++    bool exceeded_max_size = false;
+     if (decoder == "Crypt") {
+       continue;
+     }
+@@ -486,18 +495,21 @@ std::optional<PDFDataDecodeResult> PDF_DataDecode(
+         return result;
+       }
+       DataAndBytesConsumed decode_result = FlateOrLZWDecode(
+-          /*use_lzw=*/false, last_span, pParam, estimated_size);
++          /*use_lzw=*/false, last_span, pParam, estimated_size, max_size);
+       new_buf = std::move(decode_result.data);
+       bytes_consumed = decode_result.bytes_consumed;
++      exceeded_max_size = decode_result.exceeded_max_size;
+     } else if (decoder == "LZWDecode" || decoder == "LZW") {
+-      DataAndBytesConsumed decode_result =
+-          FlateOrLZWDecode(/*use_lzw=*/true, last_span, pParam, estimated_size);
++      DataAndBytesConsumed decode_result = FlateOrLZWDecode(
++          /*use_lzw=*/true, last_span, pParam, estimated_size, max_size);
+       new_buf = std::move(decode_result.data);
+       bytes_consumed = decode_result.bytes_consumed;
++      exceeded_max_size = decode_result.exceeded_max_size;
+     } else if (decoder == "ASCII85Decode" || decoder == "A85") {
+-      DataAndBytesConsumed decode_result = A85Decode(last_span);
++      DataAndBytesConsumed decode_result = A85Decode(last_span, max_size);
+       new_buf = std::move(decode_result.data);
+       bytes_consumed = decode_result.bytes_consumed;
++      exceeded_max_size = decode_result.exceeded_max_size;
+     } else if (decoder == "ASCIIHexDecode" || decoder == "AHx") {
+       DataAndBytesConsumed decode_result = HexDecode(last_span);
+       new_buf = std::move(decode_result.data);
+@@ -531,6 +543,11 @@ std::optional<PDFDataDecodeResult> PDF_DataDecode(
+       result.image_params = std::move(pParam);
+       return result;
+     }
++    if (exceeded_max_size || new_buf.size() > max_size) {
++      PDFDataDecodeResult exceeded;
++      exceeded.exceeded_max_size = true;
++      return exceeded;
++    }
+     if (bytes_consumed == FX_INVALID_OFFSET) {
+       return std::nullopt;
+     }
+diff --git a/core/fpdfapi/parser/fpdf_parser_decode.h b/core/fpdfapi/parser/fpdf_parser_decode.h
+index 8e364938bab404bb130ffb04b7672163bb68a0e3..5b1ba5ef1cb0b54641f11763e69f9346b6c8187c 100644
+--- a/core/fpdfapi/parser/fpdf_parser_decode.h
++++ b/core/fpdfapi/parser/fpdf_parser_decode.h
+@@ -7,9 +7,11 @@
+ #ifndef CORE_FPDFAPI_PARSER_FPDF_PARSER_DECODE_H_
+ #define CORE_FPDFAPI_PARSER_FPDF_PARSER_DECODE_H_
+ 
++#include <stddef.h>
+ #include <stdint.h>
+ 
+ #include <array>
++#include <limits>
+ #include <memory>
+ #include <optional>
+ #include <utility>
+@@ -67,7 +69,9 @@ std::unique_ptr<fxcodec::ScanlineDecoder> CreateFlateDecoder(
+ fxcodec::DataAndBytesConsumed RunLengthDecode(
+     pdfium::span<const uint8_t> src_span);
+ 
+-fxcodec::DataAndBytesConsumed A85Decode(pdfium::span<const uint8_t> src_span);
++fxcodec::DataAndBytesConsumed A85Decode(
++    pdfium::span<const uint8_t> src_span,
++    size_t max_size = std::numeric_limits<size_t>::max());
+ 
+ fxcodec::DataAndBytesConsumed HexDecode(pdfium::span<const uint8_t> src_span);
+ 
+@@ -81,7 +85,8 @@ fxcodec::DataAndBytesConsumed FlateOrLZWDecode(
+     bool use_lzw,
+     pdfium::span<const uint8_t> src_span,
+     const CPDF_Dictionary* pParams,
+-    uint32_t estimated_size);
++    uint32_t estimated_size,
++    size_t max_size = std::numeric_limits<size_t>::max());
+ 
+ // Returns std::nullopt if the filter in |dict| is the wrong type or an
+ // invalid decoder pipeline.
+@@ -110,12 +115,14 @@ struct PDFDataDecodeResult {
+   DataVector<uint8_t> data;
+   ByteString image_encoding;
+   RetainPtr<const CPDF_Dictionary> image_params;
++  bool exceeded_max_size = false;
+ };
+ 
+ std::optional<PDFDataDecodeResult> PDF_DataDecode(
+     pdfium::span<const uint8_t> src_span,
+     uint32_t estimated_size,
+     bool bImageAcc,
+-    const DecoderArray& decoder_array);
++    const DecoderArray& decoder_array,
++    size_t max_size = std::numeric_limits<size_t>::max());
+ 
+ #endif  // CORE_FPDFAPI_PARSER_FPDF_PARSER_DECODE_H_
+diff --git a/core/fpdfapi/parser/fpdf_parser_decode_embeddertest.cpp b/core/fpdfapi/parser/fpdf_parser_decode_embeddertest.cpp
+index 9c49dcf23db2921cd48a48fe89b34fad4fcfb695..5ddafef139df8d9e677e5ea3449e1d4f6f2e07fd 100644
+--- a/core/fpdfapi/parser/fpdf_parser_decode_embeddertest.cpp
++++ b/core/fpdfapi/parser/fpdf_parser_decode_embeddertest.cpp
+@@ -4,11 +4,113 @@
+ 
+ #include "core/fpdfapi/parser/fpdf_parser_decode.h"
+ 
++#include <string>
++#include <vector>
++
++#include "core/fpdfapi/page/cpdf_contentparser.h"
++#include "core/fxcodec/flate/flatemodule.h"
++#include "core/fxcrt/data_vector.h"
++#include "core/fxcrt/span.h"
+ #include "public/cpp/fpdf_scopers.h"
++#include "public/fpdf_edit.h"
+ #include "testing/embedder_test.h"
+ #include "testing/gtest/include/gtest/gtest.h"
+ #include "testing/test_support.h"
+ 
++namespace {
++
++constexpr size_t kMaxContentSize = CPDF_ContentParser::kMaxContentSize;
++const std::string kPathOps = "0 0 m 100 100 l S\n";
++
++std::string Deflate(const std::string& data) {
++  DataVector<uint8_t> encoded =
++      fxcodec::FlateModule::Encode(pdfium::as_bytes(pdfium::span(data)));
++  return std::string(encoded.begin(), encoded.end());
++}
++
++std::string PaddedPath(size_t size) {
++  return kPathOps + std::string(size - kPathOps.size(), ' ');
++}
++
++constexpr size_t kAscii85PathOpsSize = 20;
++
++std::string Ascii85PaddedPath(size_t zero_groups) {
++  return "0H`%lD'1Pe0H`)(0Hb0S;[OWi" + std::string(zero_groups, 'z') + "~>";
++}
++
++std::string StreamObject(const std::string& dict, const std::string& data) {
++  return "<< " + dict + " /Length " + std::to_string(data.size()) +
++         " >>\nstream\n" + data + "\nendstream";
++}
++
++std::string FlateStream(const std::string& dict, const std::string& data) {
++  return StreamObject(dict + " /Filter /FlateDecode", Deflate(data));
++}
++
++std::string BuildPdf(const std::string& contents,
++                     const std::string& resources,
++                     const std::vector<std::string>& streams) {
++  std::vector<std::string> objects = {
++      "<< /Type /Catalog /Pages 2 0 R >>",
++      "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
++      "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 200] /Contents " +
++          contents + " /Resources " + resources + " >>",
++  };
++  objects.insert(objects.end(), streams.begin(), streams.end());
++  std::string pdf = "%PDF-1.7\n";
++  std::vector<size_t> offsets;
++  for (size_t i = 0; i < objects.size(); ++i) {
++    offsets.push_back(pdf.size());
++    pdf += std::to_string(i + 1) + " 0 obj\n" + objects[i] + "\nendobj\n";
++  }
++  const size_t xref_offset = pdf.size();
++  pdf += "xref\n0 " + std::to_string(objects.size() + 1) +
++         "\n0000000000 65535 f \n";
++  for (size_t offset : offsets) {
++    const std::string digits = std::to_string(offset);
++    pdf += std::string(10 - digits.size(), '0') + digits + " 00000 n \n";
++  }
++  pdf += "trailer\n<< /Size " + std::to_string(objects.size() + 1) +
++         " /Root 1 0 R >>\nstartxref\n" + std::to_string(xref_offset) +
++         "\n%%EOF\n";
++  return pdf;
++}
++
++int CountPageObjects(const std::string& pdf) {
++  ScopedFPDFDocument document(
++      FPDF_LoadMemDocument64(pdf.data(), pdf.size(), nullptr));
++  EXPECT_TRUE(document);
++  if (!document) {
++    return -1;
++  }
++  ScopedFPDFPage page(FPDF_LoadPage(document.get(), 0));
++  EXPECT_TRUE(page);
++  if (!page) {
++    return -1;
++  }
++  return FPDFPage_CountObjects(page.get());
++}
++
++int CountFormObjects(const std::string& pdf) {
++  ScopedFPDFDocument document(
++      FPDF_LoadMemDocument64(pdf.data(), pdf.size(), nullptr));
++  EXPECT_TRUE(document);
++  if (!document) {
++    return -1;
++  }
++  ScopedFPDFPage page(FPDF_LoadPage(document.get(), 0));
++  EXPECT_TRUE(page);
++  if (!page) {
++    return -1;
++  }
++  EXPECT_EQ(2, FPDFPage_CountObjects(page.get()));
++  FPDF_PAGEOBJECT form = FPDFPage_GetObject(page.get(), 0);
++  EXPECT_EQ(FPDF_PAGEOBJ_FORM, FPDFPageObj_GetType(form));
++  return FPDFFormObj_CountObjects(form);
++}
++
++}
++
+ using FPDFParserDecodeEmbedderTest = EmbedderTest;
+ 
+ TEST_F(FPDFParserDecodeEmbedderTest, Bug552046) {
+@@ -40,3 +142,67 @@ TEST_F(FPDFParserDecodeEmbedderTest, Bug455199) {
+   ASSERT_TRUE(page);
+   CompareDisplayList(RenderLoadedPageToDisplayList(page.get()), "hello_world");
+ }
++
++TEST_F(FPDFParserDecodeEmbedderTest, ContentStreamWithinBudgetIsParsed) {
++  EXPECT_EQ(1, CountPageObjects(BuildPdf(
++                   "4 0 R", "<< >>",
++                   {FlateStream("", PaddedPath(kMaxContentSize))})));
++}
++
++TEST_F(FPDFParserDecodeEmbedderTest, ContentStreamOverBudgetIsRefused) {
++  EXPECT_EQ(0, CountPageObjects(BuildPdf(
++                   "4 0 R", "<< >>",
++                   {FlateStream("", PaddedPath(kMaxContentSize + 1))})));
++}
++
++TEST_F(FPDFParserDecodeEmbedderTest, ContentArrayIsBudgetedAsAWhole) {
++  EXPECT_EQ(2, CountPageObjects(BuildPdf(
++                   "[4 0 R 4 0 R]", "<< >>",
++                   {FlateStream("", PaddedPath(kMaxContentSize / 2))})));
++  EXPECT_EQ(0, CountPageObjects(BuildPdf(
++                   "[4 0 R 4 0 R]", "<< >>",
++                   {FlateStream("", PaddedPath(kMaxContentSize / 2 + 1))})));
++}
++
++TEST_F(FPDFParserDecodeEmbedderTest, ChainedFiltersOverBudgetAreRefused) {
++  const std::string filters = "/Filter [/FlateDecode /ASCII85Decode]";
++  const size_t groups = (kMaxContentSize - kAscii85PathOpsSize) / 4;
++  EXPECT_EQ(1, CountPageObjects(BuildPdf(
++                   "4 0 R", "<< >>",
++                   {StreamObject(filters,
++                                 Deflate(Ascii85PaddedPath(groups - 1)))})));
++  EXPECT_EQ(0, CountPageObjects(BuildPdf(
++                   "4 0 R", "<< >>",
++                   {StreamObject(filters,
++                                 Deflate(Ascii85PaddedPath(groups + 1)))})));
++}
++
++TEST_F(FPDFParserDecodeEmbedderTest, FormXObjectOverBudgetIsRefused) {
++  const std::string resources = "<< /XObject << /Fm0 5 0 R >> >>";
++  const std::string form_dict =
++      "/Type /XObject /Subtype /Form /BBox [0 0 200 200]";
++  const std::string page_content = "/Fm0 Do 0 0 m 10 10 l S";
++  EXPECT_EQ(1, CountFormObjects(BuildPdf(
++                   "4 0 R", resources,
++                   {StreamObject("", page_content),
++                    FlateStream(form_dict, PaddedPath(kMaxContentSize))})));
++  EXPECT_EQ(0, CountFormObjects(BuildPdf(
++                   "4 0 R", resources,
++                   {StreamObject("", page_content),
++                    FlateStream(form_dict, PaddedPath(kMaxContentSize + 1))})));
++}
++
++TEST_F(FPDFParserDecodeEmbedderTest, FlateDecodeStopsAtMaxSize) {
++  const std::string compressed = Deflate(std::string(16 * 1024 * 1024, ' '));
++  DataAndBytesConsumed bounded = fxcodec::FlateModule::FlateOrLZWDecode(
++      false, pdfium::as_bytes(pdfium::span(compressed)), false, 0, 1, 8, 1, 0,
++      1024);
++  EXPECT_TRUE(bounded.exceeded_max_size);
++  EXPECT_TRUE(bounded.data.empty());
++
++  DataAndBytesConsumed whole = fxcodec::FlateModule::FlateOrLZWDecode(
++      false, pdfium::as_bytes(pdfium::span(compressed)), false, 0, 1, 8, 1, 0,
++      16 * 1024 * 1024);
++  EXPECT_FALSE(whole.exceeded_max_size);
++  EXPECT_EQ(16u * 1024 * 1024, whole.data.size());
++}
+diff --git a/core/fxcodec/data_and_bytes_consumed.h b/core/fxcodec/data_and_bytes_consumed.h
+index 5d58df24f0d74570a028f6f433ccdfddca3c64dd..38a57eadc0f69a9694208d6934fdbff7459a3d89 100644
+--- a/core/fxcodec/data_and_bytes_consumed.h
++++ b/core/fxcodec/data_and_bytes_consumed.h
+@@ -22,6 +22,7 @@ struct DataAndBytesConsumed {
+   DataVector<uint8_t> data;
+   // TODO(thestig): Consider replacing with std::optional<size_t>.
+   uint32_t bytes_consumed;
++  bool exceeded_max_size = false;
+ };
+ 
+ }  // namespace fxcodec
+diff --git a/core/fxcodec/flate/flatemodule.cpp b/core/fxcodec/flate/flatemodule.cpp
+index c30a78c87319913d3658780865c5506ca4c19ca7..4dfefafd9bfa6ad533c76419b578f13227be53d8 100644
+--- a/core/fxcodec/flate/flatemodule.cpp
++++ b/core/fxcodec/flate/flatemodule.cpp
+@@ -120,9 +120,12 @@ struct FlateDeleter {
+ 
+ class CLZWDecoder {
+  public:
+-  CLZWDecoder(pdfium::span<const uint8_t> src_span, bool early_change);
++  CLZWDecoder(pdfium::span<const uint8_t> src_span,
++              bool early_change,
++              size_t max_size);
+ 
+   bool Decode();
++  bool exceeded_max_size() const { return exceeded_max_size_; }
+   uint32_t GetSrcSize() const { return fxcrt::CeilDiv(src_bit_pos_, 8); }
+   DataVector<uint8_t> TakeDestBuf() {
+     dest_buf_.resize(dest_byte_pos_);
+@@ -135,6 +138,8 @@ class CLZWDecoder {
+   bool ExpandDestBuf(size_t additional_size);
+ 
+   pdfium::raw_span<const uint8_t> const src_span_;
++  const size_t max_size_;
++  bool exceeded_max_size_ = false;
+   DataVector<uint8_t> dest_buf_;
+   uint32_t src_bit_pos_ = 0;
+   uint32_t dest_byte_pos_ = 0;  // Size used.
+@@ -147,8 +152,10 @@ class CLZWDecoder {
+ };
+ 
+ CLZWDecoder::CLZWDecoder(pdfium::span<const uint8_t> src_span,
+-                         bool early_change)
++                         bool early_change,
++                         size_t max_size)
+     : src_span_(src_span),
++      max_size_(max_size),
+       decode_stack_(FixedSizeDataVector<uint8_t>::Zeroed(4000)),
+       early_change_(early_change ? 1 : 0),
+       codes_(FixedSizeDataVector<uint32_t>::Zeroed(5021)) {}
+@@ -194,6 +201,14 @@ void CLZWDecoder::DecodeString(uint32_t code) {
+ }
+ 
+ bool CLZWDecoder::ExpandDestBuf(size_t additional_size) {
++  FX_SAFE_SIZE_T required_size = dest_buf_.size();
++  required_size += additional_size;
++  if (!required_size.IsValid() || required_size.ValueOrDie() > max_size_) {
++    exceeded_max_size_ = required_size.IsValid();
++    dest_buf_.clear();
++    return false;
++  }
++
+   FX_SAFE_SIZE_T new_size = std::max(dest_buf_.size() / 2, additional_size);
+   new_size += dest_buf_.size();
+   if (!new_size.IsValid()) {
+@@ -201,7 +216,7 @@ bool CLZWDecoder::ExpandDestBuf(size_t additional_size) {
+     return false;
+   }
+ 
+-  dest_buf_.resize(new_size.ValueOrDie());
++  dest_buf_.resize(std::min<size_t>(new_size.ValueOrDie(), max_size_));
+   return true;
+ }
+ 
+@@ -316,7 +331,8 @@ uint32_t EstimateFlateUncompressBufferSize(uint32_t orig_size,
+ }
+ 
+ DataAndBytesConsumed FlateUncompress(pdfium::span<const uint8_t> src_buf,
+-                                     uint32_t orig_size) {
++                                     uint32_t orig_size,
++                                     size_t max_size) {
+   std::unique_ptr<z_stream, FlateDeleter> context(FlateInit());
+   if (!context) {
+     return {DataVector<uint8_t>(), 0u};
+@@ -329,11 +345,18 @@ DataAndBytesConsumed FlateUncompress(pdfium::span<const uint8_t> src_buf,
+   uint32_t last_buf_size = buf_size;
+   DataVector<uint8_t> guess_buf(buf_size);
+   std::vector<DataVector<uint8_t>> result_tmp_bufs;
++  size_t total_out = 0;
+   {
+     DataVector<uint8_t> cur_buf = std::move(guess_buf);
+     while (true) {
+       bool ret = FlateOutput(context.get(), cur_buf);
+       uint32_t avail_buf_size = FlateGetAvailOut(context.get());
++      total_out += buf_size - avail_buf_size;
++      if (total_out > max_size) {
++        DataAndBytesConsumed exceeded(DataVector<uint8_t>(), FX_INVALID_OFFSET);
++        exceeded.exceeded_max_size = true;
++        return exceeded;
++      }
+       if (!ret || avail_buf_size != 0) {
+         last_buf_size = buf_size - avail_buf_size;
+         result_tmp_bufs.push_back(std::move(cur_buf));
+@@ -618,20 +641,28 @@ DataAndBytesConsumed FlateModule::FlateOrLZWDecode(
+     int Colors,
+     int BitsPerComponent,
+     int Columns,
+-    uint32_t estimated_size) {
++    uint32_t estimated_size,
++    size_t max_size) {
+   DataVector<uint8_t> dest_buf;
+   uint32_t bytes_consumed = FX_INVALID_OFFSET;
+ 
+   if (bLZW) {
+-    auto decoder = std::make_unique<CLZWDecoder>(src_span, bEarlyChange);
++    auto decoder =
++        std::make_unique<CLZWDecoder>(src_span, bEarlyChange, max_size);
+     if (!decoder->Decode()) {
+-      return {std::move(dest_buf), bytes_consumed};
++      DataAndBytesConsumed failed(std::move(dest_buf), bytes_consumed);
++      failed.exceeded_max_size = decoder->exceeded_max_size();
++      return failed;
+     }
+ 
+     dest_buf = decoder->TakeDestBuf();
+     bytes_consumed = decoder->GetSrcSize();
+   } else {
+-    DataAndBytesConsumed result = FlateUncompress(src_span, estimated_size);
++    DataAndBytesConsumed result =
++        FlateUncompress(src_span, estimated_size, max_size);
++    if (result.exceeded_max_size) {
++      return result;
++    }
+     dest_buf = std::move(result.data);
+     bytes_consumed = result.bytes_consumed;
+   }
+diff --git a/core/fxcodec/flate/flatemodule.h b/core/fxcodec/flate/flatemodule.h
+index cf56ed5fc922c0e8df2608efd94191819dfa71dd..c4e912d0f6c6c3be6b0b1a6fcab47b536a12200b 100644
+--- a/core/fxcodec/flate/flatemodule.h
++++ b/core/fxcodec/flate/flatemodule.h
+@@ -7,8 +7,10 @@
+ #ifndef CORE_FXCODEC_FLATE_FLATEMODULE_H_
+ #define CORE_FXCODEC_FLATE_FLATEMODULE_H_
+ 
++#include <stddef.h>
+ #include <stdint.h>
+ 
++#include <limits>
+ #include <memory>
+ 
+ #include "core/fxcodec/data_and_bytes_consumed.h"
+@@ -40,7 +42,8 @@ class FlateModule {
+       int Colors,
+       int BitsPerComponent,
+       int Columns,
+-      uint32_t estimated_size);
++      uint32_t estimated_size,
++      size_t max_size = std::numeric_limits<size_t>::max());
+ 
+   static DataVector<uint8_t> Encode(pdfium::span<const uint8_t> src_span);
+ 

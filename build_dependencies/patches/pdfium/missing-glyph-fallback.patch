@@ -1,0 +1,330 @@
+diff --git a/core/fpdfapi/font/cpdf_facebasedsimplefont.cpp b/core/fpdfapi/font/cpdf_facebasedsimplefont.cpp
+index f67eb8c20ebafdd0e371651cd42b188ff69db9ed..489b9e6a1bf66aed8d58c0e8f97c4fe7fe8721b6 100644
+--- a/core/fpdfapi/font/cpdf_facebasedsimplefont.cpp
++++ b/core/fpdfapi/font/cpdf_facebasedsimplefont.cpp
+@@ -6,6 +6,7 @@
+ 
+ #include <algorithm>
+ #include <array>
++#include <optional>
+ #include <utility>
+ 
+ #include "core/fpdfapi/parser/cpdf_array.h"
+@@ -61,6 +62,10 @@ void CPDF_FaceBasedSimpleFont::LoadCharMetrics(int charcode) {
+     }
+     return;
+   }
++  if (glyph_index == 0 && !IsEmbedded() && IsType1Font() &&
++      LoadFallbackCharMetrics(charcode)) {
++    return;
++  }
+   RetainPtr<CFX_Face> face = font_.GetFace();
+   if (!face) {
+     return;
+@@ -85,6 +90,23 @@ void CPDF_FaceBasedSimpleFont::LoadCharMetrics(int charcode) {
+   }
+ }
+ 
++bool CPDF_FaceBasedSimpleFont::LoadFallbackCharMetrics(int charcode) {
++  uint32_t position = FallbackFontFromCharcode(charcode);
++  int fallback_glyph = FallbackGlyphFromCharcode(position, charcode);
++  CFX_Font* fallback = GetFontFallback(position);
++  if (!fallback || fallback_glyph <= 0) {
++    return false;
++  }
++  std::optional<FX_RECT> bbox = fallback->GetGlyphBBox(fallback_glyph);
++  if (bbox.has_value()) {
++    char_bbox_[charcode] = bbox.value();
++  }
++  if (use_font_width_ && char_width_[charcode] == 0xffff) {
++    char_width_[charcode] = fallback->GetGlyphWidth(fallback_glyph);
++  }
++  return true;
++}
++
+ void CPDF_FaceBasedSimpleFont::LoadCharWidths(
+     const CPDF_Dictionary* font_desc) {
+   RetainPtr<const CPDF_Array> width_array = font_dict_->GetArrayFor("Widths");
+diff --git a/core/fpdfapi/font/cpdf_facebasedsimplefont.h b/core/fpdfapi/font/cpdf_facebasedsimplefont.h
+index 4c160a25ec26a2583c2a1f13f1133e674ce1d1d6..c3252f102251b93ded481a947ee85ffe2f92a2a5 100644
+--- a/core/fpdfapi/font/cpdf_facebasedsimplefont.h
++++ b/core/fpdfapi/font/cpdf_facebasedsimplefont.h
+@@ -38,6 +38,7 @@ class CPDF_FaceBasedSimpleFont : public CPDF_SimpleFont {
+   bool LoadCommon();
+   void LoadSubstFont();
+   void LoadCharMetrics(int charcode);
++  bool LoadFallbackCharMetrics(int charcode);
+   void LoadCharWidths(const CPDF_Dictionary* font_desc);
+ 
+   bool use_font_width_ = false;
+diff --git a/core/fpdfapi/font/cpdf_font.cpp b/core/fpdfapi/font/cpdf_font.cpp
+index 153b55ed29604bebe0f710f6f635e96a2f6d6e0e..33bb3bcf2c873aca7800e0a620a9fcd87771a56e 100644
+--- a/core/fpdfapi/font/cpdf_font.cpp
++++ b/core/fpdfapi/font/cpdf_font.cpp
+@@ -373,6 +373,9 @@ bool CPDF_Font::ShouldUseFont(uint32_t glyph_id, bool has_to_unicode) const {
+   if (IsEmbedded()) {
+     return true;
+   }
++  if (IsType1Font()) {
++    return glyph_id != 0;
++  }
+   if (!IsTrueTypeFont()) {
+     return true;
+   }
+@@ -533,13 +536,38 @@ const char* CPDF_Font::GetAdobeCharName(
+   return name;
+ }
+ 
++namespace {
++
++ByteString FallbackFaceName(const ByteString& base_font_name, uint32_t flags) {
++#if BUILDFLAG(IS_ANDROID)
++  std::optional<CFX_StandardFont::Index> standard =
++      CFX_StandardFont::GetStandardFontIndex(base_font_name);
++  if (FontStyleIsFixedPitch(flags) ||
++      (standard.has_value() &&
++       standard.value() <= CFX_StandardFont::kCourierOblique)) {
++    return "Droid Sans Mono";
++  }
++  if (FontStyleIsSerif(flags) ||
++      (standard.has_value() &&
++       standard.value() >= CFX_StandardFont::kTimes &&
++       standard.value() <= CFX_StandardFont::kTimesOblique)) {
++    return "Noto Serif";
++  }
++  return "Roboto";
++#else
++  return "Arial";
++#endif
++}
++
++}  // namespace
++
+ uint32_t CPDF_Font::FallbackFontFromCharcode(uint32_t charcode) {
+   if (font_fallbacks_.empty()) {
+     font_fallbacks_.push_back(std::make_unique<CFX_Font>());
+     FX_SAFE_INT32 safe_weight = stem_v_;
+     safe_weight *= 5;
+     font_fallbacks_.front()->LoadSubstFace(
+-        "Arial", IsTrueTypeFont(), flags_,
++        FallbackFaceName(base_font_name_, flags_), IsTrueTypeFont(), flags_,
+         safe_weight.ValueOrDefault(pdfium::kFontWeightNormal), italic_angle_,
+         FX_CodePage::kDefANSI, IsVertWriting());
+   }
+diff --git a/fpdfsdk/fpdf_sysfontinfo_embeddertest.cpp b/fpdfsdk/fpdf_sysfontinfo_embeddertest.cpp
+index 43103ac0c2c5dcb6ee256d28385f48f5a4b83c9d..1b6bfbdff49a6f3d4a966dc49ab9f766f14abb13 100644
+--- a/fpdfsdk/fpdf_sysfontinfo_embeddertest.cpp
++++ b/fpdfsdk/fpdf_sysfontinfo_embeddertest.cpp
+@@ -10,6 +10,7 @@
+ 
+ #include "build/build_config.h"
+ #include "core/fxcrt/compiler_specific.h"
++#include "public/fpdf_text.h"
+ #include "testing/embedder_test.h"
+ #include "testing/embedder_test_environment.h"
+ #include "testing/gmock/include/gmock/gmock.h"
+@@ -157,6 +158,22 @@ int FakeGetFontCharset(FPDF_SYSFONTINFO* sys_font_info, void* font) {
+ 
+ void FakeDeleteFont(FPDF_SYSFONTINFO* sys_font_info, void* font) {}
+ 
++void* SansOnlyMapFont(FPDF_SYSFONTINFO* sys_font_info,
++                      int weight,
++                      FPDF_BOOL italic,
++                      int charset,
++                      int pitch_family,
++                      const char* face,
++                      FPDF_BOOL* exact) {
++  std::string name(face ? face : "");
++  if (name.find("Helvetica") == std::string::npos &&
++      name.find("Arial") == std::string::npos) {
++    return nullptr;
++  }
++  return TrackingMapFont(sys_font_info, weight, italic, charset, pitch_family,
++                         "Arimo", exact);
++}
++
+ }  // extern "C"
+ 
+ class FPDFUnavailableSysFontInfoEmbedderTest : public EmbedderTest {
+@@ -278,6 +295,45 @@ class FPDFVersion1Versus2ComparisonTest : public EmbedderTest {
+   TrackingFontInfo tracking_font_info_ = {};
+ };
+ 
++class FPDFMissingGlyphFallbackEmbedderTest : public EmbedderTest {
++ public:
++  void SetUp() override {
++    EmbedderTest::SetUp();
++    wrapped_font_info_ = FPDF_GetDefaultSystemFontInfo();
++    ASSERT_TRUE(wrapped_font_info_);
++    font_info_.base.version = 1;
++    font_info_.base.Release = nullptr;
++    font_info_.base.EnumFonts = TrackingEnumFonts;
++    font_info_.base.MapFont = SansOnlyMapFont;
++    font_info_.base.GetFont = TrackingGetFont;
++    font_info_.base.GetFontData = TrackingGetFontData;
++    font_info_.base.GetFaceName = TrackingGetFaceName;
++    font_info_.base.GetFontCharset = TrackingGetFontCharset;
++    font_info_.base.DeleteFont = TrackingDeleteFont;
++    font_info_.wrapped_font_info = wrapped_font_info_;
++    font_info_.enum_fonts_call_count = &enum_fonts_call_count_;
++    font_info_.map_font_call_count = &map_font_call_count_;
++    font_info_.get_font_faces = &get_font_faces_;
++    font_info_.fonts_to_add = &fonts_to_add_;
++    FPDF_SetSystemFontInfo(&font_info_.base);
++  }
++
++  void TearDown() override {
++    EmbedderTest::TearDown();
++    FPDF_SetSystemFontInfo(nullptr);
++    FPDF_FreeDefaultSystemFontInfo(wrapped_font_info_);
++    EmbedderTestEnvironment::GetInstance()->TearDown();
++    EmbedderTestEnvironment::GetInstance()->SetUp();
++  }
++
++  int enum_fonts_call_count_ = 0;
++  int map_font_call_count_ = 0;
++  std::vector<std::string> get_font_faces_;
++  std::vector<std::pair<std::string, int>> fonts_to_add_;
++  FPDF_SYSFONTINFO* wrapped_font_info_ = nullptr;
++  TrackingFontInfo font_info_ = {};
++};
++
+ }  // namespace
+ 
+ TEST_F(FPDFVersion1Versus2ComparisonTest, Version1CallsEnumFonts) {
+@@ -409,3 +465,59 @@ TEST_F(FPDFSysFontInfoEmbedderTest, DefaultTTFMapCountAndEntries) {
+   EXPECT_FALSE(FPDF_GetDefaultTTFMapEntry(count));
+   EXPECT_FALSE(FPDF_GetDefaultTTFMapEntry(9999));
+ }
++
++TEST_F(FPDFMissingGlyphFallbackEmbedderTest, MissingType1GlyphUsesFallback) {
++  ASSERT_TRUE(OpenDocument("type1_missing_glyph_fallback.pdf"));
++  ScopedPage page = LoadScopedPage(0);
++  ASSERT_TRUE(page);
++  ScopedFPDFTextPage text_page(FPDFText_LoadPage(page.get()));
++  ASSERT_TRUE(text_page);
++  ASSERT_EQ(0x010Cu, FPDFText_GetUnicode(text_page.get(), 0));
++  ASSERT_EQ(0x010Du, FPDFText_GetUnicode(text_page.get(), 2));
++
++  double x0 = 0;
++  double x1 = 0;
++  double x2 = 0;
++  double x3 = 0;
++  double y = 0;
++  ASSERT_TRUE(FPDFText_GetCharOrigin(text_page.get(), 0, &x0, &y));
++  ASSERT_TRUE(FPDFText_GetCharOrigin(text_page.get(), 1, &x1, &y));
++  ASSERT_TRUE(FPDFText_GetCharOrigin(text_page.get(), 2, &x2, &y));
++  ASSERT_TRUE(FPDFText_GetCharOrigin(text_page.get(), 3, &x3, &y));
++  EXPECT_GT(x1 - x0, 10.0);
++  EXPECT_GT(x3 - x2, 7.0);
++
++  double left = 0;
++  double right = 0;
++  double bottom = 0;
++  double top = 0;
++  ASSERT_TRUE(
++      FPDFText_GetCharBox(text_page.get(), 0, &left, &right, &bottom, &top));
++  EXPECT_GT(right - left, 5.0);
++  EXPECT_GT(top - bottom, 10.0);
++}
++
++TEST_F(FPDFMissingGlyphFallbackEmbedderTest, SuppliedWidthsStayUnchanged) {
++  ASSERT_TRUE(OpenDocument("type1_missing_glyph_fallback.pdf"));
++  ScopedPage page = LoadScopedPage(0);
++  ASSERT_TRUE(page);
++  ScopedFPDFTextPage text_page(FPDFText_LoadPage(page.get()));
++  ASSERT_TRUE(text_page);
++  int start = 4;
++  const int count = FPDFText_CountChars(text_page.get());
++  while (start < count && FPDFText_GetUnicode(text_page.get(), start) != 0x010Cu) {
++    ++start;
++  }
++  ASSERT_LE(start + 3, count);
++  ASSERT_EQ(0x010Du, FPDFText_GetUnicode(text_page.get(), start + 1));
++
++  double first = 0;
++  double second = 0;
++  double third = 0;
++  double y = 0;
++  ASSERT_TRUE(FPDFText_GetCharOrigin(text_page.get(), start, &first, &y));
++  ASSERT_TRUE(FPDFText_GetCharOrigin(text_page.get(), start + 1, &second, &y));
++  ASSERT_TRUE(FPDFText_GetCharOrigin(text_page.get(), start + 2, &third, &y));
++  EXPECT_NEAR(8.0, second - first, 0.01);
++  EXPECT_NEAR(8.0, third - second, 0.01);
++}
+diff --git a/testing/resources/type1_missing_glyph_fallback.in b/testing/resources/type1_missing_glyph_fallback.in
+new file mode 100644
+index 0000000000000000000000000000000000000000..7f2d961a96df2e4d7e13237128cc0e3ee633794d
+--- /dev/null
++++ b/testing/resources/type1_missing_glyph_fallback.in
+@@ -0,0 +1,70 @@
++{{header}}
++{{object 1 0}} <<
++  /Type /Catalog
++  /Pages 2 0 R
++>>
++endobj
++{{object 2 0}} <<
++  /Type /Pages
++  /MediaBox [ 0 0 300 100 ]
++  /Count 1
++  /Kids [ 3 0 R ]
++>>
++endobj
++{{object 3 0}} <<
++  /Type /Page
++  /Parent 2 0 R
++  /Resources <<
++    /Font <<
++      /F1 5 0 R
++      /F2 6 0 R
++    >>
++  >>
++  /Contents 4 0 R
++>>
++endobj
++{{object 4 0}} <<
++  {{streamlen}}
++>>
++stream
++BT
++10 60 Td
++/F1 20 Tf
++(\310a\350a) Tj
++ET
++BT
++10 20 Td
++/F2 20 Tf
++(\310\350\310) Tj
++ET
++endstream
++endobj
++{{object 5 0}} <<
++  /Type /Font
++  /Subtype /Type1
++  /BaseFont /Times-Roman
++  /Encoding 7 0 R
++>>
++endobj
++{{object 6 0}} <<
++  /Type /Font
++  /Subtype /Type1
++  /BaseFont /Times-Roman
++  /Encoding 7 0 R
++  /FirstChar 200
++  /LastChar 232
++  /Widths [ 400 400 400 400 400 400 400 400 400 400 400 400 400 400 400 400
++            400 400 400 400 400 400 400 400 400 400 400 400 400 400 400 400
++            400 ]
++>>
++endobj
++{{object 7 0}} <<
++  /Type /Encoding
++  /BaseEncoding /WinAnsiEncoding
++  /Differences [ 200 /Ccaron 232 /ccaron ]
++>>
++endobj
++{{xref}}
++{{trailer}}
++{{startxref}}
++%%EOF

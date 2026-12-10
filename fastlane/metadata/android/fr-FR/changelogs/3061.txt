@@ -1,0 +1,7 @@
+MJ PDF 3.2.2 : surlignages plus rapides, sélection plus fluide et corrections :
+• Mes surlignages et Mes notes s'ouvrent tout de suite
+• Les poignées de sélection suivent le doigt sans décalage
+• Les pages pleines de surlignages défilent sans à-coups
+• Un nouveau réglage, Supprimer les bordures des pages, rétablit les pages d'un bord à l'autre
+• Plus de plantages avec les PDF à pages très hautes ou à nombreuses polices
+• Le coréen, et une nouvelle icône

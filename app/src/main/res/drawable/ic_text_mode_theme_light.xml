@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by Mudlej. License is GPLv3. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="@color/text_mode_light_background"
+        android:pathData="M12,3A9,9 0,1 1,12 21A9,9 0,1 1,12 3Z" />
+    <path
+        android:pathData="M12,3A9,9 0,1 1,12 21A9,9 0,1 1,12 3Z"
+        android:strokeWidth="1.5"
+        android:strokeColor="?attr/colorOutline" />
+</vector>

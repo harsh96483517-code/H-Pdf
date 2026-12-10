@@ -1,0 +1,9 @@
+MJ PDF 3.2.0: neues Aussehen, viele Wünsche erfüllt:
+• Material 3 Expressive Redesign, neues Symbol, Farbthemen
+• Textmodus zeigt auch Bilder, Diagramme und Überschriften
+• Notizen überall, Unterstreichungen, alle Highlight-Farben
+• Neue Sortier- und Filteroptionen für die Bibliothek
+• Schärferer Text, Fotofarben bleiben im Dunkelmodus erhalten
+• Kopie speichern, zum Startbildschirm, jede PDF umbenennen
+• Untere Leiste, Links landen genau auf der Zeile
+• Japanisch und Tschechisch, viele Fixes

@@ -1,0 +1,7 @@
+MJ PDF 3.2.1: tela cheia por PDF, recentes primeiro e correções:
+• Em Tela cheia, cada PDF guarda rotação, zoom, bloqueios, Ocultar margens e Rolar Automaticamente
+• A Biblioteca lista seus PDFs mais recentes primeiro
+• Páginas escuras mostram bordas nos temas escuros
+• Buscar PDFs nas pastas escolhidas acha todos
+• O teclado abre na hora nos formulários
+• Traduções atualizadas em 16 idiomas

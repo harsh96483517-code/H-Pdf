@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by Mudlej. License is GPLv3. -->
+<resources>
+    <style name="TextAppearance.App.Home.HeroTitle" parent="TextAppearance.App.TitleLarge">
+        <item name="android:textSize">@dimen/home_hero_title_size</item>
+    </style>
+
+    <style name="TextAppearance.App.Home.ProgressRing" parent="TextAppearance.App.LabelSmall">
+        <item name="android:textSize">@dimen/home_progress_ring_text_size</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="fontFamily">sans-serif-medium</item>
+    </style>
+
+    <style name="TextAppearance.App.Home.CurrentCrumb" parent="TextAppearance.App.TitleMedium">
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Widget.App.Home.Page" parent="">
+        <item name="android:clipToPadding">false</item>
+        <item name="android:paddingStart">@dimen/screen_margin_card_list</item>
+        <item name="android:paddingEnd">@dimen/screen_margin_card_list</item>
+        <item name="android:paddingBottom">@dimen/home_page_bottom_inset</item>
+    </style>
+
+    <style name="Widget.App.Home.ChipRow" parent="">
+        <item name="android:paddingTop">@dimen/spacing_small</item>
+        <item name="android:paddingBottom">@dimen/spacing_medium</item>
+    </style>
+
+    <style name="Widget.App.Home.SelectionBar" parent="Widget.App.Toolbar">
+        <item name="android:background">@drawable/bg_home_selection_bar</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:layout_marginStart">@dimen/screen_margin</item>
+        <item name="android:layout_marginEnd">@dimen/screen_margin</item>
+        <item name="android:layout_marginTop">@dimen/spacing_large</item>
+        <item name="android:layout_marginBottom">@dimen/spacing_large</item>
+        <item name="titleTextAppearance">?attr/textAppearanceTitleLarge</item>
+        <item name="navigationIconTint">?attr/colorOnSurface</item>
+    </style>
+
+    <style name="Widget.App.Home.StatusChip" parent="Widget.App.Chip.Filter">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginStart">@dimen/spacing_extra_small</item>
+        <item name="android:layout_marginEnd">@dimen/spacing_extra_small</item>
+        <item name="android:textAlignment">center</item>
+        <item name="checkedIconVisible">false</item>
+        <item name="chipMinHeight">@dimen/home_chip_min_height</item>
+        <item name="chipStartPadding">@dimen/spacing_extra_small</item>
+        <item name="chipEndPadding">@dimen/spacing_extra_small</item>
+        <item name="textStartPadding">0dp</item>
+        <item name="textEndPadding">0dp</item>
+        <item name="ensureMinTouchTargetSize">false</item>
+    </style>
+
+    <style name="Widget.App.Home.StatusChip.Wide">
+        <item name="android:layout_marginStart">@dimen/home_chip_gap_wide</item>
+        <item name="android:layout_marginEnd">@dimen/home_chip_gap_wide</item>
+        <item name="chipMinHeight">@dimen/home_chip_min_height_wide</item>
+        <item name="ensureMinTouchTargetSize">true</item>
+    </style>
+
+    <style name="Widget.App.Home.GridCover" parent="Widget.App.Card.Cover">
+        <item name="cardElevation">@dimen/elevation_level2</item>
+        <item name="cardForegroundColor">@color/home_cover_checked_scrim</item>
+        <item name="checkedIcon">@drawable/ic_home_selection_check</item>
+        <item name="checkedIconGravity">TOP_START</item>
+        <item name="checkedIconTint">@null</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.App.Home.GridCover</item>
+    </style>
+
+    <style name="ShapeAppearance.App.Home.GridCover" parent="ShapeAppearance.App.Cover">
+        <item name="cornerSize">@dimen/home_grid_cover_corner</item>
+    </style>
+
+    <style name="Widget.App.Home.HeroCard" parent="Widget.App.Card">
+        <item name="cardBackgroundColor">@color/list_group_row_background</item>
+        <item name="cardForegroundColor">@android:color/transparent</item>
+        <item name="checkedIcon">@drawable/ic_home_selection_check</item>
+        <item name="checkedIconGravity">TOP_START</item>
+        <item name="checkedIconTint">@null</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.App.SectionCard</item>
+        <item name="android:layout_marginStart">@dimen/spacing_extra_small</item>
+        <item name="android:layout_marginEnd">@dimen/spacing_extra_small</item>
+        <item name="android:layout_marginTop">@dimen/spacing_hairline</item>
+        <item name="android:layout_marginBottom">@dimen/spacing_hairline</item>
+    </style>
+
+    <style name="Widget.App.Home.HeroCover" parent="Widget.App.Card.Cover">
+        <item name="cardElevation">@dimen/elevation_level1</item>
+    </style>
+
+    <style name="Widget.App.Home.BookRow" parent="Widget.App.Card.Row">
+        <item name="cardBackgroundColor">@color/list_group_row_background</item>
+        <item name="cardForegroundColor">@android:color/transparent</item>
+        <item name="android:layout_marginStart">@dimen/spacing_extra_small</item>
+        <item name="android:layout_marginEnd">@dimen/spacing_extra_small</item>
+        <item name="contentPaddingLeft">0dp</item>
+        <item name="contentPaddingRight">0dp</item>
+        <item name="contentPaddingTop">@dimen/home_list_row_padding_vertical</item>
+        <item name="contentPaddingBottom">@dimen/home_list_row_padding_vertical</item>
+        <item name="checkedIcon">@drawable/ic_home_selection_check</item>
+        <item name="checkedIconGravity">TOP_START</item>
+        <item name="checkedIconTint">@null</item>
+    </style>
+
+    <style name="Widget.App.Home.BookRow.Content" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:paddingStart">@dimen/spacing_medium</item>
+        <item name="android:paddingEnd">@dimen/spacing_extra_small</item>
+    </style>
+
+    <style name="Widget.App.Home.OptionsButton" parent="Widget.App.IconButton">
+        <item name="iconTint">?attr/colorOnSurfaceVariant</item>
+        <item name="icon">@drawable/ic_more_vert</item>
+    </style>
+
+    <style name="Widget.App.Home.MenuLabel" parent="Widget.App.SectionLabel">
+        <item name="android:paddingTop">@dimen/spacing_large</item>
+        <item name="android:paddingBottom">@dimen/spacing_small</item>
+    </style>
+
+    <style name="Widget.App.Home.MenuChoice" parent="Widget.App.Button.Connected">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:minHeight">@dimen/home_menu_choice_min_height</item>
+        <item name="android:paddingStart">@dimen/spacing_small</item>
+        <item name="android:paddingEnd">@dimen/spacing_small</item>
+    </style>
+
+    <style name="Widget.App.Home.MenuDropdown" parent="Widget.App.TextInputLayout.Dropdown.Dense">
+        <item name="hintEnabled">false</item>
+    </style>
+
+    <style name="Widget.App.Home.SortDirectionButton" parent="Widget.App.Button.Tonal">
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+        <item name="icon">@drawable/ic_swap_vert</item>
+        <item name="iconGravity">textStart</item>
+    </style>
+
+    <style name="Widget.App.Home.MenuTiles" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:paddingStart">@dimen/spacing_extra_large</item>
+        <item name="android:paddingEnd">@dimen/spacing_extra_large</item>
+        <item name="android:divider">@drawable/home_menu_tile_gap</item>
+        <item name="android:showDividers">middle</item>
+    </style>
+
+    <style name="Widget.App.Home.MenuTileRow" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:baselineAligned">false</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:divider">@drawable/home_menu_tile_gap</item>
+        <item name="android:showDividers">middle</item>
+    </style>
+
+    <style name="Widget.App.Home.MenuTile" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">@drawable/bg_sheet_tile</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:gravity">center</item>
+        <item name="android:minHeight">@dimen/touch_target</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:padding">@dimen/spacing_medium</item>
+    </style>
+
+    <style name="Widget.App.Home.MenuTile.Icon" parent="Widget.App.IconTile">
+        <item name="android:layout_width">@dimen/home_menu_tile_icon</item>
+        <item name="android:layout_height">@dimen/home_menu_tile_icon</item>
+        <item name="android:padding">@dimen/home_menu_tile_icon_padding</item>
+    </style>
+
+    <style name="Widget.App.Home.MenuTile.Label" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/spacing_small</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textAlignment">center</item>
+        <item name="android:textAppearance">?attr/textAppearanceTitleMedium</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+
+    <style name="Widget.App.Home.OptionRow" parent="Widget.App.ListGroup.Row.InSheet">
+        <item name="cardBackgroundColor">?attr/colorSurfaceContainerHighest</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <style name="Widget.App.Home.OptionRow.Icon" parent="">
+        <item name="android:layout_width">@dimen/icon_size</item>
+        <item name="android:layout_height">@dimen/icon_size</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="tint">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <style name="Widget.App.Home.OptionRow.Label" parent="Widget.App.RowTitle">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginStart">@dimen/spacing_large</item>
+    </style>
+
+    <style name="Widget.App.Home.OptionRow.Icon.Destructive">
+        <item name="tint">?attr/colorError</item>
+    </style>
+
+    <style name="Widget.App.Home.OptionRow.Label.Destructive">
+        <item name="android:textColor">?attr/colorError</item>
+    </style>
+
+    <style name="Widget.App.Home.OptionsInfoButton" parent="Widget.App.IconButton">
+        <item name="icon">@drawable/info_icon</item>
+        <item name="iconTint">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <style name="Widget.App.Home.Crumb" parent="Widget.App.Button.Text">
+        <item name="android:minWidth">0dp</item>
+        <item name="android:paddingStart">@dimen/spacing_extra_small</item>
+        <item name="android:paddingEnd">@dimen/spacing_extra_small</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textAppearance">?attr/textAppearanceTitleMedium</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <style name="Widget.App.Home.Crumb.Current" parent="">
+        <item name="android:maxLines">1</item>
+        <item name="android:paddingStart">@dimen/spacing_extra_small</item>
+        <item name="android:paddingEnd">@dimen/spacing_extra_small</item>
+        <item name="android:textAppearance">@style/TextAppearance.App.Home.CurrentCrumb</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+
+    <style name="Widget.App.Home.Crumb.Separator" parent="">
+        <item name="android:layout_width">@dimen/home_crumb_separator</item>
+        <item name="android:layout_height">@dimen/home_crumb_separator</item>
+        <item name="android:layout_marginStart">@dimen/spacing_extra_small</item>
+        <item name="android:layout_marginEnd">@dimen/spacing_extra_small</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="android:src">@drawable/ic_chevron_right</item>
+        <item name="tint">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <style name="Widget.App.Home.StatsGroup" parent="Widget.App.Card.Section">
+        <item name="cardBackgroundColor">?attr/colorSurfaceContainerHighest</item>
+        <item name="contentPaddingTop">@dimen/spacing_small</item>
+        <item name="contentPaddingBottom">@dimen/spacing_small</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.App.Row</item>
+    </style>
+
+    <style name="Widget.App.Home.StatsLabel" parent="Widget.App.SectionLabel">
+        <item name="android:layout_marginTop">@dimen/spacing_large</item>
+        <item name="android:layout_marginBottom">@dimen/spacing_small</item>
+        <item name="android:layout_marginStart">@dimen/spacing_small</item>
+    </style>
+
+    <style name="Widget.App.Home.NoticeCard" parent="Widget.App.Card.Section">
+        <item name="android:layout_marginStart">@dimen/spacing_extra_small</item>
+        <item name="android:layout_marginEnd">@dimen/spacing_extra_small</item>
+        <item name="android:layout_marginTop">@dimen/spacing_small</item>
+        <item name="android:layout_marginBottom">@dimen/spacing_small</item>
+    </style>
+
+    <style name="Widget.App.Home.NoticeCard.Message" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_gravity">center_vertical</item>
+        <item name="android:layout_marginStart">@dimen/spacing_large</item>
+        <item name="android:textAppearance">?attr/textAppearanceBodyMedium</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+
+    <style name="Widget.App.Home.NoticeCard.Action" parent="Widget.App.Button.Tonal">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_gravity">end</item>
+        <item name="android:layout_marginTop">@dimen/spacing_medium</item>
+    </style>
+
+    <style name="Widget.App.Home.ScanProgressCard" parent="Widget.App.Card">
+        <item name="android:layout_marginStart">@dimen/spacing_extra_small</item>
+        <item name="android:layout_marginEnd">@dimen/spacing_extra_small</item>
+        <item name="android:layout_marginTop">@dimen/spacing_extra_small</item>
+        <item name="android:layout_marginBottom">@dimen/spacing_small</item>
+        <item name="contentPaddingLeft">@dimen/card_padding</item>
+        <item name="contentPaddingRight">@dimen/card_padding</item>
+        <item name="contentPaddingTop">@dimen/spacing_medium</item>
+        <item name="contentPaddingBottom">@dimen/spacing_medium</item>
+    </style>
+
+    <style name="Widget.App.Home.ScanProgressIndicator" parent="Widget.App.LinearProgressIndicator.Wavy" />
+
+    <style name="Widget.App.Home.ActiveFilter" parent="Widget.App.Card">
+        <item name="cardBackgroundColor">?attr/colorSecondaryContainer</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.App.Corner.Full</item>
+        <item name="android:minHeight">@dimen/touch_target</item>
+        <item name="contentPaddingLeft">@dimen/card_padding</item>
+        <item name="android:layout_marginStart">@dimen/spacing_extra_small</item>
+        <item name="android:layout_marginEnd">@dimen/spacing_extra_small</item>
+        <item name="android:layout_marginTop">@dimen/spacing_extra_small</item>
+        <item name="android:layout_marginBottom">@dimen/spacing_small</item>
+    </style>
+
+    <style name="Widget.App.Home.ActiveFilter.Clear" parent="Widget.App.IconButton">
+        <item name="icon">@drawable/ic_close</item>
+        <item name="iconTint">?attr/colorOnSecondaryContainer</item>
+    </style>
+</resources>

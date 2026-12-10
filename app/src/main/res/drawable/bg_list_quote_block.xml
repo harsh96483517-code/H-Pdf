@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by Mudlej. License is GPLv3. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape>
+            <corners android:radius="@dimen/list_screen_quote_corner" />
+            <solid android:color="#3DFFFFFF" />
+        </shape>
+    </item>
+    <item
+        android:width="@dimen/list_screen_quote_bar_width"
+        android:bottom="@dimen/list_screen_quote_bar_inset"
+        android:gravity="start|fill_vertical"
+        android:start="@dimen/list_screen_quote_bar_inset"
+        android:top="@dimen/list_screen_quote_bar_inset">
+        <shape>
+            <corners android:radius="@dimen/list_screen_quote_bar_width" />
+            <solid android:color="@android:color/white" />
+        </shape>
+    </item>
+</layer-list>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by Mudlej. License is GPLv3. -->
+<com.google.android.material.listitem.ListItemLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/Widget.App.ListScreen.Row"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <com.google.android.material.listitem.ListItemCardView
+        android:id="@+id/linkCard"
+        style="@style/Widget.App.ListScreen.RowCard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <LinearLayout style="@style/Widget.App.ListScreen.RowContent.LeadingAction">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/copyButton"
+                style="@style/Widget.App.ListScreen.RowAction"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:contentDescription="@string/copy_link_url"
+                app:icon="@drawable/ic_copy" />
+
+            <LinearLayout
+                android:id="@+id/linkTextsLayout"
+                style="@style/Widget.App.ListScreen.Texts.AfterAction">
+
+                <TextView
+                    android:id="@+id/linkText"
+                    style="@style/Widget.App.ListScreen.Title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:maxLines="2"
+                    android:visibility="gone"
+                    tools:text="When the big guy hit the big wall with a big hammer." />
+
+                <TextView
+                    android:id="@+id/linkUri"
+                    style="@style/Widget.App.ListScreen.Title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:maxLines="4"
+                    android:textAppearance="?attr/textAppearanceBodyLarge"
+                    tools:text="https://git-scm.com/download/linux" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/linkPageNumber"
+                style="@style/Widget.App.ListScreen.PagePill.Action"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                tools:text="154" />
+        </LinearLayout>
+    </com.google.android.material.listitem.ListItemCardView>
+</com.google.android.material.listitem.ListItemLayout>

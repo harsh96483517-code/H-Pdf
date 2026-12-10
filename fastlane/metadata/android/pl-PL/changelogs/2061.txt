@@ -1,0 +1,7 @@
+MJ PDF 3.2.2: szybsze zaznaczenia, płynniejsze zaznaczanie i poprawki:
+• Moje zaznaczenia i Moje notatki otwierają się od razu
+• Uchwyty zaznaczania podążają za palcem bez opóźnień
+• Strony pełne zaznaczeń przewijają się płynnie
+• Usuń obramowanie stron, nowe ustawienie, przywraca strony od krawędzi do krawędzi
+• Koniec z awariami przy PDF-ach z bardzo długimi stronami i wieloma czcionkami
+• Koreański i nowa ikona aplikacji

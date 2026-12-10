@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by Mudlej. License is GPLv3. -->
+<resources>
+    <style name="ShapeAppearance.App.Corner.ExtraSmall" parent="ShapeAppearance.Material3.Corner.ExtraSmall">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/corner_extra_small</item>
+    </style>
+
+    <style name="ShapeAppearance.App.Corner.Small" parent="ShapeAppearance.Material3.Corner.Small">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/corner_small</item>
+    </style>
+
+    <style name="ShapeAppearance.App.Corner.Medium" parent="ShapeAppearance.Material3.Corner.Medium">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/corner_medium</item>
+    </style>
+
+    <style name="ShapeAppearance.App.Corner.Large" parent="ShapeAppearance.Material3.Corner.Large">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/corner_large</item>
+    </style>
+
+    <style name="ShapeAppearance.App.Corner.ExtraLarge" parent="ShapeAppearance.Material3.Corner.ExtraLarge">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/corner_extra_large</item>
+    </style>
+
+    <style name="ShapeAppearance.App.Corner.Full" parent="ShapeAppearance.Material3.Corner.Full">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
+    <style name="ShapeAppearance.App.Row" parent="ShapeAppearance.App.Corner.Medium" />
+
+    <style name="ShapeAppearance.App.SectionCard" parent="ShapeAppearance.App.Corner.Medium">
+        <item name="cornerSize">@dimen/corner_section</item>
+    </style>
+
+    <style name="ShapeAppearance.App.Cover" parent="ShapeAppearance.App.Corner.Small">
+        <item name="cornerSize">@dimen/corner_cover</item>
+    </style>
+
+    <style name="ShapeAppearance.App.OpenPdfButton" parent="ShapeAppearance.App.Corner.Small">
+        <item name="cornerSize">@dimen/corner_open_pdf</item>
+    </style>
+
+    <style name="ShapeAppearance.App.Input" parent="ShapeAppearance.App.Corner.Small" />
+
+    <style name="ShapeAppearance.App.ListGroup.Single" parent="ShapeAppearance.App.Row" />
+
+    <style name="ShapeAppearance.App.ListGroup.Middle" parent="ShapeAppearance.App.Corner.ExtraSmall" />
+
+    <style name="ShapeAppearance.App.ListGroup.First" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopLeft">@dimen/corner_medium</item>
+        <item name="cornerSizeTopRight">@dimen/corner_medium</item>
+        <item name="cornerSizeBottomLeft">@dimen/corner_extra_small</item>
+        <item name="cornerSizeBottomRight">@dimen/corner_extra_small</item>
+    </style>
+
+    <style name="ShapeAppearance.App.ListGroup.Last" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopLeft">@dimen/corner_extra_small</item>
+        <item name="cornerSizeTopRight">@dimen/corner_extra_small</item>
+        <item name="cornerSizeBottomLeft">@dimen/corner_medium</item>
+        <item name="cornerSizeBottomRight">@dimen/corner_medium</item>
+    </style>
+
+    <style name="ShapeAppearance.App.ListGroup.Pressed" parent="ShapeAppearance.App.Row" />
+</resources>

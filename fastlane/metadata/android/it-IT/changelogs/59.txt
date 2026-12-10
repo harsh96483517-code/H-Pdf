@@ -1,0 +1,9 @@
+MJ PDF 3.2.0: nuovo look e molte richieste esaudite:
+• Nuovo design Material 3 Expressive, icona e temi colore
+• Modalità testo con immagini, grafici e titoli
+• Note ovunque, sottolineatura e ogni colore di evidenziazione
+• Nuovi filtri e modi per ordinare la libreria
+• Testo più nitido, modalità scura senza foto invertite
+• Salva una copia, Aggiungi alla Home e Rinomina
+• Una barra inferiore e link che arrivano alla riga esatta
+• Traduzioni in giapponese e ceco e vari miglioramenti

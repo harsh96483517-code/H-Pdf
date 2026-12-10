@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by Mudlej. License is GPLv3. -->
+<com.google.android.material.listitem.ListItemLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/list_group_gap">
+
+    <com.google.android.material.listitem.ListItemCardView
+        style="@style/Widget.App.ListGroup.Row.InSheet"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/senseLabel"
+                style="@style/Widget.App.Annotation.SenseLabel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <com.gitlab.mudlej.MjPdfReader.core.ui.SelectableTextView
+                android:id="@+id/senseDefinition"
+                style="@style/Widget.App.Annotation.SenseDefinition"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <TextView
+                android:id="@+id/senseExample"
+                style="@style/Widget.App.Annotation.SenseExample"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/senseSynonyms"
+                style="@style/Widget.App.Annotation.SenseSupportingText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone" />
+        </LinearLayout>
+    </com.google.android.material.listitem.ListItemCardView>
+</com.google.android.material.listitem.ListItemLayout>

@@ -1,0 +1,9 @@
+MJ PDF 3.2.0: nový vzhled a mnoho vašich přání:
+• Nový design Material 3 Expressive, nová ikona a barevná schémata
+• Textový režim nyní zobrazí obrázky, grafy a nadpisy
+• Poznámky kamkoli, podtržení a libovolná barva zvýraznění
+• Nové možnosti řazení a filtrování knihovny
+• Ostřejší text a tmavý režim už ve výchozím nastavení neobrací fotografie
+• Uložit kopii, Přidat na plochu a Přejmenovat u každého PDF
+• Spodní panel a odkazy přesně na řádek
+• Japonská a česká lokalizace a mnoho vylepšení

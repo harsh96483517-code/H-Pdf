@@ -1,0 +1,16 @@
+<!-- Written by Mudlej. License is GPLv3. -->
+<resources>
+    <item name="jump_back_hide_for_session" type="id" />
+    <item name="fullscreen_memory_restore" type="id" />
+    <item name="fullscreen_memory_start_fresh" type="id" />
+    <item name="fullscreen_memory_hide_for_session" type="id" />
+    <item name="app_snackbar_returning_bar" type="id" />
+    <item name="app_snackbar_bottom_anchor" type="id" />
+    <item name="navigation_bar_color_override" type="id" />
+    <item name="note_dialog_text" type="id" />
+    <item name="note_dialog_details" type="id" />
+    <item name="note_dialog_details_button" type="id" />
+    <item name="top_bar_title_fit" type="id" />
+    <item name="userBookmarkRename" type="id" />
+    <item name="userBookmarkDelete" type="id" />
+</resources>

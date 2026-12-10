@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by Mudlej. License is GPLv3. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Widget.App.Reader.ActionTile"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <ImageView
+        android:id="@+id/actionIcon"
+        style="@style/Widget.App.Reader.ActionPill"
+        android:layout_width="@dimen/reader_action_pill_width"
+        android:layout_height="@dimen/reader_action_pill_height"
+        android:duplicateParentState="true" />
+
+    <TextView
+        android:id="@+id/actionLabel"
+        style="@style/Widget.App.Reader.ActionLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:importantForAccessibility="no" />
+</LinearLayout>

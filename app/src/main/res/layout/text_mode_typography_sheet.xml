@@ -1,0 +1,440 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by Mudlej. License is GPLv3. -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <com.google.android.material.bottomsheet.BottomSheetDragHandleView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:overScrollMode="never"
+        android:scrollbars="none">
+
+        <LinearLayout
+            style="@style/Widget.App.TextMode.SheetHeader"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <TextView
+                style="@style/Widget.App.TextMode.SheetTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/text_mode_appearance" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/resetSettingsButton"
+                style="?attr/borderlessButtonStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/reset" />
+        </LinearLayout>
+    </ScrollView>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:clipToPadding="false"
+        android:nestedScrollingEnabled="true"
+        android:paddingBottom="@dimen/section_gap">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/screen_margin_card_list">
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.App.Card.Section.InSheet"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/card_gap">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/Widget.App.TextMode.SectionLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/text_mode_theme" />
+
+                    <GridLayout
+                        android:id="@+id/themeGrid"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:columnCount="3">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/systemThemeButton"
+                            style="@style/Widget.App.TextMode.ThemeSwatch"
+                            android:text="@string/system"
+                            app:icon="@drawable/ic_text_mode_theme_system" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/lightThemeButton"
+                            style="@style/Widget.App.TextMode.ThemeSwatch"
+                            android:text="@string/light"
+                            app:icon="@drawable/ic_text_mode_theme_light" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/sepiaThemeButton"
+                            style="@style/Widget.App.TextMode.ThemeSwatch"
+                            android:text="@string/sepia"
+                            app:icon="@drawable/ic_text_mode_theme_sepia" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/darkThemeButton"
+                            style="@style/Widget.App.TextMode.ThemeSwatch"
+                            android:text="@string/dark"
+                            app:icon="@drawable/ic_text_mode_theme_dark" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/blackThemeButton"
+                            style="@style/Widget.App.TextMode.ThemeSwatch"
+                            android:text="@string/black"
+                            app:icon="@drawable/ic_text_mode_theme_black" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/draculaThemeButton"
+                            style="@style/Widget.App.TextMode.ThemeSwatch"
+                            android:text="@string/dracula"
+                            app:icon="@drawable/ic_text_mode_theme_dracula" />
+
+                    </GridLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.App.Card.Section.InSheet"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/card_gap">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/Widget.App.TextMode.SectionLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/text_mode_font" />
+
+                    <com.google.android.material.button.MaterialButtonToggleGroup
+                        android:id="@+id/fontGrid"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:selectionRequired="true"
+                        app:singleSelection="true">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/sansFontButton"
+                            style="@style/Widget.App.TextMode.FontButton"
+                            android:fontFamily="sans-serif"
+                            android:text="@string/text_mode_font_sans" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/serifFontButton"
+                            style="@style/Widget.App.TextMode.FontButton"
+                            android:fontFamily="serif"
+                            android:text="@string/text_mode_font_serif" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/monoFontButton"
+                            style="@style/Widget.App.TextMode.FontButton"
+                            android:fontFamily="monospace"
+                            android:text="@string/text_mode_font_mono" />
+
+                    </com.google.android.material.button.MaterialButtonToggleGroup>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.App.Card.Section.InSheet"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/card_gap">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/Widget.App.TextMode.SectionLabel"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/text_size" />
+
+                    <com.google.android.material.slider.Slider
+                        android:id="@+id/fontSizeSlider"
+                        style="@style/Widget.App.TextMode.Slider"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:stepSize="1"
+                        android:valueFrom="12"
+                        android:valueTo="36" />
+
+                    <TextView
+                        style="@style/Widget.App.TextMode.SectionLabel"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_small"
+                        android:text="@string/text_mode_line_spacing" />
+
+                    <com.google.android.material.slider.Slider
+                        android:id="@+id/lineSpacingSlider"
+                        style="@style/Widget.App.TextMode.Slider"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:stepSize="0.05"
+                        android:valueFrom="1"
+                        android:valueTo="2.2" />
+
+                    <TextView
+                        style="@style/Widget.App.TextMode.SectionLabel"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_small"
+                        android:text="@string/text_mode_margins" />
+
+                    <com.google.android.material.slider.Slider
+                        android:id="@+id/marginSlider"
+                        style="@style/Widget.App.TextMode.Slider"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:stepSize="2"
+                        android:valueFrom="8"
+                        android:valueTo="48" />
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <LinearLayout
+                android:id="@+id/reflowGroup"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <com.google.android.material.listitem.ListItemLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/list_group_gap">
+
+                    <com.google.android.material.listitem.ListItemCardView
+                        android:id="@+id/readableLineLengthRow"
+                        style="@style/Widget.App.ListGroup.Row.InSheet"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center_vertical"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                style="@style/Widget.App.TextMode.SwitchRowTitle"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="@string/text_mode_readable_line_length" />
+
+                            <com.google.android.material.materialswitch.MaterialSwitch
+                                android:id="@+id/readableLineLengthSwitch"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content" />
+                        </LinearLayout>
+                    </com.google.android.material.listitem.ListItemCardView>
+                </com.google.android.material.listitem.ListItemLayout>
+
+                <com.google.android.material.listitem.ListItemLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/list_group_gap">
+
+                    <com.google.android.material.listitem.ListItemCardView
+                        android:id="@+id/joinParagraphsRow"
+                        style="@style/Widget.App.ListGroup.Row.InSheet"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center_vertical"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                style="@style/Widget.App.TextMode.SwitchRowTitle"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="@string/text_mode_join_paragraphs" />
+
+                            <com.google.android.material.materialswitch.MaterialSwitch
+                                android:id="@+id/joinParagraphsSwitch"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content" />
+                        </LinearLayout>
+                    </com.google.android.material.listitem.ListItemCardView>
+                </com.google.android.material.listitem.ListItemLayout>
+
+                <com.google.android.material.listitem.ListItemLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/list_group_gap">
+
+                    <com.google.android.material.listitem.ListItemCardView
+                        android:id="@+id/detectHeadingsRow"
+                        style="@style/Widget.App.ListGroup.Row.InSheet"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center_vertical"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                style="@style/Widget.App.TextMode.SwitchRowTitle"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="@string/text_mode_detect_headings" />
+
+                            <com.google.android.material.materialswitch.MaterialSwitch
+                                android:id="@+id/detectHeadingsSwitch"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content" />
+                        </LinearLayout>
+                    </com.google.android.material.listitem.ListItemCardView>
+                </com.google.android.material.listitem.ListItemLayout>
+
+                <com.google.android.material.listitem.ListItemLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/list_group_gap">
+
+                    <com.google.android.material.listitem.ListItemCardView
+                        android:id="@+id/codeBlocksRow"
+                        style="@style/Widget.App.ListGroup.Row.InSheet"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center_vertical"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                style="@style/Widget.App.TextMode.SwitchRowTitle"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="@string/text_mode_code_blocks" />
+
+                            <com.google.android.material.materialswitch.MaterialSwitch
+                                android:id="@+id/codeBlocksSwitch"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content" />
+                        </LinearLayout>
+                    </com.google.android.material.listitem.ListItemCardView>
+                </com.google.android.material.listitem.ListItemLayout>
+
+                <com.google.android.material.listitem.ListItemLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/list_group_gap">
+
+                    <com.google.android.material.listitem.ListItemCardView
+                        android:id="@+id/hidePageHeadersAndFootersRow"
+                        style="@style/Widget.App.ListGroup.Row.InSheet"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                style="@style/Widget.App.TextMode.SwitchRowTitle"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="@string/text_mode_hide_page_headers_and_footers" />
+
+                            <com.google.android.material.materialswitch.MaterialSwitch
+                                android:id="@+id/hidePageHeadersAndFootersSwitch"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content" />
+                        </LinearLayout>
+                    </com.google.android.material.listitem.ListItemCardView>
+                </com.google.android.material.listitem.ListItemLayout>
+
+                <com.google.android.material.listitem.ListItemLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/list_group_gap">
+
+                    <com.google.android.material.listitem.ListItemCardView
+                        android:id="@+id/showImagesRow"
+                        style="@style/Widget.App.ListGroup.Row.InSheet"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                style="@style/Widget.App.TextMode.SwitchRowTitle"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="@string/text_mode_show_images" />
+
+                            <com.google.android.material.materialswitch.MaterialSwitch
+                                android:id="@+id/showImagesSwitch"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content" />
+                        </LinearLayout>
+                    </com.google.android.material.listitem.ListItemCardView>
+                </com.google.android.material.listitem.ListItemLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

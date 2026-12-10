@@ -1,0 +1,549 @@
+{
+  "approvalBasis": "The maintainer approved the original 60 reviewed images, including the scanned-image captures, then VIS-56 and VIS-57 on 2026-09-17, then twelve edge-only changes on 2026-10-01. Six highlight and search marker images were updated on 2026-12-07 for square edges on whole pixels.",
+  "approvalDate": "2026-12-07",
+  "approvalStatus": "approved",
+  "capture": {
+    "applicationApkSha256": "e249f1e8e26d47ad38221828cb4bf59b4830b0fd9c36d535a98dc20557372ea4",
+    "gitHead": "c28e21cf08a7f727cabcf470d0780ededc47f45e",
+    "imageAdditions": [
+      {
+        "applicationApkSha256": "a9d85dcb522844a209b86a2e1ea5dea8b5f9eb51aa3c42b6de01b22c597abc9e",
+        "gitHead": "baabd6e6f0a1b4dc93a24b3c88f85370b46af7d4",
+        "images": [
+          "VIS-56-scanned-night-mode.png"
+        ],
+        "runId": "20260917-224946-605523"
+      },
+      {
+        "applicationApkSha256": "a9d85dcb522844a209b86a2e1ea5dea8b5f9eb51aa3c42b6de01b22c597abc9e",
+        "gitHead": "baabd6e6f0a1b4dc93a24b3c88f85370b46af7d4",
+        "images": [
+          "VIS-57-reader-chrome-dark.png"
+        ],
+        "runId": "20260917-225535-600116"
+      }
+    ],
+    "runIds": [
+      "20260916-160106-965275",
+      "20260916-161224-427917",
+      "20260916-161343-264508",
+      "20260916-161711-793638"
+    ],
+    "imageUpdates": [
+      {
+        "approvalDate": "2026-10-01",
+        "approvalBasis": "Maintainer approved fixing preview leakage at page and tile bitmap edges.",
+        "change": "Disable rectangle-edge antialiasing for PDF page bitmap draws while retaining bitmap filtering and restoring overlay filters.",
+        "runIds": [
+          "20261001-004020-049547"
+        ],
+        "applicationApkSha256": "0611c987f887a79052b13475aba7f6967ac857a603c06f3b0e348c73b35928d3",
+        "instrumentationApkSha256": "b3cf848a0d8b39b9d83a01911d53fb0fe384c7e70b9e22eade53543e2f8aba72",
+        "gitHead": "9a7d7be9a4ca2bb9514ac7495e231993966323df",
+        "workingTreeChange": "PDFView.drawPageBitmap and preview-independent LayoutBaselineTest assertions",
+        "images": [
+          "VIS-13-fit-height.png",
+          "VIS-26-horizontal-ltr-page42.png",
+          "VIS-27-horizontal-rtl-page2.png",
+          "VIS-28-rtl-overridden-to-ltr.png",
+          "VIS-29-single-page-mode.png",
+          "VIS-30-dual-page.png",
+          "VIS-31-dual-page-first-alone.png",
+          "VIS-33-palette-all-six.png",
+          "VIS-35-highlight-multiline.png",
+          "VIS-36-highlight-night-mode.png",
+          "VIS-41-search-ligature.png",
+          "VIS-52-landscape-page41.png"
+        ]
+      },
+      {
+        "approvalDate": "2026-11-26",
+        "approvalBasis": "The maintainer asked on 2026-11-26 for the goldens to be re-recorded after accepting the Material 3 Expressive look. Every image was compared with its prior golden by the recording agent. The maintainer's own review of the images is pending.",
+        "change": "Material 3 Expressive redesign: the color around and between pages, restyled reader buttons, thumbnail grid and Text Mode page label. VIS-57 follows the Background Around Pages default of matching the interface theme. VIS-56 is captured with Keep Image Colors in Dark Pages off. VIS-20 is captured with Background Around Pages set to match the PDF pages theme.",
+        "runIds": [
+          "20261126-103558-099864",
+          "20261126-113738-043404",
+          "20261126-114930-032998",
+          "20261126-130046-709770"
+        ],
+        "gitHead": "c86f94fa08250f0b649fbe801500f27915aec8de",
+        "workingTreeChange": "uncommitted redesign work on proto/m3-expressive",
+        "images": [
+          "VIS-01-tlcl-page41.png",
+          "VIS-02-tlcl-page61.png",
+          "VIS-03-arabic-page1.png",
+          "VIS-04-arabic-page9.png",
+          "VIS-05-scanned-page1.png",
+          "VIS-06-scanned-page7.png",
+          "VIS-07-forms-indicators.png",
+          "VIS-08-links-page1.png",
+          "VIS-09-tlcl-cover.png",
+          "VIS-10-tlcl-page250.png",
+          "VIS-11-fit-width.png",
+          "VIS-12-fit-page.png",
+          "VIS-13-fit-height.png",
+          "VIS-14-zoom-2.5.png",
+          "VIS-15-zoom-3-panned.png",
+          "VIS-16-double-tap-mid-zoom.png",
+          "VIS-17-night-mode.png",
+          "VIS-18-pdf-theme-light.png",
+          "VIS-19-pdf-theme-system-dark.png",
+          "VIS-20-pdf-theme-system-light.png",
+          "VIS-21-crop-margins-on.png",
+          "VIS-22-crop-margins-off.png",
+          "VIS-23-crop-and-night.png",
+          "VIS-24-high-quality.png",
+          "VIS-25-antialiasing-off.png",
+          "VIS-26-horizontal-ltr-page42.png",
+          "VIS-27-horizontal-rtl-page2.png",
+          "VIS-28-rtl-overridden-to-ltr.png",
+          "VIS-29-single-page-mode.png",
+          "VIS-30-dual-page.png",
+          "VIS-31-dual-page-first-alone.png",
+          "VIS-32-no-page-spacing.png",
+          "VIS-33-palette-all-six.png",
+          "VIS-34-highlight-created.png",
+          "VIS-35-highlight-multiline.png",
+          "VIS-36-highlight-night-mode.png",
+          "VIS-37-signature-stamp.png",
+          "VIS-38-form-values.png",
+          "VIS-39-search-tlcl.png",
+          "VIS-41-search-ligature.png",
+          "VIS-47-thumbnail-grid-light.png",
+          "VIS-48-thumbnail-grid-dark.png",
+          "VIS-49-text-mode-default.png",
+          "VIS-50-text-mode-black.png",
+          "VIS-50-text-mode-dark.png",
+          "VIS-50-text-mode-dracula.png",
+          "VIS-50-text-mode-light.png",
+          "VIS-50-text-mode-sepia.png",
+          "VIS-50-text-mode-system.png",
+          "VIS-51-text-mode-max-typography.png",
+          "VIS-52-landscape-page41.png",
+          "VIS-56-scanned-night-mode.png",
+          "VIS-57-reader-chrome-dark.png"
+        ]
+      },
+      {
+        "approvalDate": "2026-12-07",
+        "approvalBasis": "The maintainer reviewed the old and new images side by side and approved the six on 2026-12-07.",
+        "change": "Highlights and search markers are drawn as rectangles on whole pixels with square corners instead of merged rounded paths (MR !107, version 3.2.2). Only the mark edges change.",
+        "runIds": [
+          "20261207-034831-574824"
+        ],
+        "applicationApkSha256": "efed8212afce2e0ce554810e2624aa5f69bbdab583466c50bae0cb1e41a09ff6",
+        "instrumentationApkSha256": "741fb79b130694398e64b22d9544d0b44e469c5685b54d1823aeb487f76f1820",
+        "gitHead": "8d1dc8e08841265c31c3d1d2abde3b5eaefd0ecc",
+        "images": [
+          "VIS-33-palette-all-six.png",
+          "VIS-34-highlight-created.png",
+          "VIS-35-highlight-multiline.png",
+          "VIS-36-highlight-night-mode.png",
+          "VIS-39-search-tlcl.png",
+          "VIS-41-search-ligature.png"
+        ]
+      }
+    ]
+  },
+  "count": 62,
+  "images": [
+    {
+      "filename": "VIS-01-tlcl-page41.png",
+      "height": 2400,
+      "sha256": "b7a79371a2ad00b43fa35161935281e30f1ae49a3498e9d47b52cb292481fa05",
+      "width": 1080
+    },
+    {
+      "filename": "VIS-02-tlcl-page61.png",
+      "height": 2400,
+      "sha256": "5128fba1452a70a5ab3675496da159737eb1ab201c9653c7da6ceeaa7f4a2d99",
+      "width": 1080
+    },
+    {
+      "filename": "VIS-03-arabic-page1.png",
+      "height": 2400,
+      "sha256": "df5b01026fd63a91e2e9940fa9996dd67924e389d10f8a6c813c8c4a1ab54132",
+      "width": 1080
+    },
+    {
+      "filename": "VIS-04-arabic-page9.png",
+      "height": 2400,
+      "sha256": "4423b91238987a16a1144ae1c3419b2f111cd13730fb46769c302c6afc212ed4",
+      "width": 1080
+    },
+    {
+      "filename": "VIS-05-scanned-page1.png",
+      "height": 2400,
+      "sha256": "201ad63d214d4ed86206668c2edc3589d0a1d07c37a67acc76c8b0795b412bb6",
+      "width": 1080
+    },
+    {
+      "filename": "VIS-06-scanned-page7.png",
+      "height": 2400,
+      "sha256": "a7dbcb8b27776d9ee99888ca0229d8e1751d7c3d41d4d3c368106ab67dfea9d8",
+      "width": 1080
+    },
+    {
+      "filename": "VIS-07-forms-indicators.png",
+      "height": 2400,
+      "sha256": "196c9726bab3222ef457e6204f80e475c04579885c1e87dbd40ec2902dd29018",
+      "width": 1080
+    },
+    {
+      "filename": "VIS-08-links-page1.png",
+      "height": 2400,
+      "sha256": "5cbc236ba78b664223dab9be0ec800adb8b55e7a2c1df5c0364f946b00831d46",
+      "width": 1080
+    },
+    {
+      "filename": "VIS-09-tlcl-cover.png",
+      "height": 2400,
+      "sha256": "37cbcb6e5e458fb78038079bc9f494c647f02f930b73a7140ba8c70782e97ccc",
+      "width": 1080
+    },
+    {
+      "filename": "VIS-10-tlcl-page250.png",
+      "height": 2400,
+      "sha256": "2f05dce01a8fbe94bc7227615d05c0103de87a7a1a1a1e1b04eb51eafdd0fb06",
+      "width": 1080
+    },
+    {
+      "filename": "VIS-11-fit-width.png",
+      "height": 2400,
+      "sha256": "b7a79371a2ad00b43fa35161935281e30f1ae49a3498e9d47b52cb292481fa05",
+      "width": 1080
+    },
+    {
+      "filename": "VIS-12-fit-page.png",
+      "height": 2400,
+      "sha256": "b7a79371a2ad00b43fa35161935281e30f1ae49a3498e9d47b52cb292481fa05",
+      "width": 1080
+    },
+    {
+      "filename": "VIS-13-fit-height.png",
+      "height": 2400,
+      "sha256": "a4228960e0b94e7abe8579b1925e2d2e0d0a14bcd37e96187ab7139fd291b1da",
+      "width": 1080
+    },
+    {
+      "filename": "VIS-14-zoom-2.5.png",
+      "height": 2400,
+      "sha256": "0f3a876c21853d765db708bcc472eea7c3cf31aec7c4967a3e80c90f34db104a",
+      "width": 1080
+    },
+    {
+      "filename": "VIS-15-zoom-3-panned.png",
+      "height": 2400,
+      "sha256": "390d07ed7e959f480d59d491f181c405502ba8664e12e443b07575c24dd08ec4",
+      "width": 1080
+    },
+    {
+      "filename": "VIS-16-double-tap-mid-zoom.png",
+      "height": 2400,
+      "sha256": "3cc5256ccbec1fe18816a2b9b5c28630f83bd90b04e38c845c90497c8d797346",
+      "width": 1080
+    },
+    {
+      "filename": "VIS-17-night-mode.png",
+      "height": 2400,
+      "sha256": "6e750fc0d8d8f3245e182deca733057615549a154a6e53c0ecf4260e518cb80a",
+      "width": 1080
+    },
+    {
+      "filename": "VIS-18-pdf-theme-light.png",
+      "height": 2400,
+      "sha256": "b7a79371a2ad00b43fa35161935281e30f1ae49a3498e9d47b52cb292481fa05",
+      "width": 1080
+    },
+    {
+      "filename": "VIS-19-pdf-theme-system-dark.png",
+      "height": 2400,
+      "sha256": "6e750fc0d8d8f3245e182deca733057615549a154a6e53c0ecf4260e518cb80a",
+      "width": 1080
+    },
+    {
+      "filename": "VIS-20-pdf-theme-system-light.png",
+      "height": 2400,
+      "sha256": "b7a79371a2ad00b43fa35161935281e30f1ae49a3498e9d47b52cb292481fa05",
+      "width": 1080
+    },
+    {
+      "filename": "VIS-21-crop-margins-on.png",
+      "height": 2400,
+      "sha256": "4f70ebd451a06a1268e4cab5f5c35fe73f5fd8aeb8fe3bb64d2a8d334a372f16",
+      "width": 1080
+    },
+    {
+      "filename": "VIS-22-crop-margins-off.png",
+      "height": 2400,
+      "sha256": "9fa2e3c2fd4a0633ad7d90b423c7fbbaf9bb1098273a71e529114f5467310169",
+      "width": 1080
+    },
+    {
+      "filename": "VIS-23-crop-and-night.png",
+      "height": 2400,
+      "sha256": "3670dba81a915f774753cab83a5ce8c03edd09562efbda1bafa436626367c4a7",
+      "width": 1080
+    },
+    {
+      "filename": "VIS-24-high-quality.png",
+      "height": 2400,
+      "sha256": "8be519ec09bc3b73290ab0a3c26dc9aac3e7872e39ffa7caf78b4a146124cc30",
+      "width": 1080
+    },
+    {
+      "filename": "VIS-25-antialiasing-off.png",
+      "height": 2400,
+      "sha256": "b7a79371a2ad00b43fa35161935281e30f1ae49a3498e9d47b52cb292481fa05",
+      "width": 1080
+    },
+    {
+      "filename": "VIS-26-horizontal-ltr-page42.png",
+      "height": 2400,
+      "sha256": "456dfc7f6c45a3e1567382be7af602bbdd5379993a9962f843caf00083524407",
+      "width": 1080
+    },
+    {
+      "filename": "VIS-27-horizontal-rtl-page2.png",
+      "height": 2400,
+      "sha256": "03ddd433eefbaf9ad8a2d09718c46bf4320258f62737734619844c543a2b3326",
+      "width": 1080
+    },
+    {
+      "filename": "VIS-28-rtl-overridden-to-ltr.png",
+      "height": 2400,
+      "sha256": "467ffd8672da05158b917134804dcf93f7a74e62683fd342044819b5dbac87dd",
+      "width": 1080
+    },
+    {
+      "filename": "VIS-29-single-page-mode.png",
+      "height": 2400,
+      "sha256": "440dd5c8f64d7d6f2067afea4a03ca31ecb07f755ac5bb15add4adb582e4ebd5",
+      "width": 1080
+    },
+    {
+      "filename": "VIS-30-dual-page.png",
+      "height": 2400,
+      "sha256": "dce28e553ec53716b209a19ba1ec5969cc0e4187dfb251a6552f0096530d902b",
+      "width": 1080
+    },
+    {
+      "filename": "VIS-31-dual-page-first-alone.png",
+      "height": 2400,
+      "sha256": "eaac149ba8ef2314581d0c6141350e9cf2969af645332e3455fd40c61d975f87",
+      "width": 1080
+    },
+    {
+      "filename": "VIS-32-no-page-spacing.png",
+      "height": 2400,
+      "sha256": "aaaf1ae20a9dc87a91e5d3c702be97ada6e21539043beba33773e5418f3fcbf9",
+      "width": 1080
+    },
+    {
+      "filename": "VIS-33-palette-all-six.png",
+      "height": 2400,
+      "sha256": "273a61883eba315518ec112229566a69cd9e390bd00632efd0a649bc00f982b6",
+      "width": 1080
+    },
+    {
+      "filename": "VIS-34-highlight-created.png",
+      "height": 2400,
+      "sha256": "c3c209471aeb17f1d80f2ca090fcee2da39650c878a74c436367a549139deaf7",
+      "width": 1080
+    },
+    {
+      "filename": "VIS-35-highlight-multiline.png",
+      "height": 2400,
+      "sha256": "1519612675845fbeaf689ba0f50ae2e9b64e586ba7c4cb2e0fa0cbe1f82d46fa",
+      "width": 1080
+    },
+    {
+      "filename": "VIS-36-highlight-night-mode.png",
+      "height": 2400,
+      "sha256": "9696cf61e4f2a0ae7e1a0a45ce5714745714b3698876759c248319c19cb0adf8",
+      "width": 1080
+    },
+    {
+      "filename": "VIS-37-signature-stamp.png",
+      "height": 2400,
+      "sha256": "292272e153988f47e8698f355fd7dfe3417f862af6d3cb561d3e8a44445ef44a",
+      "width": 1080
+    },
+    {
+      "filename": "VIS-38-form-values.png",
+      "height": 2400,
+      "sha256": "dbdd16a35a8bdc7f09681b8319b7b972de3579347c080f4552d912ee4841d4c6",
+      "width": 1080
+    },
+    {
+      "filename": "VIS-39-search-tlcl.png",
+      "height": 2075,
+      "sha256": "da184c62393402d3bfe34a4df417a80b07d8c49bd49d2a74d5bf10c3511d8a4c",
+      "width": 1080
+    },
+    {
+      "filename": "VIS-41-search-ligature.png",
+      "height": 2075,
+      "sha256": "6963db0cb9ce4e0e39275fd15041b530c148bdbbc24b5a5b79a1fa55bc18ba7e",
+      "width": 1080
+    },
+    {
+      "filename": "VIS-43-quote-card-dark.png",
+      "height": 1080,
+      "sha256": "b60acf86c1be4acfe4d377e9c5d2800b9e37e1685deb5c93e96521790b347612",
+      "width": 1080
+    },
+    {
+      "filename": "VIS-43-quote-card-lavender.png",
+      "height": 1080,
+      "sha256": "2f43907eaa4e36a5d69ccca02f05b31f2678ef3f652895cb7772ccdbc05dce72",
+      "width": 1080
+    },
+    {
+      "filename": "VIS-43-quote-card-light.png",
+      "height": 1080,
+      "sha256": "beaa7a174754b80a9ad41bdb9ade564cb731c3f1b7db76025d59981a219135aa",
+      "width": 1080
+    },
+    {
+      "filename": "VIS-43-quote-card-mint.png",
+      "height": 1080,
+      "sha256": "4f58a42f8fbd9035093781e7b24473d7998ab5d8b558a5287ff8d840efef066d",
+      "width": 1080
+    },
+    {
+      "filename": "VIS-43-quote-card-rose.png",
+      "height": 1080,
+      "sha256": "8f2e63eaddf5eab1350ea9d6300e1fd608b8434f06422eb88ad461daf43a709b",
+      "width": 1080
+    },
+    {
+      "filename": "VIS-43-quote-card-sepia.png",
+      "height": 1080,
+      "sha256": "8971bf837d6f825c5f65d1bb073b931a8330b8f7b06bc80eedb9c75a5f142241",
+      "width": 1080
+    },
+    {
+      "filename": "VIS-44-quote-card-rtl.png",
+      "height": 1080,
+      "sha256": "d1b4fe984bcb6f7a45afc69f3f621f62855014ebff3d1dc8647dcde613e26c0b",
+      "width": 1080
+    },
+    {
+      "filename": "VIS-45-quote-card-mixed-ltr.png",
+      "height": 1080,
+      "sha256": "7002d88a3abf164ff0adc1214b057f5c7837257caf2936479bc6339ee2618fd1",
+      "width": 1080
+    },
+    {
+      "filename": "VIS-46-quote-card-max-length.png",
+      "height": 1080,
+      "sha256": "c0a532686b537e69dfc4b0a7904a2d5b9f688ffe84a320c72135285db68ce8f0",
+      "width": 1080
+    },
+    {
+      "filename": "VIS-47-thumbnail-grid-light.png",
+      "height": 2268,
+      "sha256": "2eae3dbd11ab50e7bb683421372ffb3ec296a3d296d0e3572fef9df9bc609265",
+      "width": 1080
+    },
+    {
+      "filename": "VIS-48-thumbnail-grid-dark.png",
+      "height": 2268,
+      "sha256": "517516a1bb688185e379394cfcd95509957cbc102d0107e9fd77a7b4e35ace41",
+      "width": 1080
+    },
+    {
+      "filename": "VIS-49-text-mode-default.png",
+      "height": 2400,
+      "sha256": "3df786045927b0ada921f3b64a403ce3cafdf55d32a63ae69b4438e48326abd2",
+      "width": 1080
+    },
+    {
+      "filename": "VIS-50-text-mode-black.png",
+      "height": 2400,
+      "sha256": "36b5d836116c11f89287c10dd5332dce8d4c2b9c023d7614a6244e7dafb3a4c0",
+      "width": 1080
+    },
+    {
+      "filename": "VIS-50-text-mode-dark.png",
+      "height": 2400,
+      "sha256": "80893bb66cff78654a836d5df1fd54df2d671bdbd4333fad5a0020146bd15a37",
+      "width": 1080
+    },
+    {
+      "filename": "VIS-50-text-mode-dracula.png",
+      "height": 2400,
+      "sha256": "003a2164afb15c9652999888fa542293e2bc1eeef6a2cde8f2aed5fa955d5610",
+      "width": 1080
+    },
+    {
+      "filename": "VIS-50-text-mode-light.png",
+      "height": 2400,
+      "sha256": "3aa470255b34be75e7c81445fa85c47742baf313852b8a6b74b4e8f5a7da97cd",
+      "width": 1080
+    },
+    {
+      "filename": "VIS-50-text-mode-sepia.png",
+      "height": 2400,
+      "sha256": "06efcc6a8997bac2c934eec6db12ec0517f963195b9952f14fabcb5cb3022066",
+      "width": 1080
+    },
+    {
+      "filename": "VIS-50-text-mode-system.png",
+      "height": 2400,
+      "sha256": "3df786045927b0ada921f3b64a403ce3cafdf55d32a63ae69b4438e48326abd2",
+      "width": 1080
+    },
+    {
+      "filename": "VIS-51-text-mode-max-typography.png",
+      "height": 2400,
+      "sha256": "de5584563e6e2b7b22239d9fb846cff8c3695ee56f22f61814ea1cf70e5132cb",
+      "width": 1080
+    },
+    {
+      "filename": "VIS-52-landscape-page41.png",
+      "height": 1080,
+      "sha256": "e1ddf7f356a0b9448b0e0984b97564cf96aaf2296f9dbe631aa948e2dc24210a",
+      "width": 2400
+    },
+    {
+      "filename": "VIS-56-scanned-night-mode.png",
+      "height": 2400,
+      "sha256": "5a22018d5cc067af5f83fed894c15ce6361f355d04aeb0d7e85eb56729a5b3e1",
+      "width": 1080
+    },
+    {
+      "filename": "VIS-57-reader-chrome-dark.png",
+      "height": 2268,
+      "sha256": "cca9fb0d8de650643b54e73b2f1f7e4212022ff83b43f4e8303c6ed6fe667c87",
+      "width": 1080
+    }
+  ],
+  "pins": {
+    "animations": "off",
+    "apiLevel": 36,
+    "displayCutout": "none",
+    "displayDensityDpi": 440,
+    "displaySize": "1080x2400",
+    "fontScale": 1.0,
+    "gpu": "Google SwiftShader",
+    "locale": "en-US",
+    "navigationMode": "three-button",
+    "orientation": "portrait except the declared landscape baseline",
+    "systemNightMode": "off",
+    "timeZone": "UTC"
+  },
+  "profile": "api36-1080x2400-440dpi-3button-en-US-swiftshader",
+  "schema": "mjpdf-rendering-golden-profile",
+  "schemaVersion": 1,
+  "source": {
+    "document": "TLCL-25.12A.pdf",
+    "license": "CC BY-NC-ND 3.0 US",
+    "pageCount": 597,
+    "sha256": "c6c564db237ea1d5f5758c5a0df5d8c804041ef483585259687d04d9ecf2cd05",
+    "sizeBytes": 6519800,
+    "title": "The Linux Command Line, 7th Internet Edition",
+    "url": "https://sourceforge.net/projects/linuxcommand/files/TLCL/25.12/TLCL-25.12A.pdf/download"
+  }
+}

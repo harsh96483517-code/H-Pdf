@@ -1,0 +1,1 @@
+Basit bir PDF görüntüleyici

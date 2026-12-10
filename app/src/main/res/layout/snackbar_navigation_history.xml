@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by Mudlej. License is GPLv3. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/historyBackButton"
+        style="@style/Widget.App.Reader.SnackbarIconButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:contentDescription="@string/jump_back"
+        app:icon="@drawable/ic_jump_back" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/historyListButton"
+        style="@style/Widget.App.Snackbar.Button"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:text="@string/navigation_history" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/historyForwardButton"
+        style="@style/Widget.App.Reader.SnackbarIconButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:contentDescription="@string/jump_forward"
+        app:icon="@drawable/ic_jump_forward" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/historyCloseButton"
+        style="@style/Widget.App.Reader.SnackbarIconButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:contentDescription="@string/close"
+        app:icon="@drawable/close_icon" />
+</LinearLayout>

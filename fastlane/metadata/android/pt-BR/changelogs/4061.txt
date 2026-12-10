@@ -1,0 +1,7 @@
+MJ PDF 3.2.2: destaques mais rápidos, seleção mais fluida e correções:
+• Meus Destaques e Minhas Notas abrem na hora
+• As alças de seleção acompanham seu dedo sem atraso
+• Páginas cheias de destaques rolam suavemente
+• Remover Bordas da Página, uma nova opção, traz de volta as páginas de ponta a ponta
+• Não há mais fechamentos inesperados em PDFs com páginas muito altas ou muitas fontes
+• Coreano e um novo ícone do app

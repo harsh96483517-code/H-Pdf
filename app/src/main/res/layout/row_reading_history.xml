@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by Mudlej. License is GPLv3. -->
+<com.google.android.material.listitem.ListItemLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/Widget.App.ListScreen.Row"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <com.google.android.material.listitem.ListItemCardView
+        android:id="@+id/readingHistoryCard"
+        style="@style/Widget.App.ListScreen.RowCard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:clickable="false"
+        android:focusable="false">
+
+        <LinearLayout style="@style/Widget.App.ListScreen.RowContent.TrailingAction">
+
+            <ImageView
+                style="@style/Widget.App.IconTile"
+                android:src="@drawable/ic_book_bookmark" />
+
+            <LinearLayout style="@style/Widget.App.ListScreen.Texts.AfterTile">
+
+                <TextView
+                    android:id="@+id/readingHistoryTitle"
+                    style="@style/Widget.App.ListScreen.Title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:maxLines="2"
+                    tools:text="Operating Systems Concepts" />
+
+                <TextView
+                    android:id="@+id/readingHistorySubtitle"
+                    style="@style/Widget.App.ListScreen.Supporting"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:maxLines="2"
+                    tools:text="Last read: 2026-07-12 · Page 42 of 944" />
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/readingHistoryDelete"
+                style="@style/Widget.App.ListScreen.RowAction"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/spacing_extra_small"
+                android:contentDescription="@string/delete"
+                app:icon="@drawable/ic_delete" />
+        </LinearLayout>
+    </com.google.android.material.listitem.ListItemCardView>
+</com.google.android.material.listitem.ListItemLayout>

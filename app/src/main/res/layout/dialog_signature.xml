@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by Mudlej. License is GPLv3. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Widget.App.Annotation.DialogBody"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <com.google.android.material.card.MaterialCardView
+        style="@style/Widget.App.Annotation.SignaturePad"
+        android:layout_width="match_parent">
+
+        <com.gitlab.mudlej.MjPdfReader.ui.reader.annotation.SignatureView
+            android:id="@+id/signatureView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+    </com.google.android.material.card.MaterialCardView>
+
+    <LinearLayout
+        style="@style/Widget.App.Annotation.SignatureInkRow"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <FrameLayout
+            android:id="@+id/signatureColorBlackButton"
+            style="@style/Widget.App.Swatch"
+            android:contentDescription="@string/signature_color_black">
+
+            <View
+                android:id="@+id/signatureColorBlackSwatch"
+                style="@style/Widget.App.Swatch.Color" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/signatureColorBlueButton"
+            style="@style/Widget.App.Swatch"
+            android:contentDescription="@string/signature_color_blue">
+
+            <View
+                android:id="@+id/signatureColorBlueSwatch"
+                style="@style/Widget.App.Swatch.Color" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/signatureColorRedButton"
+            style="@style/Widget.App.Swatch"
+            android:contentDescription="@string/signature_color_red">
+
+            <View
+                android:id="@+id/signatureColorRedSwatch"
+                style="@style/Widget.App.Swatch.Color" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/signatureColorGreenButton"
+            style="@style/Widget.App.Swatch"
+            android:contentDescription="@string/signature_color_green">
+
+            <View
+                android:id="@+id/signatureColorGreenSwatch"
+                style="@style/Widget.App.Swatch.Color" />
+        </FrameLayout>
+    </LinearLayout>
+</LinearLayout>

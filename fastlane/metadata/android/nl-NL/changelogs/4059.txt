@@ -1,0 +1,9 @@
+MJ PDF 3.2.0: nieuw uiterlijk en veel van jullie verzoeken:
+• Material 3 Expressive-ontwerp, nieuw pictogram en thema's
+• Tekstmodus toont nu afbeeldingen, grafieken en koppen
+• Notities overal, onderstrepen en elke markeerkleur
+• Nieuwe sorteer- en filteropties
+• Scherpere tekst en foto's blijven kleurvast in donkere modus
+• Kopie opslaan, Toevoegen aan startscherm en Hernoemen per PDF
+• Onderste balk, koppelingen naar de juiste regel
+• Japanse en Tsjechische vertalingen en veel verbeteringen

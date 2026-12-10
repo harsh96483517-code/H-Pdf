@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by Mudlej. License is GPLv3. -->
+<com.google.android.material.listitem.ListItemLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/Widget.App.ListScreen.Row"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <com.google.android.material.listitem.ListItemCardView
+        android:id="@+id/userBookmarkCard"
+        style="@style/Widget.App.ListScreen.RowCard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <LinearLayout style="@style/Widget.App.ListScreen.RowContent.TrailingAction">
+
+            <TextView
+                android:id="@+id/userBookmarkPage"
+                style="@style/Widget.App.ListScreen.PageTile"
+                tools:contentDescription="Page 42"
+                tools:text="42" />
+
+            <LinearLayout style="@style/Widget.App.ListScreen.Texts.AfterTile">
+
+                <TextView
+                    android:id="@+id/userBookmarkTitle"
+                    style="@style/Widget.App.ListScreen.Title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:maxLines="2"
+                    tools:text="Tombstones explained" />
+
+                <TextView
+                    android:id="@+id/userBookmarkSubtitle"
+                    style="@style/Widget.App.ListScreen.Supporting"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:maxLines="2"
+                    android:visibility="gone"
+                    tools:text="Part One ▶ Allocation"
+                    tools:visibility="visible" />
+
+                <TextView
+                    android:id="@+id/userBookmarkTime"
+                    style="@style/Widget.App.ListScreen.Caption"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/list_screen_line_gap"
+                    tools:text="2 days ago" />
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/userBookmarkMore"
+                style="@style/Widget.App.ListScreen.RowAction"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/spacing_extra_small"
+                android:contentDescription="@string/abc_action_menu_overflow_description"
+                app:icon="@drawable/ic_more_vert" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/userBookmarkDragHandle"
+                style="@style/Widget.App.ListScreen.RowAction"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:contentDescription="@string/drag_to_reorder"
+                app:icon="@drawable/ic_list_drag_handle" />
+        </LinearLayout>
+    </com.google.android.material.listitem.ListItemCardView>
+</com.google.android.material.listitem.ListItemLayout>

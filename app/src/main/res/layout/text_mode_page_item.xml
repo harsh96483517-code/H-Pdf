@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by Mudlej. License is GPLv3. -->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:id="@+id/pageContainer"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingTop="@dimen/text_mode_page_gap"
+        android:paddingBottom="@dimen/text_mode_page_gap"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintWidth_max="@dimen/text_mode_content_max_width">
+
+        <TextView
+            android:id="@+id/pageLabel"
+            style="@style/Widget.App.TextMode.PageLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="@dimen/spacing_large"
+            tools:text="Page 12" />
+
+        <com.google.android.material.progressindicator.CircularProgressIndicator
+            android:id="@+id/pageProgressBar"
+            style="@style/Widget.App.TextMode.PageProgress"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="@dimen/spacing_large"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/pageMessage"
+            style="@style/Widget.App.TextMode.PageMessage"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            tools:text="No extractable text on this page" />
+
+        <com.gitlab.mudlej.MjPdfReader.ui.text_mode.TextModePageTextView
+            android:id="@+id/pageText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textIsSelectable="true"
+            tools:text="Extracted text goes here." />
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

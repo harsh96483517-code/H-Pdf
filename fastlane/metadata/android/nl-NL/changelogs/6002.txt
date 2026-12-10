@@ -1,0 +1,7 @@
+MJ PDF 3.2.1: scherm per PDF, nieuwste eerst, oplossingen:
+• Volledig scherm bewaart per PDF rotatie, zoom, vergrendelingen, Marges verbergen en Automatisch bladeren
+• De Bibliotheek toont nieuwste PDF's eerst
+• Donkere pagina's tonen randen in donkere thema's
+• Gekozen mappen scannen vindt alle PDF's erin
+• Toetsenbord opent meteen in formuliervelden
+• Vertalingen bijgewerkt in 16 talen

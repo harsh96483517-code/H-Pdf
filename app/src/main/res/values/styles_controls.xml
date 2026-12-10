@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by Mudlej. License is GPLv3. -->
+<resources>
+    <style name="Widget.App.Switch" parent="Widget.Material3.CompoundButton.MaterialSwitch">
+        <item name="thumbIcon">@drawable/ic_switch_thumb</item>
+    </style>
+
+    <style name="Widget.App.Slider" parent="Widget.Material3Expressive.Slider.Xsmall" />
+
+    <style name="Widget.App.CheckBox" parent="Widget.Material3.CompoundButton.CheckBox" />
+
+    <style name="Widget.App.CheckBox.Labeled">
+        <item name="android:paddingStart">@dimen/spacing_small</item>
+    </style>
+
+    <style name="Widget.App.RadioButton" parent="Widget.Material3.CompoundButton.RadioButton" />
+
+    <style name="Widget.App.LinearProgressIndicator" parent="Widget.Material3Expressive.LinearProgressIndicator" />
+
+    <style name="Widget.App.LinearProgressIndicator.Wavy" parent="Widget.Material3Expressive.LinearProgressIndicator.Wavy" />
+
+    <style name="Widget.App.CircularProgressIndicator" parent="Widget.Material3Expressive.CircularProgressIndicator" />
+
+    <style name="Widget.App.CircularProgressIndicator.Wavy" parent="Widget.Material3Expressive.CircularProgressIndicator.Wavy" />
+</resources>

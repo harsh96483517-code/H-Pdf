@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by Mudlej. License is GPLv3. -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Widget.App.Home.NoticeCard"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <ImageView
+                style="@style/Widget.App.IconTile"
+                android:src="@drawable/ic_lock" />
+
+            <TextView
+                android:id="@+id/permissionMessage"
+                style="@style/Widget.App.Home.NoticeCard.Message"
+                android:text="@string/home_permission_card_message" />
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/grantAccessButton"
+            style="@style/Widget.App.Home.NoticeCard.Action"
+            android:text="@string/storage_permission_grant" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

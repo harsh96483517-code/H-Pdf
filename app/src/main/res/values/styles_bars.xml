@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by Mudlej. License is GPLv3. -->
+<resources>
+    <style name="Widget.App.ActionBar" parent="Widget.Material3.ActionBar.Solid">
+        <item name="titleTextStyle">@style/TextAppearance.App.TopBarTitle</item>
+        <item name="elevation">@dimen/elevation_level0</item>
+    </style>
+
+    <style name="Widget.App.Toolbar" parent="Widget.Material3Expressive.Toolbar">
+        <item name="titleTextAppearance">@style/TextAppearance.App.TitleLarge</item>
+        <item name="android:paddingStart">@dimen/top_bar_padding_horizontal</item>
+        <item name="android:paddingEnd">@dimen/top_bar_padding_horizontal</item>
+        <item name="android:layout_marginEnd">0dp</item>
+        <item name="buttonGravity">center_vertical</item>
+    </style>
+
+    <style name="Widget.App.DockedToolbar" parent="Widget.Material3.DockedToolbar" />
+
+    <style name="Widget.App.SearchView.ActionBar" parent="Widget.AppCompat.SearchView.ActionBar">
+        <item name="queryBackground">@null</item>
+        <item name="submitBackground">@null</item>
+    </style>
+
+    <style name="Widget.App.SearchBar" parent="Widget.Material3Expressive.SearchBar" />
+
+    <style name="Widget.App.TabLayout" parent="Widget.Material3.TabLayout">
+        <item name="android:background">@drawable/bg_tab_track</item>
+        <item name="tabIndicator">@drawable/bg_tab_indicator</item>
+        <item name="tabIndicatorGravity">top</item>
+        <item name="tabIndicatorColor">?attr/colorPrimary</item>
+        <item name="tabIndicatorFullWidth">false</item>
+        <item name="tabIndicatorAnimationMode">elastic</item>
+        <item name="tabTextColor">@color/tab_content</item>
+        <item name="tabIconTint">@color/tab_content</item>
+        <item name="tabInlineLabel">false</item>
+        <item name="tabTextAppearance">@style/TextAppearance.App.LabelLarge</item>
+    </style>
+
+    <style name="Widget.App.ActionMode" parent="Widget.Material3.ActionMode">
+        <item name="background">?attr/colorSurfaceContainerHigh</item>
+    </style>
+
+    <style name="Widget.App.ActionMode.CloseButton" parent="Widget.AppCompat.ActionButton.CloseMode">
+        <item name="android:tint">?attr/colorOnSurface</item>
+    </style>
+</resources>

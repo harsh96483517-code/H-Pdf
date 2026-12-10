@@ -1,0 +1,7 @@
+MJ PDF 3.2.2: schnellere Hervorhebungen, flüssigeres Auswählen und Fehlerbehebungen:
+• Meine Hervorhebungen und Meine Notizen öffnen sofort
+• Auswahlgriffe folgen deinem Finger ohne Verzögerung
+• Seiten voller Hervorhebungen scrollen flüssig
+• Seitenränder entfernen bringt Seiten wieder von Rand zu Rand
+• Keine Abstürze mehr bei PDFs mit sehr hohen Seiten oder vielen Schriften
+• Koreanisch und ein neues App-Symbol

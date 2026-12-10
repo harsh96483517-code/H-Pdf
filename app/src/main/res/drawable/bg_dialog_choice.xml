@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by Mudlej. License is GPLv3. -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="?attr/colorControlHighlight">
+    <item android:id="@android:id/mask">
+        <inset
+            android:insetLeft="@dimen/dialog_choice_inset"
+            android:insetRight="@dimen/dialog_choice_inset"
+            android:insetTop="@dimen/dialog_choice_inset_vertical"
+            android:insetBottom="@dimen/dialog_choice_inset_vertical">
+            <shape>
+                <corners android:radius="@dimen/corner_small" />
+                <solid android:color="@android:color/white" />
+            </shape>
+        </inset>
+    </item>
+    <item>
+        <selector>
+            <item android:state_checked="true">
+                <inset
+                    android:insetLeft="@dimen/dialog_choice_inset"
+                    android:insetRight="@dimen/dialog_choice_inset"
+                    android:insetTop="@dimen/dialog_choice_inset_vertical"
+                    android:insetBottom="@dimen/dialog_choice_inset_vertical">
+                    <shape>
+                        <corners android:radius="@dimen/corner_small" />
+                        <solid android:color="?attr/colorSecondaryContainer" />
+                    </shape>
+                </inset>
+            </item>
+            <item android:state_activated="true">
+                <inset
+                    android:insetLeft="@dimen/dialog_choice_inset"
+                    android:insetRight="@dimen/dialog_choice_inset"
+                    android:insetTop="@dimen/dialog_choice_inset_vertical"
+                    android:insetBottom="@dimen/dialog_choice_inset_vertical">
+                    <shape>
+                        <corners android:radius="@dimen/corner_small" />
+                        <solid android:color="?attr/colorSecondaryContainer" />
+                    </shape>
+                </inset>
+            </item>
+        </selector>
+    </item>
+</ripple>

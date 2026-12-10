@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by Mudlej. License is GPLv3. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    style="@style/Widget.App.DialogChoiceList"
+    android:orientation="vertical"
+    android:paddingTop="@dimen/spacing_small">
+
+    <LinearLayout
+        android:id="@+id/backupExportSettingsRow"
+        style="@style/Widget.App.Settings.DialogRow"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:clickable="true"
+        android:focusable="true">
+
+        <com.google.android.material.checkbox.MaterialCheckBox
+            android:id="@+id/backupExportSettings"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:clickable="false"
+            android:focusable="false" />
+
+        <TextView
+            style="@style/Widget.App.Settings.DialogRowTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/spacing_extra_small"
+            android:layout_weight="1"
+            android:text="@string/backup_export_option_settings" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/backupExportHistoryRow"
+        style="@style/Widget.App.Settings.DialogRow"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:clickable="true"
+        android:focusable="true">
+
+        <com.google.android.material.checkbox.MaterialCheckBox
+            android:id="@+id/backupExportHistory"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:clickable="false"
+            android:focusable="false" />
+
+        <TextView
+            style="@style/Widget.App.Settings.DialogRowTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/spacing_extra_small"
+            android:layout_weight="1"
+            android:text="@string/backup_export_option_history" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/backupExportPasswordsRow"
+        style="@style/Widget.App.Settings.DialogRow"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:clickable="true"
+        android:focusable="true">
+
+        <com.google.android.material.checkbox.MaterialCheckBox
+            android:id="@+id/backupExportPasswords"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:clickable="false"
+            android:focusable="false" />
+
+        <TextView
+            style="@style/Widget.App.Settings.DialogRowTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/spacing_extra_small"
+            android:layout_weight="1"
+            android:text="@string/include_saved_passwords" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,33 @@
+diff --git a/BUILD.gn b/BUILD.gn
+index b423384..2b84143 100644
+--- a/BUILD.gn
++++ b/BUILD.gn
+@@ -287,6 +287,7 @@ libjpeg12_sources = libjpeg16_sources + [
+                     ]
+ 
+ libjpeg_sources = libjpeg12_sources + [
++                    "src/jaricom.c",
+                     "src/jcapimin.c",
+                     "src/jchuff.c",
+                     "src/jcicc.c",
+@@ -299,6 +300,7 @@ libjpeg_sources = libjpeg12_sources + [
+                     "src/jcphuff.c",
+                     "src/jctrans.c",
+                     "src/jdapimin.c",
++                    "src/jdarith.c",
+                     "src/jdatadst.c",
+                     "src/jdatasrc.c",
+                     "src/jdhuff.c",
+diff --git a/src/jconfig.h b/src/jconfig.h
+index 22c32ee..99bdee0 100644
+--- a/src/jconfig.h
++++ b/src/jconfig.h
+@@ -13,7 +13,7 @@
+ /* #define C_ARITH_CODING_SUPPORTED 1 */
+ 
+ /* Support arithmetic decoding when using 8-bit samples */
+-/* #define D_ARITH_CODING_SUPPORTED 1 */
++#define D_ARITH_CODING_SUPPORTED 1
+ 
+ /* Support in-memory source/destination managers */
+ #define MEM_SRCDST_SUPPORTED  1

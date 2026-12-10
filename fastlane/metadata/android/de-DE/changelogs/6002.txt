@@ -1,0 +1,7 @@
+MJ PDF 3.2.1: Vollbild pro PDF, neueste zuerst und Korrekturen:
+• Vollbild merkt Drehung, Zoom, Sperren, Ränder ausblenden und Automatisches Scrollen je PDF
+• Bibliothek zeigt neueste PDFs zuerst
+• Dunkle Designs zeigen Ränder auf dunklen Seiten
+• Suche in gewählten Ordnern findet alle PDFs darin
+• Tastatur öffnet in Formularfeldern sofort
+• Übersetzungen in 16 Sprachen aktualisiert

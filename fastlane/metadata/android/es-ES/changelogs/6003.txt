@@ -1,0 +1,7 @@
+MJ PDF 3.2.1: Pantalla completa por PDF, orden reciente y arreglos:
+• Pantalla completa guarda rotación, zoom, bloqueos, Ocultar márgenes y Desplazamiento Automático por PDF
+• La Biblioteca enseña primero tus PDF más nuevos
+• En tema oscuro se ven los bordes de páginas oscuras
+• Al escanear carpetas se ven todos sus PDF
+• El teclado aparece al instante en los formularios
+• Traducciones nuevas en 16 idiomas

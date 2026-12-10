@@ -1,0 +1,35 @@
+title_font = "tajawal-arabic-700-normal.woff"
+subtitle_font = "tajawal-arabic-500-normal.woff"
+direction = "rtl"
+
+[caption.reader_light]
+title = "قراءة بلا\nتشويش"
+subtitle = "سريع وسلس ومصمم للكتب الطويلة"
+
+[caption.reader_dark]
+title = "مريح للعين\nفي الليل"
+subtitle = "وضع داكن للصفحة نفسها، لا للتطبيق فقط"
+
+[caption.home_recent]
+title = "أكمل من حيث\nتوقفت"
+subtitle = "كل كتاب يتذكر صفحته"
+
+[caption.home_library]
+title = "مكتبتك كلها\nفي مكان واحد"
+subtitle = "الأغلفة والتقدم وحالة القراءة بنظرة واحدة"
+
+[caption.selection_highlight]
+title = "ظلّل بأي لون\nتريده"
+subtitle = "التظليلات والملاحظات تُحفظ داخل الملف نفسه"
+
+[caption.reader_menu]
+title = "كل أداة على\nبُعد لمسة"
+subtitle = "البحث والعلامات والملاحظات والتوقيعات وغيرها"
+
+[caption.text_mode]
+title = "أي صفحة\nكنص نظيف"
+subtitle = "وضع النص يعيد ترتيب الصفحة لتناسب شاشتك"
+
+[caption.dictionary]
+title = "اعرف معنى أي كلمة\nحتى دون إنترنت"
+subtitle = "قاموس وترجمة مدمجان في التطبيق"

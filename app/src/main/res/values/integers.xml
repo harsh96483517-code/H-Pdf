@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <integer name="reader_menu_columns">4</integer>
+    <integer name="color_theme_columns">3</integer>
+    <integer name="reading_mode_columns">2</integer>
+    <integer name="snackbar_message_max_lines">4</integer>
+</resources>
