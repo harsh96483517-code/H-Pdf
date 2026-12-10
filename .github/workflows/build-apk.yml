@@ -63,9 +63,7 @@ jobs:
         run: find . -name "*.apk" -not -path "*/node_modules/*"
 
       - name: Rename APK
-        run: |
-          APK="$(find app/build/outputs -name '*.apk' | head -1)"
-          cp "$APK" HPDF.apk
+        run: cp app/build/intermediates/apk/debug/app-debug.apk HPDF.apk
 
       - uses: actions/upload-artifact@v4
         with:
