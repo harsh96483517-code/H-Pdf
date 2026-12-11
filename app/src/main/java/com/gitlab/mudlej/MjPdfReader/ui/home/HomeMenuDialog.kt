@@ -38,6 +38,7 @@ class HomeMenuDialog(
         val binding = DialogHomeMenuBinding.inflate(activity.layoutInflater)
         val dialog = BottomSheetDialog(activity)
         dialog.setContentView(binding.root)
+        com.gitlab.mudlej.MjPdfReader.core.ui.GlassSheet.apply(dialog)
         dialog.keepBelowStatusBar(activity)
         dialog.behavior.skipCollapsed = true
         dialog.behavior.state = BottomSheetBehavior.STATE_EXPANDED

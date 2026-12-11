@@ -29,6 +29,7 @@ class ReaderActionsSheet(
     fun show(): Dialog {
         val quickActions = content.quickActions.filter { it.visible }
         dialog.setContentView(binding.root)
+        com.gitlab.mudlej.MjPdfReader.core.ui.GlassSheet.apply(dialog)
         dialog.behavior.skipCollapsed = true
         dialog.keepBelowStatusBar(activity) { rebindForNewWindowSize() }
         dialog.behavior.state = BottomSheetBehavior.STATE_EXPANDED

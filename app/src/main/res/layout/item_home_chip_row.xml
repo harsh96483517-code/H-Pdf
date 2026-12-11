@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Written by Mudlej. License is GPLv3. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/libraryChipRow"
     style="@style/Widget.App.Home.ChipRow"
     android:layout_width="match_parent"
@@ -16,16 +17,34 @@
         <com.google.android.material.chip.Chip
             android:id="@+id/chipAllFiles"
             style="@style/Widget.App.Home.StatusChip"
+            app:chipBackgroundColor="@color/chip_glass_bg"
+            app:chipCornerRadius="100dp"
+            app:chipIcon="@drawable/ic_folder"
+            app:chipIconVisible="true"
+            app:chipStrokeColor="@color/glass_rim"
+            app:chipStrokeWidth="1dp"
             android:text="@string/home_chip_all_files" />
 
         <com.google.android.material.chip.Chip
             android:id="@+id/chipToRead"
             style="@style/Widget.App.Home.StatusChip"
+            app:chipBackgroundColor="@color/chip_glass_bg"
+            app:chipCornerRadius="100dp"
+            app:chipIcon="@drawable/ic_bookmark_outline"
+            app:chipIconVisible="true"
+            app:chipStrokeColor="@color/glass_rim"
+            app:chipStrokeWidth="1dp"
             android:text="@string/home_chip_to_read" />
 
         <com.google.android.material.chip.Chip
             android:id="@+id/chipReading"
             style="@style/Widget.App.Home.StatusChip"
+            app:chipBackgroundColor="@color/chip_glass_bg"
+            app:chipCornerRadius="100dp"
+            app:chipIcon="@drawable/ic_book_bookmark"
+            app:chipIconVisible="true"
+            app:chipStrokeColor="@color/glass_rim"
+            app:chipStrokeWidth="1dp"
             android:text="@string/home_chip_reading" />
     </LinearLayout>
 
@@ -39,16 +58,34 @@
         <com.google.android.material.chip.Chip
             android:id="@+id/chipOnHold"
             style="@style/Widget.App.Home.StatusChip"
+            app:chipBackgroundColor="@color/chip_glass_bg"
+            app:chipCornerRadius="100dp"
+            app:chipIcon="@drawable/ic_status_pause"
+            app:chipIconVisible="true"
+            app:chipStrokeColor="@color/glass_rim"
+            app:chipStrokeWidth="1dp"
             android:text="@string/home_chip_on_hold" />
 
         <com.google.android.material.chip.Chip
             android:id="@+id/chipCompleted"
             style="@style/Widget.App.Home.StatusChip"
+            app:chipBackgroundColor="@color/chip_glass_bg"
+            app:chipCornerRadius="100dp"
+            app:chipIcon="@drawable/ic_status_done"
+            app:chipIconVisible="true"
+            app:chipStrokeColor="@color/glass_rim"
+            app:chipStrokeWidth="1dp"
             android:text="@string/home_chip_completed" />
 
         <com.google.android.material.chip.Chip
             android:id="@+id/chipAbandoned"
             style="@style/Widget.App.Home.StatusChip"
+            app:chipBackgroundColor="@color/chip_glass_bg"
+            app:chipCornerRadius="100dp"
+            app:chipIcon="@drawable/ic_status_abandoned"
+            app:chipIconVisible="true"
+            app:chipStrokeColor="@color/glass_rim"
+            app:chipStrokeWidth="1dp"
             android:text="@string/home_chip_abandoned" />
     </LinearLayout>
 </LinearLayout>

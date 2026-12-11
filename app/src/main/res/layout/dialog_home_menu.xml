@@ -40,11 +40,15 @@
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/viewGridButton"
                     style="@style/Widget.App.Home.MenuChoice"
+                    app:icon="@drawable/ic_view_grid"
+                    app:iconGravity="textStart"
                     android:text="@string/home_view_grid" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/viewListButton"
                     style="@style/Widget.App.Home.MenuChoice"
+                    app:icon="@drawable/ic_view_list"
+                    app:iconGravity="textStart"
                     android:text="@string/home_view_list" />
             </com.google.android.material.button.MaterialButtonToggleGroup>
 

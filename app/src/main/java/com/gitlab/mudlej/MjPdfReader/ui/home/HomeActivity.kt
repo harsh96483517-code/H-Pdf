@@ -509,11 +509,18 @@ class HomeActivity : AppCompatActivity(), HomeItemFunctions {
                 ),
                 icons = listOf(R.drawable.ic_history, R.drawable.ic_book_bookmark, R.drawable.ic_folder),
                 fabDescription = getString(R.string.home_open_pdf),
-                openPdfLabel = getString(R.string.home_open_pdf),
-                imagesToPdfLabel = getString(R.string.images_to_pdf),
-                onOpenPdf = { binding.openPdfFab.performClick() },
+                actions = listOf(
+                    GlassAction(getString(R.string.home_open_pdf), R.drawable.ic_open_pdf) { binding.openPdfFab.performClick() },
+                    GlassAction(getString(R.string.images_to_pdf), R.drawable.ic_images_to_pdf) { launchImagesPicker() },
+                    GlassAction("Extract pages", R.drawable.ic_tool_extract) { tools.extractPages() },
+                    GlassAction("Delete pages", R.drawable.ic_tool_delete) { tools.deletePages() },
+                    GlassAction("Reverse page order", R.drawable.ic_tool_reverse) { tools.reverseOrder() },
+                    GlassAction("Merge PDFs", R.drawable.ic_tool_merge) { tools.mergePdfs() },
+                    GlassAction("Protect with password", R.drawable.ic_tool_lock) { tools.protectPdf() },
+                    GlassAction("Export pages as PNG", R.drawable.ic_images_to_pdf) { tools.exportPng() },
+                    GlassAction("Export pages as JPEG", R.drawable.ic_images_to_pdf) { tools.exportJpeg() },
+                ),
                 onOpenPdfIncognito = { binding.openPdfFab.performLongClick() },
-                onImagesToPdf = { launchImagesPicker() },
             )
         }
         binding.openPdfFab.setOnClickListener { launchPdfPicker(pdfPicker) }

@@ -461,7 +461,7 @@ class ReaderComposition(
         actionResolver,
     ) { vm.isFullScreenToggled }
     val readerMenu: ReaderMenu =
-        ReaderMenu(activity, actionResolver, doc::hasFile, pref, navigationHistorySnackbar, ::toggleBottomBar)
+        ReaderMenu(activity, actionResolver, doc::hasFile, pref, navigationHistorySnackbar, ::toggleBottomBar) { doc.uri }
     internal val fullscreenController: FullscreenController = FullscreenController(
         activity,
         binding,

@@ -79,6 +79,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 class MainActivity : AppCompatActivity(), ReaderUi {
+    val pdfTools = com.gitlab.mudlej.MjPdfReader.ui.home.HomeToolsController(this)
+
 
     private val TAG = "MainActivity"
     private lateinit var binding: ActivityMainBinding

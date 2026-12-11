@@ -43,6 +43,8 @@ class LibraryChipRow(
 
         init {
             chips.forEach { (chip, filter) ->
+                chip.tag = chip.text
+                chip.contentDescription = chip.text
                 chip.setOnClickListener {
                     selected = filter
                     bind()
@@ -52,7 +54,12 @@ class LibraryChipRow(
         }
 
         fun bind() {
-            chips.forEach { (chip, filter) -> chip.isChecked = filter == selected }
+            chips.forEach { (chip, filter) ->
+                val on = filter == selected
+                chip.isChecked = on
+                // Icon only, the name shows on the selected chip.
+                chip.text = if (on) chip.tag as? CharSequence else ""
+            }
         }
     }
 

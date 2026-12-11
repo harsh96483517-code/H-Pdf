@@ -1177,4 +1177,6 @@
     <string name="images_to_pdf_done">Saved to Downloads: %1$s</string>
     <string name="images_to_pdf_open">Open</string>
     <string name="images_to_pdf_failed">Could not create the PDF from these images.</string>
+    <string name="menu_section_edit">Edit</string>
+    <string name="pdf_tools">PDF tools</string>
 </resources>

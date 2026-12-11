@@ -25,6 +25,9 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -80,11 +83,8 @@ fun HomeGlassBar(
     titles: List<String>,
     @DrawableRes icons: List<Int>,
     fabDescription: String,
-    openPdfLabel: String,
-    imagesToPdfLabel: String,
-    onOpenPdf: () -> Unit,
+    actions: List<GlassAction>,
     onOpenPdfIncognito: () -> Unit,
-    onImagesToPdf: () -> Unit,
 ) {
     val hostView = LocalView.current
     val surface = Color(MaterialColors.getColor(hostView, com.google.android.material.R.attr.colorSurface, android.graphics.Color.WHITE))
@@ -150,7 +150,7 @@ fun HomeGlassBar(
             horizontalAlignment = Alignment.End,
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            // Small glass menu that opens from the + button.
+            // Glass menu that opens from the + button: open, images to PDF and all PDF tools.
             if (menuOpen) {
                 Column(
                     Modifier
@@ -162,17 +162,17 @@ fun HomeGlassBar(
                                 blur(8f.dp.toPx())
                                 lens(12f.dp.toPx(), 24f.dp.toPx())
                             },
-                            onDrawSurface = { drawRect(surface.copy(alpha = 0.62f)) },
+                            onDrawSurface = { drawRect(surface.copy(alpha = 0.66f)) },
                         )
+                        .heightIn(max = 380.dp)
+                        .verticalScroll(rememberScrollState())
                         .padding(vertical = 8.dp)
                 ) {
-                    GlassMenuItem(openPdfLabel, onSurface) {
-                        menuOpen = false
-                        onOpenPdf()
-                    }
-                    GlassMenuItem(imagesToPdfLabel, onSurface) {
-                        menuOpen = false
-                        onImagesToPdf()
+                    actions.forEach { action ->
+                        GlassMenuItem(action.label, action.icon, onSurface) {
+                            menuOpen = false
+                            action.onClick()
+                        }
                     }
                 }
             }
@@ -324,19 +324,28 @@ fun HomeGlassBar(
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun GlassMenuItem(label: String, color: Color, onClick: () -> Unit) {
-    BasicText(
-        text = label,
-        modifier = Modifier
+private fun GlassMenuItem(label: String, @DrawableRes icon: Int, color: Color, onClick: () -> Unit) {
+    Row(
+        Modifier
             .combinedClickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
                 onClick = onClick,
             )
-            .padding(horizontal = 22.dp, vertical = 14.dp),
-        style = TextStyle(color = color, fontSize = 15.sp, fontWeight = FontWeight.Medium),
-    )
+            .padding(horizontal = 20.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        DrawableIcon(res = icon, tint = color, modifier = Modifier.size(22.dp))
+        BasicText(
+            text = label,
+            style = TextStyle(color = color, fontSize = 15.sp, fontWeight = FontWeight.Medium),
+        )
+    }
 }
+
+/** One entry of the + menu. */
+class GlassAction(val label: String, @DrawableRes val icon: Int, val onClick: () -> Unit)
 
 /** Draws a regular Android drawable (vector or bitmap) tinted with [tint]. */
 @Composable

@@ -31,6 +31,7 @@ class HomeToolsController(private val activity: AppCompatActivity) {
     private enum class Tool { EXTRACT, DELETE, REVERSE, PASSWORD, PNG, JPEG }
 
     private var pendingTool: Tool? = null
+    private var mergeBase: Uri? = null
 
     private val pdfPicker =
         activity.registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
@@ -40,9 +41,11 @@ class HomeToolsController(private val activity: AppCompatActivity) {
 
     private val mergePicker =
         activity.registerForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
+            val all = listOfNotNull(mergeBase) + uris
+            mergeBase = null
             when {
-                uris.size >= 2 -> askText("Merged PDF name", "Name", "Merged_" + stamp()) { name -> merge(uris, name) }
-                uris.isNotEmpty() -> toast("Pick at least two PDFs")
+                all.size >= 2 -> askText("Merged PDF name", "Name", "Merged_" + stamp()) { name -> merge(all, name) }
+                all.isNotEmpty() -> toast("Pick at least two PDFs")
             }
         }
 
@@ -57,6 +60,57 @@ class HomeToolsController(private val activity: AppCompatActivity) {
         }
 
     // ---- PDF tools ----
+
+    private fun begin(tool: Tool) {
+        pendingTool = tool
+        pdfPicker.launch(arrayOf("application/pdf"))
+    }
+
+    fun extractPages() = begin(Tool.EXTRACT)
+    fun deletePages() = begin(Tool.DELETE)
+    fun reverseOrder() = begin(Tool.REVERSE)
+    fun protectPdf() = begin(Tool.PASSWORD)
+    fun exportPng() = begin(Tool.PNG)
+    fun exportJpeg() = begin(Tool.JPEG)
+    fun mergePdfs() {
+        mergeBase = null
+        mergePicker.launch(arrayOf("application/pdf"))
+    }
+
+    /** The same tools, working on the PDF that is open in the reader. */
+    fun showToolsFor(uri: Uri?) {
+        if (uri == null) {
+            toast("No PDF is open")
+            return
+        }
+        val items = arrayOf(
+            "Extract pages",
+            "Delete pages",
+            "Reverse page order",
+            "Merge with other PDFs",
+            "Protect with password",
+            "Export pages as PNG",
+            "Export pages as JPEG",
+        )
+        MaterialAlertDialogBuilder(activity)
+            .setTitle("PDF tools")
+            .setItems(items) { _, which ->
+                when (which) {
+                    0 -> onPdfChosen(Tool.EXTRACT, uri)
+                    1 -> onPdfChosen(Tool.DELETE, uri)
+                    2 -> onPdfChosen(Tool.REVERSE, uri)
+                    3 -> {
+                        mergeBase = uri
+                        mergePicker.launch(arrayOf("application/pdf"))
+                    }
+                    4 -> onPdfChosen(Tool.PASSWORD, uri)
+                    5 -> onPdfChosen(Tool.PNG, uri)
+                    else -> onPdfChosen(Tool.JPEG, uri)
+                }
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
+    }
 
     fun showTools() {
         val items = arrayOf(

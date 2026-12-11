@@ -22,6 +22,7 @@ class ReaderMenu(
     private val pref: Preferences,
     private val navigationHistorySnackbar: NavigationHistorySnackbar,
     private val toggleBottomBar: () -> Unit,
+    private val currentUri: () -> android.net.Uri?,
 ) {
 
     private var iconsPrewarmed = false
@@ -62,6 +63,7 @@ class ReaderMenu(
                 ReaderMenuSection(R.string.menu_section_read, readSection()),
                 ReaderMenuSection(R.string.menu_section_view, viewSection()),
                 ReaderMenuSection(R.string.menu_section_tools, toolsSection()),
+                ReaderMenuSection(R.string.menu_section_edit, editSection()),
                 ReaderMenuSection(R.string.menu_section_file, fileSection()),
                 ReaderMenuSection(R.string.menu_section_app, appSection()),
             ),
@@ -106,8 +108,16 @@ class ReaderMenu(
             action(ConfigurableAction.SCREENSHOT),
             action(ConfigurableAction.EXTRACT_TEXT),
             action(ConfigurableAction.LINKS_IN_FILE),
+        )
+    }
+
+    private fun editSection(): List<ReaderAction> {
+        return listOfNotNull(
             action(ConfigurableAction.ADD_SIGNATURE),
             action(ConfigurableAction.ADD_NOTE),
+            ReaderAction(R.string.pdf_tools, R.drawable.ic_pdf_tools, visible = hasFile()) {
+                activity.pdfTools.showToolsFor(currentUri())
+            },
         )
     }
 
