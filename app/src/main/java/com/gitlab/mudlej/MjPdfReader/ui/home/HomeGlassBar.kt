@@ -6,6 +6,13 @@ package com.gitlab.mudlej.MjPdfReader.ui.home
 import androidx.annotation.DrawableRes
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.layout.width
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
+import kotlin.math.roundToInt
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.Canvas
@@ -24,8 +31,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -73,8 +80,11 @@ fun HomeGlassBar(
     titles: List<String>,
     @DrawableRes icons: List<Int>,
     fabDescription: String,
+    openPdfLabel: String,
+    imagesToPdfLabel: String,
     onOpenPdf: () -> Unit,
     onOpenPdfIncognito: () -> Unit,
+    onImagesToPdf: () -> Unit,
 ) {
     val hostView = LocalView.current
     val surface = Color(MaterialColors.getColor(hostView, com.google.android.material.R.attr.colorSurface, android.graphics.Color.WHITE))
@@ -130,6 +140,8 @@ fun HomeGlassBar(
                 }
         )
 
+        var menuOpen by remember { mutableStateOf(false) }
+
         Column(
             Modifier
                 .align(Alignment.BottomCenter)
@@ -138,7 +150,35 @@ fun HomeGlassBar(
             horizontalAlignment = Alignment.End,
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            // Open PDF button, tinted glass.
+            // Small glass menu that opens from the + button.
+            if (menuOpen) {
+                Column(
+                    Modifier
+                        .drawBackdrop(
+                            backdrop = backdrop,
+                            shape = { RoundedCornerShape(28.dp) },
+                            effects = {
+                                vibrancy()
+                                blur(8f.dp.toPx())
+                                lens(12f.dp.toPx(), 24f.dp.toPx())
+                            },
+                            onDrawSurface = { drawRect(surface.copy(alpha = 0.62f)) },
+                        )
+                        .padding(vertical = 8.dp)
+                ) {
+                    GlassMenuItem(openPdfLabel, onSurface) {
+                        menuOpen = false
+                        onOpenPdf()
+                    }
+                    GlassMenuItem(imagesToPdfLabel, onSurface) {
+                        menuOpen = false
+                        onImagesToPdf()
+                    }
+                }
+            }
+
+            // + button, tinted glass.
+            val plusTurn by animateFloatAsState(if (menuOpen) 45f else 0f, label = "plusTurn")
             Box(
                 Modifier
                     .drawBackdrop(
@@ -158,19 +198,24 @@ fun HomeGlassBar(
                     .combinedClickable(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = null,
-                        onClick = onOpenPdf,
-                        onLongClick = onOpenPdfIncognito,
+                        onClick = { menuOpen = !menuOpen },
+                        onLongClick = {
+                            menuOpen = false
+                            onOpenPdfIncognito()
+                        },
                     ),
                 contentAlignment = Alignment.Center,
             ) {
                 DrawableIcon(
                     res = com.gitlab.mudlej.MjPdfReader.R.drawable.ic_add,
                     tint = onPrimary,
-                    modifier = Modifier.size(26.dp),
+                    modifier = Modifier
+                        .size(26.dp)
+                        .graphicsLayer { rotationZ = plusTurn },
                 )
             }
 
-            // Tab bar.
+            // Tab bar: tap a tab, or drag the glass lens across tabs.
             Box(
                 Modifier
                     .fillMaxWidth()
@@ -180,20 +225,26 @@ fun HomeGlassBar(
                         shape = { CircleShape },
                         effects = {
                             vibrancy()
-                            blur(4f.dp.toPx())
+                            blur(8f.dp.toPx())
                             lens(16f.dp.toPx(), 32f.dp.toPx())
                         },
-                        onDrawSurface = { drawRect(surface.copy(alpha = 0.5f)) },
+                        onDrawSurface = { drawRect(surface.copy(alpha = 0.6f)) },
                     )
             ) {
                 BoxWithConstraints(Modifier.fillMaxSize().padding(5.dp)) {
                     val count = titles.size.coerceAtLeast(1)
                     val itemWidth = maxWidth / count
-                    val indicatorX by animateDpAsState(
+                    val density = LocalDensity.current
+                    val itemWidthPx = with(density) { itemWidth.toPx() }
+                    val maxOffsetPx = itemWidthPx * (count - 1)
+
+                    var dragOffsetPx by remember { mutableStateOf<Float?>(null) }
+                    val settledX by animateDpAsState(
                         targetValue = itemWidth * selected,
                         animationSpec = spring(dampingRatio = 0.7f, stiffness = Spring.StiffnessMediumLow),
                         label = "glassTabIndicator",
                     )
+                    val indicatorX = dragOffsetPx?.let { with(density) { it.toDp() } } ?: settledX
 
                     // Sliding glass lens behind the selected tab.
                     Box(
@@ -206,13 +257,31 @@ fun HomeGlassBar(
                                 shape = { CircleShape },
                                 effects = {
                                     vibrancy()
-                                    lens(10f.dp.toPx(), 20f.dp.toPx())
+                                    lens(6f.dp.toPx(), 12f.dp.toPx())
                                 },
-                                onDrawSurface = { drawRect(onSurface.copy(alpha = 0.12f)) },
+                                onDrawSurface = { drawRect(onSurface.copy(alpha = 0.14f)) },
                             )
                     )
 
-                    Row(Modifier.fillMaxSize()) {
+                    Row(
+                        Modifier
+                            .fillMaxSize()
+                            .pointerInput(count, itemWidthPx) {
+                                detectHorizontalDragGestures(
+                                    onDragStart = { dragOffsetPx = selected * itemWidthPx },
+                                    onDragEnd = { dragOffsetPx = null },
+                                    onDragCancel = { dragOffsetPx = null },
+                                    onHorizontalDrag = { change, delta ->
+                                        change.consume()
+                                        val next = ((dragOffsetPx ?: (selected * itemWidthPx)) + delta)
+                                            .coerceIn(0f, maxOffsetPx)
+                                        dragOffsetPx = next
+                                        val target = (next / itemWidthPx).roundToInt().coerceIn(0, count - 1)
+                                        if (target != pager.currentItem) pager.setCurrentItem(target, true)
+                                    },
+                                )
+                            }
+                    ) {
                         titles.forEachIndexed { index, title ->
                             val active = index == selected
                             val color = if (active) primary else onSurface.copy(alpha = 0.72f)
@@ -251,6 +320,22 @@ fun HomeGlassBar(
             }
         }
     }
+}
+
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun GlassMenuItem(label: String, color: Color, onClick: () -> Unit) {
+    BasicText(
+        text = label,
+        modifier = Modifier
+            .combinedClickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null,
+                onClick = onClick,
+            )
+            .padding(horizontal = 22.dp, vertical = 14.dp),
+        style = TextStyle(color = color, fontSize = 15.sp, fontWeight = FontWeight.Medium),
+    )
 }
 
 /** Draws a regular Android drawable (vector or bitmap) tinted with [tint]. */

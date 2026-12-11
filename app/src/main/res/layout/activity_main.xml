@@ -32,6 +32,8 @@
         style="@style/Widget.App.Reader.BottomBar"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/top_bar_reader_pill_inset_horizontal"
+        android:layout_marginBottom="@dimen/top_bar_reader_pill_inset_bottom"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"

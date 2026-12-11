@@ -131,9 +131,17 @@ class HomeActivity : AppCompatActivity(), HomeItemFunctions {
         }
 
     private val imagesPicker =
-        registerForActivityResult(ActivityResultContracts.GetMultipleContents()) { uris ->
+        registerForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(200)) { uris ->
             if (uris.isNotEmpty()) askImagesPdfName(uris)
         }
+
+    private fun launchImagesPicker() {
+        imagesPicker.launch(
+            androidx.activity.result.PickVisualMediaRequest(
+                ActivityResultContracts.PickVisualMedia.ImageOnly
+            )
+        )
+    }
 
     private val pdfPicker = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         openPickedDocument(uri, incognito = false)
@@ -405,7 +413,7 @@ class HomeActivity : AppCompatActivity(), HomeItemFunctions {
             onShowStats = { rendering.showStats() },
             hasFullAccess = { permissionManager.hasFullAccess() },
             onScanLocations = { scanSetupDialog.show() },
-            onImagesToPdf = { imagesPicker.launch("image/*") },
+            onImagesToPdf = { launchImagesPicker() },
         )
         onBackPressedDispatcher.addCallback(this, homeBackCallback)
         binding.searchBar.inflateMenu(R.menu.home_search_bar)
@@ -469,7 +477,23 @@ class HomeActivity : AppCompatActivity(), HomeItemFunctions {
         }
     }
 
+    private fun applyGlassSearchBar() {
+        val shape = binding.searchBar.background as? com.google.android.material.shape.MaterialShapeDrawable ?: return
+        val surface = com.google.android.material.color.MaterialColors.getColor(
+            binding.searchBar, com.google.android.material.R.attr.colorSurface, android.graphics.Color.WHITE
+        )
+        val rim = com.google.android.material.color.MaterialColors.getColor(
+            binding.searchBar, com.google.android.material.R.attr.colorOutlineVariant, android.graphics.Color.GRAY
+        )
+        shape.fillColor = android.content.res.ColorStateList.valueOf(
+            androidx.core.graphics.ColorUtils.setAlphaComponent(surface, 150)
+        )
+        shape.setStroke(resources.displayMetrics.density, rim)
+        shape.elevation = 0f
+    }
+
     private fun setupOpenFab() {
+        applyGlassSearchBar()
         binding.homeGlassBar.setContent {
             HomeGlassBar(
                 pager = binding.homePager,
@@ -480,8 +504,11 @@ class HomeActivity : AppCompatActivity(), HomeItemFunctions {
                 ),
                 icons = listOf(R.drawable.ic_history, R.drawable.ic_book_bookmark, R.drawable.ic_folder),
                 fabDescription = getString(R.string.home_open_pdf),
+                openPdfLabel = getString(R.string.home_open_pdf),
+                imagesToPdfLabel = getString(R.string.images_to_pdf),
                 onOpenPdf = { binding.openPdfFab.performClick() },
                 onOpenPdfIncognito = { binding.openPdfFab.performLongClick() },
+                onImagesToPdf = { launchImagesPicker() },
             )
         }
         binding.openPdfFab.setOnClickListener { launchPdfPicker(pdfPicker) }

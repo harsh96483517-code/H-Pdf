@@ -10,10 +10,6 @@
         android:left="@dimen/top_bar_reader_pill_inset_horizontal"
         android:top="@dimen/top_bar_pill_inset_top"
         android:right="@dimen/top_bar_reader_pill_inset_horizontal"
-        android:bottom="@dimen/top_bar_reader_pill_inset_bottom">
-        <shape>
-            <corners android:radius="@dimen/corner_full" />
-            <solid android:color="@color/top_bar_reader_pill" />
-        </shape>
-    </item>
+        android:bottom="@dimen/top_bar_reader_pill_inset_bottom"
+        android:drawable="@drawable/bg_glass_pill" />
 </layer-list>

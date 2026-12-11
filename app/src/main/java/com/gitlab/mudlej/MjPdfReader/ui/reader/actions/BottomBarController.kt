@@ -26,6 +26,8 @@ class BottomBarController(
 
     init {
         AppSnackbar.setBottomAnchor(binding.root, binding.bottomBar)
+        binding.bottomBar.background = ContextCompat.getDrawable(activity, R.drawable.bg_glass_pill)
+        androidx.core.view.ViewCompat.setBackgroundTintList(binding.bottomBar, null)
     }
 
     fun configure() {
