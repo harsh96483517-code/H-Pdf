@@ -220,6 +220,7 @@ dependencies {
     implementation 'androidx.preference:preference-ktx:1.2.1'
     implementation 'androidx.documentfile:documentfile:1.1.0'
     implementation 'androidx.exifinterface:exifinterface:1.4.1'
+    implementation 'com.tom-roush:pdfbox-android:2.0.27.0'
 
     // Liquid glass (same library Artefact uses): Kyant0's Backdrop, on Jetpack Compose.
     implementation 'io.github.kyant0:backdrop:1.0.6'

@@ -262,6 +262,48 @@
                         style="@style/Widget.App.Home.MenuTile.Label"
                         android:text="@string/images_to_pdf" />
                 </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/pdfToolsRow"
+                    style="@style/Widget.App.Home.MenuTile">
+
+                    <ImageView
+                        style="@style/Widget.App.Home.MenuTile.Icon"
+                        android:src="@drawable/ic_pdf_tools" />
+
+                    <TextView
+                        style="@style/Widget.App.Home.MenuTile.Label"
+                        android:text="PDF tools" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout style="@style/Widget.App.Home.MenuTileRow">
+
+                <LinearLayout
+                    android:id="@+id/backupRow"
+                    style="@style/Widget.App.Home.MenuTile">
+
+                    <ImageView
+                        style="@style/Widget.App.Home.MenuTile.Icon"
+                        android:src="@drawable/ic_backup" />
+
+                    <TextView
+                        style="@style/Widget.App.Home.MenuTile.Label"
+                        android:text="Backup and restore" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/readingTimeRow"
+                    style="@style/Widget.App.Home.MenuTile">
+
+                    <ImageView
+                        style="@style/Widget.App.Home.MenuTile.Icon"
+                        android:src="@drawable/ic_reading_time" />
+
+                    <TextView
+                        style="@style/Widget.App.Home.MenuTile.Label"
+                        android:text="Reading time" />
+                </LinearLayout>
             </LinearLayout>
 
             <LinearLayout style="@style/Widget.App.Home.MenuTileRow">

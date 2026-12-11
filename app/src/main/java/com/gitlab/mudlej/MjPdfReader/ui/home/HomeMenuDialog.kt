@@ -29,6 +29,9 @@ class HomeMenuDialog(
     private val hasFullAccess: () -> Boolean,
     private val onScanLocations: () -> Unit,
     private val onImagesToPdf: () -> Unit,
+    private val onPdfTools: () -> Unit,
+    private val onBackup: () -> Unit,
+    private val onReadingTime: () -> Unit,
 ) {
 
     fun show() {
@@ -67,6 +70,9 @@ class HomeMenuDialog(
         action(binding.statsRow) { onShowStats() }
         action(binding.scanLocationsRow) { onScanLocations() }
         action(binding.imagesToPdfRow) { onImagesToPdf() }
+        action(binding.pdfToolsRow) { onPdfTools() }
+        action(binding.backupRow) { onBackup() }
+        action(binding.readingTimeRow) { onReadingTime() }
         action(binding.openOnlineRow) {
             activity.startActivity(
                 Intent(activity, MainActivity::class.java).putExtra(HomeActivity.EXTRA_OPEN_ONLINE_DIALOG, true)

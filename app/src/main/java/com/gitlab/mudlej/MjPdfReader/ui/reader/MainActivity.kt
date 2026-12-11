@@ -636,6 +636,7 @@ class MainActivity : AppCompatActivity(), ReaderUi {
     }
 
     public override fun onResume() {
+        com.gitlab.mudlej.MjPdfReader.core.stats.ReadingTimeTracker.onResume()
         super.onResume()
         if (::reader.isInitialized) {
             reader.pdfThemeController.applyPageFrame()
@@ -726,6 +727,7 @@ class MainActivity : AppCompatActivity(), ReaderUi {
     }
 
     override fun onPause() {
+        com.gitlab.mudlej.MjPdfReader.core.stats.ReadingTimeTracker.onPause(this)
         if (BuildConfig.DEBUG) {
             stallWatchdog.stop()
         }

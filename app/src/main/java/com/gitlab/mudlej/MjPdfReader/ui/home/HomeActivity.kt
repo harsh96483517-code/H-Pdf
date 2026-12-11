@@ -130,6 +130,8 @@ class HomeActivity : AppCompatActivity(), HomeItemFunctions {
             showWhatsNewOnFirstRun()
         }
 
+    private val tools = HomeToolsController(this)
+
     private val imagesPicker =
         registerForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(200)) { uris ->
             if (uris.isNotEmpty()) askImagesPdfName(uris)
@@ -414,6 +416,9 @@ class HomeActivity : AppCompatActivity(), HomeItemFunctions {
             hasFullAccess = { permissionManager.hasFullAccess() },
             onScanLocations = { scanSetupDialog.show() },
             onImagesToPdf = { launchImagesPicker() },
+            onPdfTools = { tools.showTools() },
+            onBackup = { tools.showBackup() },
+            onReadingTime = { tools.showReadingTime() },
         )
         onBackPressedDispatcher.addCallback(this, homeBackCallback)
         binding.searchBar.inflateMenu(R.menu.home_search_bar)
