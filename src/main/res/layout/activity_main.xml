@@ -1,0 +1,534 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by Mudlej. License is GPLv3. -->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/mainLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/colorSurface"
+    android:clipChildren="false"
+    tools:context="com.gitlab.mudlej.MjPdfReader.ui.reader.MainActivity">
+
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginBottom="@dimen/reader_bottom_bar_gap"
+        app:layout_constraintBottom_toTopOf="@id/bottomBar"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_goneMarginBottom="0dp">
+
+        <com.github.barteksc.pdfviewer.PDFView
+            android:id="@+id/pdfView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginHorizontal="@dimen/reader_desk_margin"
+            android:background="?attr/colorSurface" />
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
+
+    <com.google.android.material.dockedtoolbar.DockedToolbarLayout
+        android:id="@+id/bottomBar"
+        style="@style/Widget.App.Reader.BottomBar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/top_bar_reader_pill_inset_horizontal"
+        android:layout_marginBottom="@dimen/top_bar_reader_pill_inset_bottom"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <HorizontalScrollView
+            android:id="@+id/bottomBarScrollView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:clipToPadding="false"
+            android:fillViewport="true"
+            android:paddingHorizontal="@dimen/spacing_small"
+            android:scrollbars="none">
+
+            <androidx.appcompat.widget.LinearLayoutCompat
+                android:id="@+id/bottomBarLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal" />
+        </HorizontalScrollView>
+    </com.google.android.material.dockedtoolbar.DockedToolbarLayout>
+
+    <com.google.android.material.progressindicator.LinearProgressIndicator
+        android:id="@+id/progressBar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/screen_margin"
+        android:layout_marginTop="@dimen/reader_progress_margin_top"
+        android:indeterminate="true"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cropDetectionStatusCard"
+        style="@style/Widget.App.Reader.FloatingCard"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/screen_margin"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@id/bottomBar"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/cropDetectionStatusText"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                    android:textColor="?attr/colorOnSurface"
+                    tools:text="Analyzing margins… 12/120" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/cropDetectionCancelButton"
+                    style="?attr/borderlessButtonStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/spacing_small"
+                    android:text="@string/cancel" />
+            </LinearLayout>
+
+            <com.google.android.material.progressindicator.LinearProgressIndicator
+                android:id="@+id/cropDetectionProgress"
+                style="@style/Widget.App.LinearProgressIndicator.Wavy"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_small"
+                android:indeterminate="false" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/textSelectionActionCard"
+        style="@style/Widget.App.Annotation.ActionBar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@id/bottomBar"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="1">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/textSelectionActionContent"
+            style="@style/Widget.App.Annotation.ActionBar.Content"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/textSelectionCopyButton"
+                style="@style/Widget.App.Annotation.ActionButton"
+                android:contentDescription="@string/copy"
+                app:icon="@drawable/ic_copy" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/textSelectionShareButton"
+                style="@style/Widget.App.Annotation.ActionButton"
+                android:contentDescription="@string/share"
+                app:icon="@drawable/ic_share" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/textSelectionSearchWebButton"
+                style="@style/Widget.App.Annotation.ActionButton"
+                android:contentDescription="@string/search_web"
+                app:icon="@drawable/ic_web" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/textSelectionNoteButton"
+                style="@style/Widget.App.Annotation.ActionButton"
+                android:contentDescription="@string/add_note"
+                app:icon="@drawable/ic_comment_add" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/textSelectionTranslateButton"
+                style="@style/Widget.App.Annotation.ActionButton"
+                android:contentDescription="@string/translate"
+                app:icon="@drawable/ic_translate" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/textSelectionReadAloudButton"
+                style="@style/Widget.App.Annotation.ActionButton.Unavailable"
+                android:contentDescription="@string/read_aloud"
+                app:icon="@drawable/ic_volume_up" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/textSelectionStyleButton"
+                style="@style/Widget.App.Annotation.StyleButton"
+                android:contentDescription="@string/annotation_style_highlight"
+                app:icon="@drawable/ic_style_highlight" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/textSelectionDeleteHighlightButton"
+                style="@style/Widget.App.Annotation.ActionButton.Destructive"
+                android:contentDescription="@string/delete"
+                android:visibility="gone"
+                app:icon="@drawable/ic_delete" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/textSelectionDiscardButton"
+                style="@style/Widget.App.Annotation.ActionButton"
+                android:contentDescription="@string/discard"
+                android:visibility="gone"
+                app:icon="@drawable/ic_close" />
+
+            <androidx.constraintlayout.helper.widget.Flow
+                android:id="@+id/textSelectionSwatchFlow"
+                style="@style/Widget.App.Annotation.ActionBar.Row"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:constraint_referenced_ids="textSelectionStyleButton"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <androidx.constraintlayout.helper.widget.Flow
+                android:id="@+id/textSelectionActionFlow"
+                style="@style/Widget.App.Annotation.ActionBar.Row.Actions"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:constraint_referenced_ids="textSelectionCopyButton,textSelectionShareButton,textSelectionSearchWebButton,textSelectionNoteButton,textSelectionTranslateButton,textSelectionReadAloudButton,textSelectionDeleteHighlightButton,textSelectionDiscardButton"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/textSelectionSwatchFlow" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/discardAnnotationsFab"
+        style="@style/Widget.App.Annotation.DiscardButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:contentDescription="@string/discard_highlights"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@id/saveAnnotationsFab"
+        app:layout_constraintEnd_toEndOf="@id/saveAnnotationsFab"
+        app:layout_constraintStart_toStartOf="@id/saveAnnotationsFab"
+        app:srcCompat="@drawable/ic_close" />
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/saveAnnotationsFab"
+        style="@style/Widget.App.Annotation.SaveButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:contentDescription="@string/save_highlights"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@id/bottomBar"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:srcCompat="@drawable/ic_save" />
+
+
+    <View
+        android:id="@+id/appBarBottomShadow"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <LinearLayout
+        android:id="@+id/pickFileState"
+        style="@style/Widget.App.EmptyState"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:visibility="visible"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            style="@style/Widget.App.EmptyState.Medallion"
+            android:src="@drawable/ic_elevated_pdf" />
+
+        <TextView
+            style="@style/Widget.App.EmptyState.Title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/no_pdf_in_app" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/pickFileButton"
+            style="@style/Widget.App.Reader.PickFileButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/pick_file"
+            android:visibility="visible" />
+    </LinearLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/viewActionsLayout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clickable="false"
+        android:focusable="false">
+
+        <ScrollView
+            android:id="@+id/fullScreenButtonsLayout"
+            style="@style/Widget.App.Reader.OverlayPanel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/reader_overlay_margin"
+            android:layout_marginTop="@dimen/reader_overlay_panel_margin_top"
+            android:layout_marginBottom="@dimen/reader_overlay_margin"
+            android:visibility="gone"
+            app:layout_constrainedHeight="true"
+            app:layout_constraintBottom_toTopOf="@+id/fullScreenBottomControlsLayout"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0">
+
+            <LinearLayout
+                android:id="@+id/fullScreenButtonsList"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:clickable="false"
+                android:focusable="false"
+                android:gravity="start"
+                android:orientation="vertical"
+                android:padding="@dimen/reader_overlay_panel_padding">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/exitFullScreenButton"
+                    style="@style/Widget.App.Reader.OverlayButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:contentDescription="@string/exit_fullscreen_button"
+                    android:text="@string/exit"
+                    app:icon="@drawable/close_icon" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/rotateScreenButton"
+                    style="@style/Widget.App.Reader.OverlayButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:contentDescription="@string/rotate_screen"
+                    android:text="@string/rotate"
+                    app:icon="@drawable/ic_screen_rotate" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/brightnessButton"
+                    style="@style/Widget.App.Reader.OverlayButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:checkable="true"
+                    android:contentDescription="@string/brightness"
+                    android:text="@string/brightness"
+                    app:icon="@drawable/ic_brightness" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/autoScrollButton"
+                    style="@style/Widget.App.Reader.OverlayButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:checkable="true"
+                    android:contentDescription="@string/auto_scroll"
+                    android:text="@string/auto_scroll"
+                    app:icon="@drawable/ic_auto_scroll" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/toggleHorizontalSwipeButton"
+                    style="@style/Widget.App.Reader.OverlayButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:checkable="true"
+                    android:contentDescription="@string/horizontal_lock"
+                    android:saveEnabled="false"
+                    android:text="@string/horizontal_lock"
+                    app:icon="@drawable/ic_horizontal_unlock" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/toggleZoomLockButton"
+                    style="@style/Widget.App.Reader.OverlayButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:checkable="true"
+                    android:contentDescription="@string/zoom_lock"
+                    android:saveEnabled="false"
+                    android:text="@string/zoom_lock"
+                    app:icon="@drawable/ic_zoom_out" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/screenshotButton"
+                    style="@style/Widget.App.Reader.OverlayButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:contentDescription="@string/screenshot"
+                    android:text="@string/screenshot"
+                    app:icon="@drawable/ic_screenshot" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/toggleLabelButton"
+                    style="@style/Widget.App.Reader.OverlayButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:contentDescription="@string/hide_labels"
+                    android:text="@string/hide_labels"
+                    app:icon="@drawable/ic_double_arrow_left" />
+            </LinearLayout>
+        </ScrollView>
+
+        <LinearLayout
+            android:id="@+id/fullScreenBottomControlsLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/section_gap"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent">
+
+            <LinearLayout
+                android:id="@+id/autoScrollLayout"
+                style="@style/Widget.App.Reader.OverlayToolbar"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/spacing_medium"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/reverseScrollDirectionButton"
+                    style="@style/Widget.App.IconButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:contentDescription="@string/auto_scroll_reverse"
+                    app:icon="@drawable/ic_reverse_direction" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/decScrollSpeedButton"
+                    style="@style/Widget.App.IconButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:contentDescription="@string/auto_scroll_slower"
+                    app:icon="@drawable/ic_decrease" />
+
+                <TextView
+                    android:id="@+id/autoScrollSpeedText"
+                    style="@style/Widget.App.Reader.OverlayValue"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone"
+                    tools:text="122" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/incScrollSpeedButton"
+                    style="@style/Widget.App.IconButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:contentDescription="@string/auto_scroll_faster"
+                    app:icon="@drawable/ic_add" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/toggleAutoScrollButton"
+                    style="@style/Widget.App.IconButton.Filled"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/spacing_extra_small"
+                    android:contentDescription="@string/auto_scroll_play"
+                    app:icon="@drawable/ic_play_arrow" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/brightnessLayout"
+                style="@style/Widget.App.Reader.OverlayPill"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/screen_margin"
+                android:layout_marginBottom="@dimen/spacing_medium"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <ImageView
+                    android:layout_width="@dimen/icon_size"
+                    android:layout_height="@dimen/icon_size"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_brightness"
+                    app:tint="?attr/colorOnSurfaceVariant" />
+
+                <SeekBar
+                    android:id="@+id/brightnessSeekBar"
+                    style="@style/Widget.App.Reader.BrightnessSeekBar"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:contentDescription="@string/brightness" />
+
+                <TextView
+                    android:id="@+id/brightnessPercentage"
+                    style="@style/Widget.App.Reader.OverlayValue"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    tools:text="35%" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/fullScreenInfoLayout"
+                style="@style/Widget.App.Reader.OverlayPill"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/screen_margin"
+                android:clickable="false"
+                android:focusable="false"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/fullScreenInfoTime"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textAlignment="center"
+                    android:textAppearance="?attr/textAppearanceLabelMedium"
+                    android:textColor="?attr/colorOnSurfaceVariant"
+                    tools:text="14:32" />
+
+                <TextView
+                    android:id="@+id/fullScreenInfoTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxWidth="@dimen/reader_overlay_info_max_width"
+                    android:singleLine="true"
+                    android:textAlignment="center"
+                    android:textAppearance="?attr/textAppearanceTitleSmall"
+                    android:textColor="?attr/colorOnSurface"
+                    tools:text="Clean Architecture" />
+
+                <TextView
+                    android:id="@+id/fullScreenInfoPage"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textAlignment="center"
+                    android:textAppearance="?attr/textAppearanceLabelMedium"
+                    android:textColor="?attr/colorOnSurfaceVariant"
+                    tools:text="Page 42 / 318 · 13%" />
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
