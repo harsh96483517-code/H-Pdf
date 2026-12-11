@@ -44,14 +44,14 @@ public class PdfiumCore {
     private static final int FPDF_SAVE_REMOVE_SECURITY = 3;
 
     static {
-        try {
-            System.loadLibrary("c++_shared");
-            System.loadLibrary("modpng");
-            System.loadLibrary("modft2");
-            System.loadLibrary("modpdfium");
-            System.loadLibrary("jniPdfium");
-        } catch (UnsatisfiedLinkError e) {
-            Log.e(TAG, "Native libraries failed to load - " + e);
+        final String[] libraries = {"c++_shared", "modpng", "modft2", "modpdfium", "jniPdfium"};
+        for (String library : libraries) {
+            try {
+                System.loadLibrary(library);
+            } catch (UnsatisfiedLinkError e) {
+                Log.e(TAG, "Native library failed to load: lib" + library + ".so - " + e);
+                break;
+            }
         }
     }
 

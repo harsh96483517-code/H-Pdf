@@ -8,6 +8,10 @@ on:
 permissions:
   contents: write
 
+env:
+  PACKAGE_NAME: com.harsh.glasspdf
+  ABI: arm64-v8a
+
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -40,34 +44,87 @@ jobs:
       - name: Build tools
         run: sudo apt-get update && sudo apt-get install -y cmake ninja-build git build-essential
 
+      # jni/lib = PDFium inputs, src/main/libs = final .so files that Gradle packages into the APK.
       - name: Cache native libraries
-        id: native-cache
         uses: actions/cache@v4
         with:
           path: |
             PdfiumAndroid/src/main/jni/lib
+            PdfiumAndroid/src/main/libs
             build_dependencies/pdfium_source
             build_dependencies/depot_tools
-          key: native-arm64-${{ hashFiles('build_dependencies/**/*.py', 'build_dependencies/patches/**', 'PdfiumAndroid/src/main/jni/**/*.cpp', 'PdfiumAndroid/src/main/jni/**/*.h') }}
+          key: native-v2-arm64-${{ hashFiles('build_dependencies/**/*.py', 'build_dependencies/patches/**', 'PdfiumAndroid/src/main/jni/Android.mk', 'PdfiumAndroid/src/main/jni/Application.mk', 'PdfiumAndroid/src/main/jni/src/**', 'PdfiumAndroid/src/main/jni/include/**') }}
 
-      - name: Build native libraries (arm64-v8a)
-        if: steps.native-cache.outputs.cache-hit != 'true'
-        run: python3 build_dependencies.py --abi arm64-v8a
+      - name: Ensure native libraries exist
+        run: |
+          JNI_OUT=PdfiumAndroid/src/main/libs/$ABI
+          DEPS=PdfiumAndroid/src/main/jni/lib/$ABI
+          missing_in() { for l in "$@"; do [ -s "$l" ] || return 0; done; return 1; }
+          FINAL=""; for l in libc++_shared.so libjniPdfium.so libmodft2.so libmodpdfium.so libmodpng.so; do FINAL="$FINAL $JNI_OUT/$l"; done
+          INPUTS=""; for l in libc++_shared.so libmodft2.so libmodpdfium.so libmodpng.so; do INPUTS="$INPUTS $DEPS/$l"; done
+          if missing_in $FINAL; then
+            if missing_in $INPUTS; then
+              echo "PDFium inputs missing: full native build"
+              python3 build_dependencies.py --abi $ABI
+            else
+              echo "PDFium inputs cached: rebuilding JNI only"
+              python3 build_dependencies.py --abi $ABI --native-only
+            fi
+          fi
+          echo "--- native libraries ---"
+          ls -la "$JNI_OUT"
+          if missing_in $FINAL; then
+            echo "ERROR: required native libraries are missing in $JNI_OUT"
+            exit 1
+          fi
+
+      - name: Check signing key
+        run: test -s app/debug.keystore
 
       - name: Build debug APK
         run: |
           chmod +x gradlew
-          ./gradlew :app:assembleDebug -Pandroid.injected.build.abi=arm64-v8a --no-daemon
+          ./gradlew :app:assembleDebug --no-daemon --stacktrace
 
-      - name: Show APK files
-        run: find . -name "*.apk" -not -path "*/node_modules/*"
+      - name: Locate and validate APK
+        run: |
+          BT="$ANDROID_HOME/build-tools/36.0.0"
+          APK="$(find app/build -type f -name 'app-debug.apk' | head -1)"
+          if [ -z "$APK" ]; then echo "ERROR: app-debug.apk not found"; find app/build -name '*.apk'; exit 1; fi
+          echo "APK path: $APK"
+          [ -s "$APK" ] || { echo "ERROR: APK is empty"; exit 1; }
+          cp "$APK" HPDF.apk
+          echo "APK size: $(stat -c %s HPDF.apk) bytes"
 
-      - name: Rename APK
-        run: cp app/build/intermediates/apk/debug/app-debug.apk HPDF.apk
+          echo "--- zip integrity ---"
+          unzip -tq HPDF.apk
+
+          echo "--- signature ---"
+          "$BT/apksigner" verify --verbose --print-certs HPDF.apk | tee sig.txt | head -12
+          grep -q "Verifies" sig.txt || { echo "ERROR: signature invalid"; exit 1; }
+
+          echo "--- alignment (4 KB) ---"
+          "$BT/zipalign" -c -v 4 HPDF.apk | tail -2
+          echo "--- alignment (16 KB, informational) ---"
+          "$BT/zipalign" -c -P 16 -v 4 HPDF.apk | tail -2 || echo "note: not 16 KB aligned (fine on 4 KB devices)"
+
+          echo "--- manifest ---"
+          "$BT/aapt2" dump badging HPDF.apk > badging.txt
+          grep -E "^package:|sdkVersion|targetSdkVersion|native-code|testOnly|application-debuggable" badging.txt || true
+          grep -q "package: name='$PACKAGE_NAME'" badging.txt || { echo "ERROR: wrong package name"; exit 1; }
+          if grep -q "testOnly" badging.txt; then echo "ERROR: APK is testOnly"; exit 1; fi
+
+          echo "--- native libs inside APK ---"
+          unzip -l HPDF.apk | grep "lib/" || true
+          for l in libc++_shared.so libmodpng.so libmodft2.so libmodpdfium.so libjniPdfium.so; do
+            unzip -l HPDF.apk | grep -q "lib/$ABI/$l" || { echo "ERROR: $l missing for $ABI in APK"; exit 1; }
+          done
+          unzip -l HPDF.apk | grep -q "classes.dex" || { echo "ERROR: no dex"; exit 1; }
+          echo "APK validation passed"
 
       - uses: actions/upload-artifact@v4
         with:
-          name: HPDF-debug-apk
+          name: HPDF-ARM64-APK
           path: HPDF.apk
           if-no-files-found: error
 
