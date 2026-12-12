@@ -1,17 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Reader menu icon pill: liquid glass, tinted when selected. -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_selected="true">
         <layer-list>
             <item>
                 <shape>
-                    <corners android:radius="@dimen/corner_full" />
+                    <corners android:radius="@dimen/corner_icon_tile" />
                     <solid android:color="?attr/colorSecondaryContainer" />
                 </shape>
             </item>
             <item>
                 <shape>
-                    <corners android:radius="@dimen/corner_full" />
-                    <stroke android:width="1dp" android:color="@color/glass_rim" />
+                    <corners android:radius="@dimen/corner_icon_tile" />
+                    <stroke android:width="1dp" android:color="@color/glass_rim_bright" />
                 </shape>
             </item>
         </layer-list>
@@ -27,13 +28,23 @@
             <item>
                 <shape>
                     <corners android:radius="@dimen/corner_full" />
-                    <gradient android:angle="270" android:endColor="#00FFFFFF" android:startColor="#66FFFFFF" android:type="linear" />
+                    <gradient android:angle="270" android:endColor="#00FFFFFF" android:startColor="#5CFFFFFF" android:type="linear" />
                 </shape>
             </item>
             <item>
                 <shape>
                     <corners android:radius="@dimen/corner_full" />
                     <stroke android:width="1dp" android:color="@color/glass_rim" />
+                </shape>
+            </item>
+            <item
+                android:bottom="1dp"
+                android:left="1dp"
+                android:right="1dp"
+                android:top="1dp">
+                <shape>
+                    <corners android:radius="@dimen/corner_full" />
+                    <stroke android:width="1dp" android:color="@color/glass_rim_bright" />
                 </shape>
             </item>
         </layer-list>

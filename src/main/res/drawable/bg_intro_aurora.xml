@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Soft coloured glow behind the welcome pages so the glass has something to refract. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape>
+            <solid android:color="?attr/colorSurface" />
+        </shape>
+    </item>
+    <item>
+        <shape>
+            <gradient
+                android:centerX="0.15"
+                android:centerY="0.10"
+                android:endColor="#007C3AED"
+                android:gradientRadius="75%p"
+                android:startColor="#547C3AED"
+                android:type="radial" />
+        </shape>
+    </item>
+    <item>
+        <shape>
+            <gradient
+                android:centerX="0.92"
+                android:centerY="0.42"
+                android:endColor="#002279E3"
+                android:gradientRadius="70%p"
+                android:startColor="#442279E3"
+                android:type="radial" />
+        </shape>
+    </item>
+    <item>
+        <shape>
+            <gradient
+                android:centerX="0.25"
+                android:centerY="0.95"
+                android:endColor="#0014B8A6"
+                android:gradientRadius="65%p"
+                android:startColor="#3314B8A6"
+                android:type="radial" />
+        </shape>
+    </item>
+</layer-list>

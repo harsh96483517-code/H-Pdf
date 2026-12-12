@@ -13,10 +13,8 @@ object GlassSheet {
     fun apply(dialog: BottomSheetDialog) {
         dialog.findViewById<View>(com.google.android.material.R.id.design_bottom_sheet)?.background =
             AppCompatResources.getDrawable(dialog.context, R.drawable.bg_glass_sheet)
-        // Lighter dim so the screen behind the sheet stays visible through the glass.
-        dialog.window?.setDimAmount(0.12f)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            dialog.window?.setBackgroundBlurRadius(100)
+            dialog.window?.setBackgroundBlurRadius(120)
         }
     }
 }

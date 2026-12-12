@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icon tile: tinted liquid glass. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape>
+            <corners android:radius="@dimen/corner_icon_tile" />
+            <solid android:color="?attr/colorPrimaryContainer" />
+        </shape>
+    </item>
+    <item>
+        <shape>
+            <corners android:radius="@dimen/corner_icon_tile" />
+            <gradient android:angle="270" android:endColor="#00FFFFFF" android:startColor="#59FFFFFF" android:type="linear" />
+        </shape>
+    </item>
+    <item>
+        <shape>
+            <corners android:radius="@dimen/corner_icon_tile" />
+            <stroke android:width="1dp" android:color="@color/glass_rim_bright" />
+        </shape>
+    </item>
+</layer-list>

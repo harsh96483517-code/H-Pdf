@@ -172,7 +172,6 @@ class HomeActivity : AppCompatActivity(), HomeItemFunctions {
         }
         binding = ActivityHomeBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        hideStatusBar()
         DebugRootDescription.attachLayoutDirection(binding.root)
         setupWindowChrome()
         val initialAccess = createCoreServices()
@@ -254,15 +253,41 @@ class HomeActivity : AppCompatActivity(), HomeItemFunctions {
 
     private fun setupWindowChrome() {
         WindowChrome.matchSystemBarIcons(this, window)
+        hideStatusBar()
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { view, insets ->
             val bars = insets.getInsets(
                 WindowInsetsCompat.Type.navigationBars() or WindowInsetsCompat.Type.displayCutout()
             )
             view.updatePadding(left = bars.left, right = bars.right, bottom = bars.bottom)
-            val topInset = insets.getInsets(WindowInsetsCompat.Type.statusBars()).top
+            // The status bar is hidden, so only a camera cut-out (if any) pushes the header down.
+            val topInset = insets.getInsets(
+                WindowInsetsCompat.Type.statusBars() or WindowInsetsCompat.Type.displayCutout()
+            ).top
             binding.appBarLayout.updatePadding(top = topInset)
             binding.homeStatusBarScrim.updateLayoutParams { height = topInset }
             insets
+        }
+    }
+
+    /** Hides the system clock / battery strip on the home screen. A swipe from the top still shows it briefly. */
+    private fun hideStatusBar() {
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.P) {
+            window.attributes = window.attributes.also {
+                it.layoutInDisplayCutoutMode =
+                    android.view.WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+            }
+        }
+        val controller = androidx.core.view.WindowInsetsControllerCompat(window, window.decorView)
+        controller.systemBarsBehavior =
+            androidx.core.view.WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+        controller.hide(WindowInsetsCompat.Type.statusBars())
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) {
+            androidx.core.view.WindowInsetsControllerCompat(window, window.decorView)
+                .hide(WindowInsetsCompat.Type.statusBars())
         }
     }
 
@@ -475,35 +500,7 @@ class HomeActivity : AppCompatActivity(), HomeItemFunctions {
         }
     }
 
-    private fun hideStatusBar() {
-        val controller = androidx.core.view.WindowInsetsControllerCompat(window, window.decorView)
-        controller.systemBarsBehavior =
-            androidx.core.view.WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
-        controller.hide(androidx.core.view.WindowInsetsCompat.Type.statusBars())
-    }
-
-    override fun onWindowFocusChanged(hasFocus: Boolean) {
-        super.onWindowFocusChanged(hasFocus)
-        if (hasFocus) hideStatusBar()
-    }
-
-    private fun applyGlassSearchBar() {
-        val shape = binding.searchBar.background as? com.google.android.material.shape.MaterialShapeDrawable ?: return
-        val surface = com.google.android.material.color.MaterialColors.getColor(
-            binding.searchBar, com.google.android.material.R.attr.colorSurface, android.graphics.Color.WHITE
-        )
-        val rim = com.google.android.material.color.MaterialColors.getColor(
-            binding.searchBar, com.google.android.material.R.attr.colorOutlineVariant, android.graphics.Color.GRAY
-        )
-        shape.fillColor = android.content.res.ColorStateList.valueOf(
-            androidx.core.graphics.ColorUtils.setAlphaComponent(surface, 150)
-        )
-        shape.setStroke(resources.displayMetrics.density, rim)
-        shape.elevation = 0f
-    }
-
     private fun setupOpenFab() {
-        applyGlassSearchBar()
         binding.homeGlassBar.setContent {
             HomeGlassBar(
                 pager = binding.homePager,
@@ -695,8 +692,6 @@ class HomeActivity : AppCompatActivity(), HomeItemFunctions {
     }
 
     private fun setupSearch() {
-        binding.searchView.setupWithSearchBar(binding.searchBar)
-
         searchResultsAdapter = LibraryAdapter(
             coverCache = coverCache,
             scope = lifecycleScope,

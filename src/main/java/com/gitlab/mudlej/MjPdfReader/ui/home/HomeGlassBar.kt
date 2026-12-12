@@ -6,7 +6,8 @@ package com.gitlab.mudlej.MjPdfReader.ui.home
 import androidx.annotation.DrawableRes
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.MutableTransitionState
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -14,10 +15,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.animation.shrinkVertically
-import androidx.compose.animation.slideInVertically
 import androidx.compose.ui.graphics.TransformOrigin
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.mutableStateOf
@@ -158,24 +156,27 @@ fun HomeGlassBar(
         var menuOpen by remember { mutableStateOf(false) }
 
         // The bar view grows to the whole screen while the menu is open, so nothing is cut off.
+        // On close it waits for the exit animation before the view shrinks back.
         LaunchedEffect(menuOpen) {
             if (menuOpen) {
                 onMenuToggle(true)
             } else {
-                kotlinx.coroutines.delay(320) // let the closing animation finish first
+                kotlinx.coroutines.delay(280L)
                 onMenuToggle(false)
             }
         }
 
-        AnimatedVisibility(
-            visible = menuOpen,
-            enter = fadeIn(tween(220)),
-            exit = fadeOut(tween(180)),
-        ) {
+        // The screen dims smoothly, and the menu closes when the dim area is tapped.
+        val scrimAlpha by animateFloatAsState(
+            targetValue = if (menuOpen) 0.32f else 0f,
+            animationSpec = tween(durationMillis = 260),
+            label = "menuScrim",
+        )
+        if (scrimAlpha > 0.001f || menuOpen) {
             Box(
                 Modifier
                     .fillMaxSize()
-                    .background(Color.Black.copy(alpha = 0.30f))
+                    .background(Color.Black.copy(alpha = scrimAlpha))
                     .clickable(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = null,
@@ -191,52 +192,75 @@ fun HomeGlassBar(
             horizontalAlignment = Alignment.End,
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            // Glass menu that grows out of the + button, items drop in one after another.
+            // Glass menu that opens from the + button: open, images to PDF and all PDF tools.
+            // It grows out of the + button (bottom right), and the entries slide in one after another.
             AnimatedVisibility(
                 visible = menuOpen,
-                enter = fadeIn(tween(140)) +
+                enter = fadeIn(tween(180)) +
                     scaleIn(
-                        animationSpec = spring(dampingRatio = 0.62f, stiffness = Spring.StiffnessMediumLow),
-                        initialScale = 0.25f,
+                        initialScale = 0.35f,
                         transformOrigin = TransformOrigin(1f, 1f),
+                        animationSpec = spring(dampingRatio = 0.62f, stiffness = Spring.StiffnessMediumLow),
                     ) +
                     expandVertically(
-                        animationSpec = spring(dampingRatio = 0.8f, stiffness = Spring.StiffnessMediumLow),
                         expandFrom = Alignment.Bottom,
+                        animationSpec = spring(dampingRatio = 0.8f, stiffness = Spring.StiffnessMediumLow),
                     ),
-                exit = fadeOut(tween(120)) +
+                exit = fadeOut(tween(140)) +
                     scaleOut(
-                        animationSpec = tween(180),
                         targetScale = 0.4f,
                         transformOrigin = TransformOrigin(1f, 1f),
+                        animationSpec = tween(180),
                     ) +
-                    shrinkVertically(tween(180), shrinkTowards = Alignment.Bottom),
+                    shrinkVertically(shrinkTowards = Alignment.Bottom, animationSpec = tween(180)),
             ) {
                 Column(
                     Modifier
                         .drawBackdrop(
                             backdrop = backdrop,
-                            shape = { RoundedCornerShape(28.dp) },
+                            shape = { RoundedCornerShape(30.dp) },
                             effects = {
                                 vibrancy()
-                                blur(8f.dp.toPx())
-                                lens(12f.dp.toPx(), 24f.dp.toPx())
+                                blur(10f.dp.toPx())
+                                lens(14f.dp.toPx(), 28f.dp.toPx())
                             },
-                            onDrawSurface = { drawRect(surface.copy(alpha = 0.66f)) },
+                            onDrawSurface = {
+                                drawRect(surface.copy(alpha = 0.60f))
+                                // Bright lip along the top edge, like the rest of the glass.
+                                drawRect(
+                                    androidx.compose.ui.graphics.Brush.verticalGradient(
+                                        colors = listOf(Color.White.copy(alpha = 0.26f), Color.Transparent),
+                                        endY = size.height * 0.35f,
+                                    )
+                                )
+                            },
                         )
                         .heightIn(max = 470.dp)
                         .verticalScroll(rememberScrollState())
                         .padding(vertical = 8.dp)
                 ) {
                     actions.forEachIndexed { index, action ->
-                        val shown = remember { MutableTransitionState(false).apply { targetState = true } }
-                        AnimatedVisibility(
-                            visibleState = shown,
-                            enter = fadeIn(tween(200, delayMillis = 60 + index * 32)) +
-                                slideInVertically(
-                                    animationSpec = tween(260, delayMillis = 60 + index * 32),
-                                    initialOffsetY = { it / 2 },
-                                ),
+                        // Each row fades and slides up a little later than the one before it.
+                        var shown by remember { mutableStateOf(false) }
+                        LaunchedEffect(Unit) {
+                            kotlinx.coroutines.delay(60L + index * 28L)
+                            shown = true
+                        }
+                        val rowAlpha by animateFloatAsState(
+                            targetValue = if (shown) 1f else 0f,
+                            animationSpec = tween(220),
+                            label = "menuRowAlpha",
+                        )
+                        val rowShift by animateFloatAsState(
+                            targetValue = if (shown) 0f else 14f,
+                            animationSpec = tween(260),
+                            label = "menuRowShift",
+                        )
+                        Box(
+                            Modifier.graphicsLayer {
+                                alpha = rowAlpha
+                                translationY = rowShift.dp.toPx()
+                            }
                         ) {
                             GlassMenuItem(action.label, action.icon, onSurface) {
                                 menuOpen = false
@@ -250,13 +274,8 @@ fun HomeGlassBar(
             // + button, tinted glass.
             val plusTurn by animateFloatAsState(
                 targetValue = if (menuOpen) 135f else 0f,
-                animationSpec = spring(dampingRatio = 0.5f, stiffness = Spring.StiffnessMedium),
+                animationSpec = spring(dampingRatio = 0.55f, stiffness = Spring.StiffnessMediumLow),
                 label = "plusTurn",
-            )
-            val plusScale by animateFloatAsState(
-                targetValue = if (menuOpen) 0.92f else 1f,
-                animationSpec = spring(dampingRatio = 0.4f, stiffness = Spring.StiffnessMedium),
-                label = "plusScale",
             )
             Box(
                 Modifier
@@ -274,10 +293,6 @@ fun HomeGlassBar(
                         },
                     )
                     .size(60.dp)
-                    .graphicsLayer {
-                        scaleX = plusScale
-                        scaleY = plusScale
-                    }
                     .combinedClickable(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = null,

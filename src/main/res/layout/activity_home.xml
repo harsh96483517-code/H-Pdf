@@ -46,7 +46,6 @@
             android:layout_height="wrap_content"
             app:layout_scrollFlags="scroll|enterAlways|snap|snapMargins">
 
-
             <com.google.android.material.appbar.MaterialToolbar
                 android:id="@+id/selectionToolbar"
                 style="@style/Widget.App.Home.SelectionBar"
@@ -75,9 +74,8 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:hint="@string/home_search_hint"
-        app:backgroundTint="?attr/colorSurface"
-        app:dividerVisible="false"
-        app:layout_anchor="@id/searchBar">
+        app:backgroundTint="@color/glass_search_fill"
+        app:dividerVisible="false">
 
         <FrameLayout
             android:layout_width="match_parent"
@@ -122,17 +120,6 @@
         android:contentDescription="@string/home_open_pdf"
         android:visibility="gone"
         app:srcCompat="@drawable/ic_add" />
-
-    <!-- Invisible anchor over the round search button: search pops up from there. -->
-    <com.google.android.material.search.SearchBar
-        android:id="@+id/searchBar"
-        android:layout_width="68dp"
-        android:layout_height="68dp"
-        android:layout_gravity="bottom|end"
-        android:layout_marginEnd="20dp"
-        android:layout_marginBottom="12dp"
-        android:alpha="0"
-        android:hint="@string/home_search_hint" />
 
     <ImageButton
         android:id="@+id/homeMenuButton"
