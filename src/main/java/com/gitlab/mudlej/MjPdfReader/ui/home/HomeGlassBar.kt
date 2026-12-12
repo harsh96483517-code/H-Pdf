@@ -5,6 +5,17 @@ package com.gitlab.mudlej.MjPdfReader.ui.home
 
 import androidx.annotation.DrawableRes
 import androidx.appcompat.content.res.AppCompatResources
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.MutableTransitionState
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.slideInVertically
+import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
@@ -16,6 +27,8 @@ import kotlin.math.roundToInt
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -25,6 +38,9 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -80,11 +96,10 @@ fun HomeGlassBar(
     titles: List<String>,
     @DrawableRes icons: List<Int>,
     fabDescription: String,
-    openPdfLabel: String,
-    imagesToPdfLabel: String,
-    onOpenPdf: () -> Unit,
+    actions: List<GlassAction>,
     onOpenPdfIncognito: () -> Unit,
-    onImagesToPdf: () -> Unit,
+    onSearch: () -> Unit,
+    onMenuToggle: (Boolean) -> Unit,
 ) {
     val hostView = LocalView.current
     val surface = Color(MaterialColors.getColor(hostView, com.google.android.material.R.attr.colorSurface, android.graphics.Color.WHITE))
@@ -142,6 +157,32 @@ fun HomeGlassBar(
 
         var menuOpen by remember { mutableStateOf(false) }
 
+        // The bar view grows to the whole screen while the menu is open, so nothing is cut off.
+        LaunchedEffect(menuOpen) {
+            if (menuOpen) {
+                onMenuToggle(true)
+            } else {
+                kotlinx.coroutines.delay(320) // let the closing animation finish first
+                onMenuToggle(false)
+            }
+        }
+
+        AnimatedVisibility(
+            visible = menuOpen,
+            enter = fadeIn(tween(220)),
+            exit = fadeOut(tween(180)),
+        ) {
+            Box(
+                Modifier
+                    .fillMaxSize()
+                    .background(Color.Black.copy(alpha = 0.30f))
+                    .clickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null,
+                    ) { menuOpen = false }
+            )
+        }
+
         Column(
             Modifier
                 .align(Alignment.BottomCenter)
@@ -150,8 +191,27 @@ fun HomeGlassBar(
             horizontalAlignment = Alignment.End,
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            // Small glass menu that opens from the + button.
-            if (menuOpen) {
+            // Glass menu that grows out of the + button, items drop in one after another.
+            AnimatedVisibility(
+                visible = menuOpen,
+                enter = fadeIn(tween(140)) +
+                    scaleIn(
+                        animationSpec = spring(dampingRatio = 0.62f, stiffness = Spring.StiffnessMediumLow),
+                        initialScale = 0.25f,
+                        transformOrigin = TransformOrigin(1f, 1f),
+                    ) +
+                    expandVertically(
+                        animationSpec = spring(dampingRatio = 0.8f, stiffness = Spring.StiffnessMediumLow),
+                        expandFrom = Alignment.Bottom,
+                    ),
+                exit = fadeOut(tween(120)) +
+                    scaleOut(
+                        animationSpec = tween(180),
+                        targetScale = 0.4f,
+                        transformOrigin = TransformOrigin(1f, 1f),
+                    ) +
+                    shrinkVertically(tween(180), shrinkTowards = Alignment.Bottom),
+            ) {
                 Column(
                     Modifier
                         .drawBackdrop(
@@ -162,23 +222,42 @@ fun HomeGlassBar(
                                 blur(8f.dp.toPx())
                                 lens(12f.dp.toPx(), 24f.dp.toPx())
                             },
-                            onDrawSurface = { drawRect(surface.copy(alpha = 0.62f)) },
+                            onDrawSurface = { drawRect(surface.copy(alpha = 0.66f)) },
                         )
+                        .heightIn(max = 470.dp)
+                        .verticalScroll(rememberScrollState())
                         .padding(vertical = 8.dp)
                 ) {
-                    GlassMenuItem(openPdfLabel, onSurface) {
-                        menuOpen = false
-                        onOpenPdf()
-                    }
-                    GlassMenuItem(imagesToPdfLabel, onSurface) {
-                        menuOpen = false
-                        onImagesToPdf()
+                    actions.forEachIndexed { index, action ->
+                        val shown = remember { MutableTransitionState(false).apply { targetState = true } }
+                        AnimatedVisibility(
+                            visibleState = shown,
+                            enter = fadeIn(tween(200, delayMillis = 60 + index * 32)) +
+                                slideInVertically(
+                                    animationSpec = tween(260, delayMillis = 60 + index * 32),
+                                    initialOffsetY = { it / 2 },
+                                ),
+                        ) {
+                            GlassMenuItem(action.label, action.icon, onSurface) {
+                                menuOpen = false
+                                action.onClick()
+                            }
+                        }
                     }
                 }
             }
 
             // + button, tinted glass.
-            val plusTurn by animateFloatAsState(if (menuOpen) 45f else 0f, label = "plusTurn")
+            val plusTurn by animateFloatAsState(
+                targetValue = if (menuOpen) 135f else 0f,
+                animationSpec = spring(dampingRatio = 0.5f, stiffness = Spring.StiffnessMedium),
+                label = "plusTurn",
+            )
+            val plusScale by animateFloatAsState(
+                targetValue = if (menuOpen) 0.92f else 1f,
+                animationSpec = spring(dampingRatio = 0.4f, stiffness = Spring.StiffnessMedium),
+                label = "plusScale",
+            )
             Box(
                 Modifier
                     .drawBackdrop(
@@ -195,6 +274,10 @@ fun HomeGlassBar(
                         },
                     )
                     .size(60.dp)
+                    .graphicsLayer {
+                        scaleX = plusScale
+                        scaleY = plusScale
+                    }
                     .combinedClickable(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = null,
@@ -215,11 +298,16 @@ fun HomeGlassBar(
                 )
             }
 
+            Row(
+                Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
             // Tab bar: tap a tab, or drag the glass lens across tabs.
             Box(
                 Modifier
-                    .fillMaxWidth()
-                    .height(72.dp)
+                    .weight(1f)
+                    .height(68.dp)
                     .drawBackdrop(
                         backdrop = backdrop,
                         shape = { CircleShape },
@@ -318,25 +406,63 @@ fun HomeGlassBar(
                     }
                 }
             }
+
+            // Search: a separate round glass button next to the dock.
+            Box(
+                Modifier
+                    .size(68.dp)
+                    .drawBackdrop(
+                        backdrop = backdrop,
+                        shape = { CircleShape },
+                        effects = {
+                            vibrancy()
+                            blur(8f.dp.toPx())
+                            lens(16f.dp.toPx(), 32f.dp.toPx())
+                        },
+                        onDrawSurface = { drawRect(surface.copy(alpha = 0.6f)) },
+                    )
+                    .combinedClickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null,
+                        onClick = onSearch,
+                    ),
+                contentAlignment = Alignment.Center,
+            ) {
+                DrawableIcon(
+                    res = com.gitlab.mudlej.MjPdfReader.R.drawable.ic_search,
+                    tint = onSurface,
+                    modifier = Modifier.size(26.dp),
+                )
+            }
+            }
         }
     }
 }
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun GlassMenuItem(label: String, color: Color, onClick: () -> Unit) {
-    BasicText(
-        text = label,
-        modifier = Modifier
+private fun GlassMenuItem(label: String, @DrawableRes icon: Int, color: Color, onClick: () -> Unit) {
+    Row(
+        Modifier
             .combinedClickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
                 onClick = onClick,
             )
-            .padding(horizontal = 22.dp, vertical = 14.dp),
-        style = TextStyle(color = color, fontSize = 15.sp, fontWeight = FontWeight.Medium),
-    )
+            .padding(horizontal = 20.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        DrawableIcon(res = icon, tint = color, modifier = Modifier.size(22.dp))
+        BasicText(
+            text = label,
+            style = TextStyle(color = color, fontSize = 15.sp, fontWeight = FontWeight.Medium),
+        )
+    }
 }
+
+/** One entry of the + menu. */
+class GlassAction(val label: String, @DrawableRes val icon: Int, val onClick: () -> Unit)
 
 /** Draws a regular Android drawable (vector or bitmap) tinted with [tint]. */
 @Composable

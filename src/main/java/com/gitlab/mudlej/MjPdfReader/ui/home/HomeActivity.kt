@@ -130,6 +130,8 @@ class HomeActivity : AppCompatActivity(), HomeItemFunctions {
             showWhatsNewOnFirstRun()
         }
 
+    private val tools = HomeToolsController(this)
+
     private val imagesPicker =
         registerForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(200)) { uris ->
             if (uris.isNotEmpty()) askImagesPdfName(uris)
@@ -170,6 +172,7 @@ class HomeActivity : AppCompatActivity(), HomeItemFunctions {
         }
         binding = ActivityHomeBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        hideStatusBar()
         DebugRootDescription.attachLayoutDirection(binding.root)
         setupWindowChrome()
         val initialAccess = createCoreServices()
@@ -414,17 +417,12 @@ class HomeActivity : AppCompatActivity(), HomeItemFunctions {
             hasFullAccess = { permissionManager.hasFullAccess() },
             onScanLocations = { scanSetupDialog.show() },
             onImagesToPdf = { launchImagesPicker() },
+            onPdfTools = { tools.showTools() },
+            onBackup = { tools.showBackup() },
+            onReadingTime = { tools.showReadingTime() },
         )
         onBackPressedDispatcher.addCallback(this, homeBackCallback)
-        binding.searchBar.inflateMenu(R.menu.home_search_bar)
-        binding.searchBar.setOnMenuItemClickListener { menuItem ->
-            if (menuItem.itemId == R.id.homeMenuOption) {
-                menuDialog.show()
-                true
-            } else {
-                false
-            }
-        }
+        binding.homeMenuButton.setOnClickListener { menuDialog.show() }
     }
 
     private fun askImagesPdfName(images: List<Uri>) {
@@ -477,6 +475,18 @@ class HomeActivity : AppCompatActivity(), HomeItemFunctions {
         }
     }
 
+    private fun hideStatusBar() {
+        val controller = androidx.core.view.WindowInsetsControllerCompat(window, window.decorView)
+        controller.systemBarsBehavior =
+            androidx.core.view.WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+        controller.hide(androidx.core.view.WindowInsetsCompat.Type.statusBars())
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) hideStatusBar()
+    }
+
     private fun applyGlassSearchBar() {
         val shape = binding.searchBar.background as? com.google.android.material.shape.MaterialShapeDrawable ?: return
         val surface = com.google.android.material.color.MaterialColors.getColor(
@@ -504,11 +514,25 @@ class HomeActivity : AppCompatActivity(), HomeItemFunctions {
                 ),
                 icons = listOf(R.drawable.ic_history, R.drawable.ic_book_bookmark, R.drawable.ic_folder),
                 fabDescription = getString(R.string.home_open_pdf),
-                openPdfLabel = getString(R.string.home_open_pdf),
-                imagesToPdfLabel = getString(R.string.images_to_pdf),
-                onOpenPdf = { binding.openPdfFab.performClick() },
+                actions = listOf(
+                    GlassAction(getString(R.string.home_open_pdf), R.drawable.ic_open_pdf) { binding.openPdfFab.performClick() },
+                    GlassAction(getString(R.string.images_to_pdf), R.drawable.ic_images_to_pdf) { launchImagesPicker() },
+                    GlassAction("Extract pages", R.drawable.ic_tool_extract) { tools.extractPages() },
+                    GlassAction("Delete pages", R.drawable.ic_tool_delete) { tools.deletePages() },
+                    GlassAction("Reverse page order", R.drawable.ic_tool_reverse) { tools.reverseOrder() },
+                    GlassAction("Merge PDFs", R.drawable.ic_tool_merge) { tools.mergePdfs() },
+                    GlassAction("Protect with password", R.drawable.ic_tool_lock) { tools.protectPdf() },
+                    GlassAction("Export pages as PNG", R.drawable.ic_images_to_pdf) { tools.exportPng() },
+                    GlassAction("Export pages as JPEG", R.drawable.ic_images_to_pdf) { tools.exportJpeg() },
+                ),
                 onOpenPdfIncognito = { binding.openPdfFab.performLongClick() },
-                onImagesToPdf = { launchImagesPicker() },
+                onSearch = { binding.searchView.show() },
+                onMenuToggle = { open ->
+                    val params = binding.homeGlassBar.layoutParams
+                    params.height = if (open) android.view.ViewGroup.LayoutParams.MATCH_PARENT
+                    else resources.getDimensionPixelSize(R.dimen.home_glass_bar_height)
+                    binding.homeGlassBar.layoutParams = params
+                },
             )
         }
         binding.openPdfFab.setOnClickListener { launchPdfPicker(pdfPicker) }
