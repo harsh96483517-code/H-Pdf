@@ -84,14 +84,14 @@ class HomeSelectionController(
     private fun showSelectionToolbar() {
         applyContextVisibility(binding.selectionToolbar.menu)
         toolbarActive = true
-        binding.searchBar.visibility = View.INVISIBLE
+        binding.homeMenuButton.visibility = View.INVISIBLE
         binding.selectionToolbar.visibility = View.VISIBLE
     }
 
     private fun hideSelectionToolbar() {
         toolbarActive = false
         binding.selectionToolbar.visibility = View.GONE
-        binding.searchBar.visibility = View.VISIBLE
+        binding.homeMenuButton.visibility = View.VISIBLE
     }
 
     private fun endSelection() {

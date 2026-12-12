@@ -87,6 +87,7 @@ fun HomeGlassBar(
     fabDescription: String,
     actions: List<GlassAction>,
     onOpenPdfIncognito: () -> Unit,
+    onSearch: () -> Unit,
     onMenuToggle: (Boolean) -> Unit,
 ) {
     val hostView = LocalView.current
@@ -233,11 +234,16 @@ fun HomeGlassBar(
                 )
             }
 
+            Row(
+                Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
             // Tab bar: tap a tab, or drag the glass lens across tabs.
             Box(
                 Modifier
-                    .fillMaxWidth()
-                    .height(72.dp)
+                    .weight(1f)
+                    .height(68.dp)
                     .drawBackdrop(
                         backdrop = backdrop,
                         shape = { CircleShape },
@@ -335,6 +341,35 @@ fun HomeGlassBar(
                         }
                     }
                 }
+            }
+
+            // Search: a separate round glass button next to the dock.
+            Box(
+                Modifier
+                    .size(68.dp)
+                    .drawBackdrop(
+                        backdrop = backdrop,
+                        shape = { CircleShape },
+                        effects = {
+                            vibrancy()
+                            blur(8f.dp.toPx())
+                            lens(16f.dp.toPx(), 32f.dp.toPx())
+                        },
+                        onDrawSurface = { drawRect(surface.copy(alpha = 0.6f)) },
+                    )
+                    .combinedClickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null,
+                        onClick = onSearch,
+                    ),
+                contentAlignment = Alignment.Center,
+            ) {
+                DrawableIcon(
+                    res = com.gitlab.mudlej.MjPdfReader.R.drawable.ic_search,
+                    tint = onSurface,
+                    modifier = Modifier.size(26.dp),
+                )
+            }
             }
         }
     }

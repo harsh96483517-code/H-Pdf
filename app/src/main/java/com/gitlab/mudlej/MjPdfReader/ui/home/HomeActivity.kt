@@ -421,15 +421,7 @@ class HomeActivity : AppCompatActivity(), HomeItemFunctions {
             onReadingTime = { tools.showReadingTime() },
         )
         onBackPressedDispatcher.addCallback(this, homeBackCallback)
-        binding.searchBar.inflateMenu(R.menu.home_search_bar)
-        binding.searchBar.setOnMenuItemClickListener { menuItem ->
-            if (menuItem.itemId == R.id.homeMenuOption) {
-                menuDialog.show()
-                true
-            } else {
-                false
-            }
-        }
+        binding.homeMenuButton.setOnClickListener { menuDialog.show() }
     }
 
     private fun askImagesPdfName(images: List<Uri>) {
@@ -521,6 +513,7 @@ class HomeActivity : AppCompatActivity(), HomeItemFunctions {
                     GlassAction("Export pages as JPEG", R.drawable.ic_images_to_pdf) { tools.exportJpeg() },
                 ),
                 onOpenPdfIncognito = { binding.openPdfFab.performLongClick() },
+                onSearch = { binding.searchView.show() },
                 onMenuToggle = { open ->
                     val params = binding.homeGlassBar.layoutParams
                     params.height = if (open) android.view.ViewGroup.LayoutParams.MATCH_PARENT
