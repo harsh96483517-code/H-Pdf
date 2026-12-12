@@ -16,6 +16,8 @@ import kotlin.math.roundToInt
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -85,6 +87,7 @@ fun HomeGlassBar(
     fabDescription: String,
     actions: List<GlassAction>,
     onOpenPdfIncognito: () -> Unit,
+    onMenuToggle: (Boolean) -> Unit,
 ) {
     val hostView = LocalView.current
     val surface = Color(MaterialColors.getColor(hostView, com.google.android.material.R.attr.colorSurface, android.graphics.Color.WHITE))
@@ -142,6 +145,21 @@ fun HomeGlassBar(
 
         var menuOpen by remember { mutableStateOf(false) }
 
+        // The bar view grows to the whole screen while the menu is open, so nothing is cut off.
+        LaunchedEffect(menuOpen) { onMenuToggle(menuOpen) }
+
+        if (menuOpen) {
+            Box(
+                Modifier
+                    .fillMaxSize()
+                    .background(Color.Black.copy(alpha = 0.28f))
+                    .clickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null,
+                    ) { menuOpen = false }
+            )
+        }
+
         Column(
             Modifier
                 .align(Alignment.BottomCenter)
@@ -164,7 +182,7 @@ fun HomeGlassBar(
                             },
                             onDrawSurface = { drawRect(surface.copy(alpha = 0.66f)) },
                         )
-                        .heightIn(max = 380.dp)
+                        .heightIn(max = 470.dp)
                         .verticalScroll(rememberScrollState())
                         .padding(vertical = 8.dp)
                 ) {

@@ -521,6 +521,12 @@ class HomeActivity : AppCompatActivity(), HomeItemFunctions {
                     GlassAction("Export pages as JPEG", R.drawable.ic_images_to_pdf) { tools.exportJpeg() },
                 ),
                 onOpenPdfIncognito = { binding.openPdfFab.performLongClick() },
+                onMenuToggle = { open ->
+                    val params = binding.homeGlassBar.layoutParams
+                    params.height = if (open) android.view.ViewGroup.LayoutParams.MATCH_PARENT
+                    else resources.getDimensionPixelSize(R.dimen.home_glass_bar_height)
+                    binding.homeGlassBar.layoutParams = params
+                },
             )
         }
         binding.openPdfFab.setOnClickListener { launchPdfPicker(pdfPicker) }

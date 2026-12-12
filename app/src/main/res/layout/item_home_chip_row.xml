@@ -8,84 +8,108 @@
     android:layout_height="wrap_content"
     android:orientation="vertical">
 
-    <LinearLayout
+    <!-- One pill dock: all status filters in a single glass row. -->
+    <HorizontalScrollView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:baselineAligned="false"
-        android:orientation="horizontal">
+        android:background="@drawable/bg_glass_pill"
+        android:fillViewport="true"
+        android:overScrollMode="never"
+        android:scrollbars="none">
 
-        <com.google.android.material.chip.Chip
-            android:id="@+id/chipAllFiles"
-            style="@style/Widget.App.Home.StatusChip"
-            app:chipBackgroundColor="@color/chip_glass_bg"
-            app:chipCornerRadius="100dp"
-            app:chipIcon="@drawable/ic_folder"
-            app:chipIconVisible="true"
-            app:chipStrokeColor="@color/glass_rim"
-            app:chipStrokeWidth="1dp"
-            android:text="@string/home_chip_all_files" />
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:baselineAligned="false"
+            android:gravity="center"
+            android:minWidth="0dp"
+            android:orientation="horizontal"
+            android:padding="4dp">
 
-        <com.google.android.material.chip.Chip
-            android:id="@+id/chipToRead"
-            style="@style/Widget.App.Home.StatusChip"
-            app:chipBackgroundColor="@color/chip_glass_bg"
-            app:chipCornerRadius="100dp"
-            app:chipIcon="@drawable/ic_bookmark_outline"
-            app:chipIconVisible="true"
-            app:chipStrokeColor="@color/glass_rim"
-            app:chipStrokeWidth="1dp"
-            android:text="@string/home_chip_to_read" />
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipAllFiles"
+                style="@style/Widget.App.Home.StatusChip"
+                android:layout_width="wrap_content"
+                android:layout_weight="0"
+                android:layout_marginStart="2dp"
+                android:layout_marginEnd="2dp"
+                android:text="@string/home_chip_all_files"
+                app:chipBackgroundColor="@color/chip_dock_bg"
+                app:chipCornerRadius="100dp"
+                app:chipIcon="@drawable/ic_folder"
+                app:chipIconVisible="true"
+                app:chipStrokeWidth="0dp" />
 
-        <com.google.android.material.chip.Chip
-            android:id="@+id/chipReading"
-            style="@style/Widget.App.Home.StatusChip"
-            app:chipBackgroundColor="@color/chip_glass_bg"
-            app:chipCornerRadius="100dp"
-            app:chipIcon="@drawable/ic_book_bookmark"
-            app:chipIconVisible="true"
-            app:chipStrokeColor="@color/glass_rim"
-            app:chipStrokeWidth="1dp"
-            android:text="@string/home_chip_reading" />
-    </LinearLayout>
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipToRead"
+                style="@style/Widget.App.Home.StatusChip"
+                android:layout_width="wrap_content"
+                android:layout_weight="0"
+                android:layout_marginStart="2dp"
+                android:layout_marginEnd="2dp"
+                android:text="@string/home_chip_to_read"
+                app:chipBackgroundColor="@color/chip_dock_bg"
+                app:chipCornerRadius="100dp"
+                app:chipIcon="@drawable/ic_bookmark_outline"
+                app:chipIconVisible="true"
+                app:chipStrokeWidth="0dp" />
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/spacing_small"
-        android:baselineAligned="false"
-        android:orientation="horizontal">
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipReading"
+                style="@style/Widget.App.Home.StatusChip"
+                android:layout_width="wrap_content"
+                android:layout_weight="0"
+                android:layout_marginStart="2dp"
+                android:layout_marginEnd="2dp"
+                android:text="@string/home_chip_reading"
+                app:chipBackgroundColor="@color/chip_dock_bg"
+                app:chipCornerRadius="100dp"
+                app:chipIcon="@drawable/ic_book_bookmark"
+                app:chipIconVisible="true"
+                app:chipStrokeWidth="0dp" />
 
-        <com.google.android.material.chip.Chip
-            android:id="@+id/chipOnHold"
-            style="@style/Widget.App.Home.StatusChip"
-            app:chipBackgroundColor="@color/chip_glass_bg"
-            app:chipCornerRadius="100dp"
-            app:chipIcon="@drawable/ic_status_pause"
-            app:chipIconVisible="true"
-            app:chipStrokeColor="@color/glass_rim"
-            app:chipStrokeWidth="1dp"
-            android:text="@string/home_chip_on_hold" />
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipOnHold"
+                style="@style/Widget.App.Home.StatusChip"
+                android:layout_width="wrap_content"
+                android:layout_weight="0"
+                android:layout_marginStart="2dp"
+                android:layout_marginEnd="2dp"
+                android:text="@string/home_chip_on_hold"
+                app:chipBackgroundColor="@color/chip_dock_bg"
+                app:chipCornerRadius="100dp"
+                app:chipIcon="@drawable/ic_status_pause"
+                app:chipIconVisible="true"
+                app:chipStrokeWidth="0dp" />
 
-        <com.google.android.material.chip.Chip
-            android:id="@+id/chipCompleted"
-            style="@style/Widget.App.Home.StatusChip"
-            app:chipBackgroundColor="@color/chip_glass_bg"
-            app:chipCornerRadius="100dp"
-            app:chipIcon="@drawable/ic_status_done"
-            app:chipIconVisible="true"
-            app:chipStrokeColor="@color/glass_rim"
-            app:chipStrokeWidth="1dp"
-            android:text="@string/home_chip_completed" />
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipCompleted"
+                style="@style/Widget.App.Home.StatusChip"
+                android:layout_width="wrap_content"
+                android:layout_weight="0"
+                android:layout_marginStart="2dp"
+                android:layout_marginEnd="2dp"
+                android:text="@string/home_chip_completed"
+                app:chipBackgroundColor="@color/chip_dock_bg"
+                app:chipCornerRadius="100dp"
+                app:chipIcon="@drawable/ic_status_done"
+                app:chipIconVisible="true"
+                app:chipStrokeWidth="0dp" />
 
-        <com.google.android.material.chip.Chip
-            android:id="@+id/chipAbandoned"
-            style="@style/Widget.App.Home.StatusChip"
-            app:chipBackgroundColor="@color/chip_glass_bg"
-            app:chipCornerRadius="100dp"
-            app:chipIcon="@drawable/ic_status_abandoned"
-            app:chipIconVisible="true"
-            app:chipStrokeColor="@color/glass_rim"
-            app:chipStrokeWidth="1dp"
-            android:text="@string/home_chip_abandoned" />
-    </LinearLayout>
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipAbandoned"
+                style="@style/Widget.App.Home.StatusChip"
+                android:layout_width="wrap_content"
+                android:layout_weight="0"
+                android:layout_marginStart="2dp"
+                android:layout_marginEnd="2dp"
+                android:text="@string/home_chip_abandoned"
+                app:chipBackgroundColor="@color/chip_dock_bg"
+                app:chipCornerRadius="100dp"
+                app:chipIcon="@drawable/ic_status_abandoned"
+                app:chipIconVisible="true"
+                app:chipStrokeWidth="0dp" />
+
+        </LinearLayout>
+    </HorizontalScrollView>
 </LinearLayout>
