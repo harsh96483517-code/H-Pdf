@@ -7,6 +7,7 @@
         </shape>
     </item>
     <item
+        android:id="@+id/top_bar_pill"
         android:left="@dimen/top_bar_reader_pill_inset_horizontal"
         android:top="@dimen/top_bar_pill_inset_top"
         android:right="@dimen/top_bar_reader_pill_inset_horizontal"

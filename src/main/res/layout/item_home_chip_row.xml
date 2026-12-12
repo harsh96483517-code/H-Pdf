@@ -6,14 +6,21 @@
     style="@style/Widget.App.Home.ChipRow"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:clipChildren="false"
+    android:clipToPadding="false"
     android:orientation="vertical">
 
-    <!-- One pill dock: all status filters in a single glass row. -->
+    <!-- One capsule dock: all status filters in a single Liquid Glass row.
+         The glass background is set in LibraryChipRow so it follows the Liquid Glass settings. -->
     <HorizontalScrollView
+        android:id="@+id/chipDock"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
         android:background="@drawable/bg_glass_pill"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:elevation="4dp"
         android:fillViewport="true"
         android:overScrollMode="never"
         android:scrollbars="none">
@@ -25,127 +32,97 @@
             android:gravity="center"
             android:minWidth="0dp"
             android:orientation="horizontal"
-            android:padding="6dp">
+            android:padding="@dimen/home_chip_dock_padding">
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipAllFiles"
                 style="@style/Widget.App.Home.StatusChip"
                 android:layout_width="wrap_content"
                 android:layout_weight="0"
-                android:layout_marginStart="3dp"
-                android:layout_marginEnd="3dp"
+                android:layout_marginStart="@dimen/home_chip_dock_gap"
+                android:layout_marginEnd="@dimen/home_chip_dock_gap"
                 android:text="@string/home_chip_all_files"
                 app:chipBackgroundColor="@color/chip_dock_bg"
                 app:chipCornerRadius="100dp"
                 app:chipIcon="@drawable/ic_folder"
                 app:chipIconVisible="true"
-                app:chipStrokeWidth="0dp"
-                app:chipIconSize="26dp"
-                app:chipMinHeight="54dp"
-                app:chipStartPadding="15dp"
-                app:chipEndPadding="15dp"
-                app:iconEndPadding="0dp"
-                app:iconStartPadding="0dp" />
+                app:chipIconTint="@color/chip_dock_icon"
+                app:chipStrokeWidth="0dp" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipToRead"
                 style="@style/Widget.App.Home.StatusChip"
                 android:layout_width="wrap_content"
                 android:layout_weight="0"
-                android:layout_marginStart="3dp"
-                android:layout_marginEnd="3dp"
+                android:layout_marginStart="@dimen/home_chip_dock_gap"
+                android:layout_marginEnd="@dimen/home_chip_dock_gap"
                 android:text="@string/home_chip_to_read"
                 app:chipBackgroundColor="@color/chip_dock_bg"
                 app:chipCornerRadius="100dp"
                 app:chipIcon="@drawable/ic_bookmark_outline"
                 app:chipIconVisible="true"
-                app:chipStrokeWidth="0dp"
-                app:chipIconSize="26dp"
-                app:chipMinHeight="54dp"
-                app:chipStartPadding="15dp"
-                app:chipEndPadding="15dp"
-                app:iconEndPadding="0dp"
-                app:iconStartPadding="0dp" />
+                app:chipIconTint="@color/chip_dock_icon"
+                app:chipStrokeWidth="0dp" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipReading"
                 style="@style/Widget.App.Home.StatusChip"
                 android:layout_width="wrap_content"
                 android:layout_weight="0"
-                android:layout_marginStart="3dp"
-                android:layout_marginEnd="3dp"
+                android:layout_marginStart="@dimen/home_chip_dock_gap"
+                android:layout_marginEnd="@dimen/home_chip_dock_gap"
                 android:text="@string/home_chip_reading"
                 app:chipBackgroundColor="@color/chip_dock_bg"
                 app:chipCornerRadius="100dp"
                 app:chipIcon="@drawable/ic_book_bookmark"
                 app:chipIconVisible="true"
-                app:chipStrokeWidth="0dp"
-                app:chipIconSize="26dp"
-                app:chipMinHeight="54dp"
-                app:chipStartPadding="15dp"
-                app:chipEndPadding="15dp"
-                app:iconEndPadding="0dp"
-                app:iconStartPadding="0dp" />
+                app:chipIconTint="@color/chip_dock_icon"
+                app:chipStrokeWidth="0dp" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipOnHold"
                 style="@style/Widget.App.Home.StatusChip"
                 android:layout_width="wrap_content"
                 android:layout_weight="0"
-                android:layout_marginStart="3dp"
-                android:layout_marginEnd="3dp"
+                android:layout_marginStart="@dimen/home_chip_dock_gap"
+                android:layout_marginEnd="@dimen/home_chip_dock_gap"
                 android:text="@string/home_chip_on_hold"
                 app:chipBackgroundColor="@color/chip_dock_bg"
                 app:chipCornerRadius="100dp"
                 app:chipIcon="@drawable/ic_status_pause"
                 app:chipIconVisible="true"
-                app:chipStrokeWidth="0dp"
-                app:chipIconSize="26dp"
-                app:chipMinHeight="54dp"
-                app:chipStartPadding="15dp"
-                app:chipEndPadding="15dp"
-                app:iconEndPadding="0dp"
-                app:iconStartPadding="0dp" />
+                app:chipIconTint="@color/chip_dock_icon"
+                app:chipStrokeWidth="0dp" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipCompleted"
                 style="@style/Widget.App.Home.StatusChip"
                 android:layout_width="wrap_content"
                 android:layout_weight="0"
-                android:layout_marginStart="3dp"
-                android:layout_marginEnd="3dp"
+                android:layout_marginStart="@dimen/home_chip_dock_gap"
+                android:layout_marginEnd="@dimen/home_chip_dock_gap"
                 android:text="@string/home_chip_completed"
                 app:chipBackgroundColor="@color/chip_dock_bg"
                 app:chipCornerRadius="100dp"
                 app:chipIcon="@drawable/ic_status_done"
                 app:chipIconVisible="true"
-                app:chipStrokeWidth="0dp"
-                app:chipIconSize="26dp"
-                app:chipMinHeight="54dp"
-                app:chipStartPadding="15dp"
-                app:chipEndPadding="15dp"
-                app:iconEndPadding="0dp"
-                app:iconStartPadding="0dp" />
+                app:chipIconTint="@color/chip_dock_icon"
+                app:chipStrokeWidth="0dp" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipAbandoned"
                 style="@style/Widget.App.Home.StatusChip"
                 android:layout_width="wrap_content"
                 android:layout_weight="0"
-                android:layout_marginStart="3dp"
-                android:layout_marginEnd="3dp"
+                android:layout_marginStart="@dimen/home_chip_dock_gap"
+                android:layout_marginEnd="@dimen/home_chip_dock_gap"
                 android:text="@string/home_chip_abandoned"
                 app:chipBackgroundColor="@color/chip_dock_bg"
                 app:chipCornerRadius="100dp"
                 app:chipIcon="@drawable/ic_status_abandoned"
                 app:chipIconVisible="true"
-                app:chipStrokeWidth="0dp"
-                app:chipIconSize="26dp"
-                app:chipMinHeight="54dp"
-                app:chipStartPadding="15dp"
-                app:chipEndPadding="15dp"
-                app:iconEndPadding="0dp"
-                app:iconStartPadding="0dp" />
+                app:chipIconTint="@color/chip_dock_icon"
+                app:chipStrokeWidth="0dp" />
 
         </LinearLayout>
     </HorizontalScrollView>

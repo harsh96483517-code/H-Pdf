@@ -13,19 +13,27 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="?attr/colorSurface"
+        android:elevation="0dp"
+        android:outlineProvider="none"
+        android:stateListAnimator="@null"
         app:elevation="0dp"
         app:liftOnScroll="false">
 
         <TextView
             android:id="@+id/homeAppName"
             style="@style/Widget.App.Overline"
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:paddingStart="@dimen/screen_margin"
-            android:paddingTop="@dimen/home_overline_padding_top"
-            android:paddingEnd="@dimen/screen_margin"
+            android:layout_marginStart="@dimen/screen_margin"
+            android:layout_marginTop="@dimen/home_overline_padding_top"
+            android:letterSpacing="0.14"
+            android:paddingStart="12dp"
+            android:paddingTop="4dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="4dp"
             android:text="@string/mj_app_name"
-            android:textAlignment="viewStart"
+            android:textColor="?attr/colorPrimary"
+            android:textStyle="bold"
             app:layout_scrollFlags="scroll|enterAlways|snap" />
 
         <TextView
@@ -33,11 +41,12 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:paddingHorizontal="@dimen/screen_margin"
-            android:paddingTop="@dimen/spacing_hairline"
+            android:paddingTop="@dimen/spacing_small"
             android:paddingBottom="@dimen/home_headline_padding_bottom"
             android:textAppearance="?attr/textAppearanceDisplaySmall"
             android:textAlignment="viewStart"
             android:textColor="?attr/colorOnSurface"
+            android:textStyle="bold"
             app:layout_scrollFlags="scroll|enterAlways|snap"
             tools:text="Library" />
 
@@ -68,47 +77,6 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:background="?attr/colorSurface" />
-
-    <com.google.android.material.search.SearchView
-        android:id="@+id/searchView"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:hint="@string/home_search_hint"
-        app:backgroundTint="@color/glass_search_fill"
-        app:dividerVisible="false">
-
-        <FrameLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent">
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/searchResultsRecyclerView"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:clipToPadding="false"
-                android:paddingHorizontal="@dimen/screen_margin_card_list"
-                android:paddingTop="@dimen/spacing_small"
-                android:paddingBottom="@dimen/section_gap" />
-
-            <LinearLayout
-                android:id="@+id/searchEmptyState"
-                style="@style/Widget.App.EmptyState"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:visibility="gone">
-
-                <ImageView
-                    style="@style/Widget.App.EmptyState.Medallion"
-                    android:src="@drawable/search_icon" />
-
-                <TextView
-                    style="@style/Widget.App.EmptyState.Title"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/search_no_results" />
-            </LinearLayout>
-        </FrameLayout>
-    </com.google.android.material.search.SearchView>
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/openPdfFab"

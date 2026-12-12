@@ -13,6 +13,8 @@
     <item name="top_bar_title_fit" type="id" />
     <item name="userBookmarkRename" type="id" />
     <item name="userBookmarkDelete" type="id" />
-    <!-- The home screen no longer has a search bar view; the id stays so older test code still compiles. -->
+    <item name="glass_original_background" type="id" />
+    <!-- Kept only so the old instrumented tests (src/androidTest) still compile; the search bar/view were replaced by the glass search popup. -->
     <item name="searchBar" type="id" />
+    <item name="searchView" type="id" />
 </resources>
