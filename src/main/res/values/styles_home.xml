@@ -47,9 +47,9 @@
         <item name="android:textAlignment">center</item>
         <item name="checkedIconVisible">false</item>
         <item name="chipMinHeight">@dimen/home_chip_min_height</item>
-        <item name="chipStartPadding">12dp</item>
-        <item name="chipEndPadding">12dp</item>
-        <item name="chipIconSize">24dp</item>
+        <item name="chipStartPadding">8dp</item>
+        <item name="chipEndPadding">8dp</item>
+        <item name="chipIconSize">30dp</item>
         <item name="iconStartPadding">0dp</item>
         <item name="iconEndPadding">0dp</item>
         <item name="textStartPadding">0dp</item>

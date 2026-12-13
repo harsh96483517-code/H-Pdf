@@ -8,10 +8,10 @@
     <dimen name="home_glass_bar_height">164dp</dimen>
     <dimen name="home_page_bottom_inset">168dp</dimen>
 
-    <dimen name="home_chip_min_height">48dp</dimen>
-    <dimen name="home_chip_min_height_wide">52dp</dimen>
+    <dimen name="home_chip_min_height">60dp</dimen>
+    <dimen name="home_chip_min_height_wide">64dp</dimen>
     <dimen name="home_chip_gap_wide">3dp</dimen>
-    <dimen name="home_chip_dock_padding">5dp</dimen>
+    <dimen name="home_chip_dock_padding">6dp</dimen>
     <dimen name="home_chip_dock_gap">3dp</dimen>
 
     <dimen name="glass_popup_margin">16dp</dimen>
