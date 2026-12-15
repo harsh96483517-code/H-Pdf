@@ -39,8 +39,6 @@ internal class HomeRendering(
     private val recentTab: RecentTabController,
     private val libraryTab: LibraryTabController,
     private val foldersTab: FoldersTabController,
-    private val searchResultsAdapter: LibraryAdapter,
-    private val searchPopup: GlassSearchPopup,
     initialAccess: Boolean,
 ) {
     private var allItems: List<HomeItem> = emptyList()
@@ -161,7 +159,6 @@ internal class HomeRendering(
         libraryTab.applyTitleStyle()
         recentTab.applyTitleStyle()
         foldersTab.applyTitleStyle()
-        searchResultsAdapter.applyTitleStyle()
         invalidateAvailability()
         if (!accessChanged && !accessRefreshWasScheduled) {
             libraryScanner.refresh()
@@ -284,7 +281,6 @@ internal class HomeRendering(
         libraryTab.render(visibleItems, displayIndex)
         if (!isStorageAccessCurrent(access)) return false
         foldersTab.render(visibleItems, displayIndex)
-        if (searchPopup.isShowing) submitSearchResults(visibleItems, displayIndex)
         if (!isStorageAccessCurrent(access)) return false
         lastPresentedScanIndex = displayIndex
         allItems = visibleItems
@@ -328,28 +324,13 @@ internal class HomeRendering(
         recentTab.onCoversChanged()
         libraryTab.onCoversChanged()
         foldersTab.onCoversChanged()
-        searchResultsAdapter.notifyDataSetChanged()
         coversNeedRebind = false
     }
 
-    fun submitSearchResults() {
-        refresh()
-    }
-
-    private suspend fun submitSearchResults(items: List<HomeItem>, scanIndex: LibraryIndex) {
-        val query = searchPopup.editText.text?.toString().orEmpty()
-        val sort = libraryController.librarySort()
-        val shown = searchResultsAdapter.currentList
-        val (results, change) = withContext(Dispatchers.Default) {
-            val results = libraryController.searchAll(items, libraryScanner.libraryEntries(scanIndex), query, sort)
-            results to ListChange.between(shown, results)
-        }
-        val typed = { searchPopup.editText.text?.toString().orEmpty() }
-        if (query != typed()) return
-        searchResultsAdapter.submitChangeInPlace(results, change, isCurrent = { query == typed() })
-        if (query == typed()) {
-            searchPopup.emptyState.isVisible = query.isNotBlank() && results.isEmpty()
-        }
+    /** Every PDF the new search can look at: saved records plus files found by the scan. */
+    suspend fun searchableItems(): List<HomeItem> = withContext(Dispatchers.Default) {
+        val entries = libraryScanner.libraryEntries(lastPresentedScanIndex)
+        libraryController.reconcileWithScan(allItems, entries)
     }
 
     fun showStats() {
@@ -370,7 +351,7 @@ internal class HomeRendering(
         HomeDebugState.republish(
             binding.root,
             currentTab(),
-            searchPopup.isShowing,
+            false,
             lastPresentedScanIndex,
         )
     }
@@ -382,7 +363,7 @@ internal class HomeRendering(
         HomeDebugState.publish(
             root = binding.root,
             tab = currentTab(),
-            searching = searchPopup.isShowing,
+            searching = false,
             index = commit.scanIndex,
             accessRevision = commit.access.revision,
             storageAccess = commit.access.hasAccess,

@@ -5,9 +5,18 @@ package com.gitlab.mudlej.MjPdfReader.ui.home
 
 import androidx.annotation.DrawableRes
 import androidx.appcompat.content.res.AppCompatResources
-import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.Spring
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.slideInVertically
+import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.width
@@ -19,8 +28,6 @@ import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
@@ -56,8 +63,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.compositeOver
-import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.nativeCanvas
@@ -70,9 +75,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.viewpager2.widget.ViewPager2
-import com.gitlab.mudlej.MjPdfReader.core.ui.GlassMotion
-import com.gitlab.mudlej.MjPdfReader.core.ui.GlassPrefs
-import com.gitlab.mudlej.MjPdfReader.core.ui.GlassStyle
 import com.google.android.material.color.MaterialColors
 import com.kyant.backdrop.backdrops.layerBackdrop
 import com.kyant.backdrop.backdrops.rememberLayerBackdrop
@@ -90,12 +92,14 @@ import com.kyant.backdrop.effects.vibrancy
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun HomeGlassBar(
-    state: GlassBarState,
     pager: ViewPager2,
     titles: List<String>,
     @DrawableRes icons: List<Int>,
     fabDescription: String,
     actions: List<GlassAction>,
+    selection: SelectionUi?,
+    onSelectionAction: (Int) -> Unit,
+    onSelectionClose: () -> Unit,
     onOpenPdfIncognito: () -> Unit,
     onSearch: () -> Unit,
     onMenuToggle: (Boolean) -> Unit,
@@ -105,22 +109,6 @@ fun HomeGlassBar(
     val onSurface = Color(MaterialColors.getColor(hostView, com.google.android.material.R.attr.colorOnSurface, android.graphics.Color.BLACK))
     val primary = Color(MaterialColors.getColor(hostView, androidx.appcompat.R.attr.colorPrimary, android.graphics.Color.DKGRAY))
     val onPrimary = Color(MaterialColors.getColor(hostView, com.google.android.material.R.attr.colorOnPrimary, android.graphics.Color.WHITE))
-
-    // Liquid Glass settings (Settings > Liquid Glass). They are re-read whenever one of them changes.
-    val context = LocalContext.current
-    var glass by remember { mutableStateOf(GlassPrefs.get(context)) }
-    DisposableEffect(Unit) {
-        val listener: () -> Unit = { glass = GlassPrefs.get(context) }
-        GlassPrefs.addListener(listener)
-        onDispose { GlassPrefs.removeListener(listener) }
-    }
-    val fill = remember(glass) { GlassStyle.fillAlphaFraction(context) }
-    val blurScale = if (glass.enabled) glass.blur / 60f else 0f
-    val rim = remember(glass) { GlassStyle.rimAlpha(context) / 255f }
-    val rimColor = onSurface.copy(alpha = 0.16f * rim * 2f).compositeOver(Color.White.copy(alpha = 0.35f * rim))
-    val animationsOn = remember(glass) { GlassMotion.enabled(context) }
-    val speed = glass.speedPercent / 100f
-    val ms: (Int) -> Int = { base -> if (animationsOn) (base / speed).toInt().coerceAtLeast(40) else 0 }
 
     var selected by remember { mutableIntStateOf(pager.currentItem) }
     var frame by remember { mutableLongStateOf(0L) }
@@ -170,27 +158,33 @@ fun HomeGlassBar(
                 }
         )
 
-        val menuOpen = state.menuOpen
-        val menuProgress by animateFloatAsState(
-            targetValue = if (menuOpen) 1f else 0f,
-            animationSpec = tween(durationMillis = ms(if (menuOpen) 260 else 170), easing = FastOutSlowInEasing),
-            label = "plusMenu",
-        )
-        // The layer stays until the closing animation has finished, so the exit is never cut off.
-        val menuVisible = menuOpen || menuProgress > 0.01f
+        var menuOpen by remember { mutableStateOf(false) }
 
-        // The bar view grows to the whole screen while the menu is on screen, so nothing is cut off.
-        LaunchedEffect(menuVisible) { onMenuToggle(menuVisible) }
+        LaunchedEffect(selection != null) { if (selection != null) menuOpen = false }
 
-        if (menuVisible) {
+        // The bar view grows to the whole screen while the menu is open, so nothing is cut off.
+        LaunchedEffect(menuOpen) {
+            if (menuOpen) {
+                onMenuToggle(true)
+            } else {
+                kotlinx.coroutines.delay(320) // let the closing animation finish first
+                onMenuToggle(false)
+            }
+        }
+
+        AnimatedVisibility(
+            visible = menuOpen,
+            enter = fadeIn(tween(220)),
+            exit = fadeOut(tween(180)),
+        ) {
             Box(
                 Modifier
                     .fillMaxSize()
-                    .background(Color.Black.copy(alpha = 0.28f * menuProgress))
+                    .background(Color.Black.copy(alpha = 0.30f))
                     .clickable(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = null,
-                    ) { state.menuOpen = false }
+                    ) { menuOpen = false }
             )
         }
 
@@ -202,39 +196,58 @@ fun HomeGlassBar(
             horizontalAlignment = Alignment.End,
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            // Glass menu that grows out of the + button: open, images to PDF and all PDF tools.
-            if (menuVisible) {
+            if (selection == null) {
+            // Glass menu that grows out of the + button, items drop in one after another.
+            AnimatedVisibility(
+                visible = menuOpen,
+                enter = fadeIn(tween(140)) +
+                    scaleIn(
+                        animationSpec = spring(dampingRatio = 0.62f, stiffness = Spring.StiffnessMediumLow),
+                        initialScale = 0.25f,
+                        transformOrigin = TransformOrigin(1f, 1f),
+                    ) +
+                    expandVertically(
+                        animationSpec = spring(dampingRatio = 0.8f, stiffness = Spring.StiffnessMediumLow),
+                        expandFrom = Alignment.Bottom,
+                    ),
+                exit = fadeOut(tween(120)) +
+                    scaleOut(
+                        animationSpec = tween(180),
+                        targetScale = 0.4f,
+                        transformOrigin = TransformOrigin(1f, 1f),
+                    ) +
+                    shrinkVertically(tween(180), shrinkTowards = Alignment.Bottom),
+            ) {
                 Column(
                     Modifier
-                        .graphicsLayer {
-                            alpha = menuProgress
-                            val grow = 0.88f + 0.12f * menuProgress
-                            scaleX = grow
-                            scaleY = grow
-                            translationY = (1f - menuProgress) * 18.dp.toPx()
-                            transformOrigin = TransformOrigin(1f, 1f)
-                        }
                         .drawBackdrop(
                             backdrop = backdrop,
                             shape = { RoundedCornerShape(28.dp) },
                             effects = {
-                                if (glass.enabled) {
-                                    vibrancy()
-                                    if (blurScale > 0.01f) blur(8f.dp.toPx() * blurScale)
-                                    lens(12f.dp.toPx(), 24f.dp.toPx())
-                                }
+                                vibrancy()
+                                blur(8f.dp.toPx())
+                                lens(12f.dp.toPx(), 24f.dp.toPx())
                             },
-                            onDrawSurface = { drawRect(surface.copy(alpha = (fill + 0.1f).coerceAtMost(1f))) },
+                            onDrawSurface = { drawRect(surface.copy(alpha = 0.8f)) },
                         )
-                        .border(1.dp, rimColor, RoundedCornerShape(28.dp))
                         .heightIn(max = 470.dp)
                         .verticalScroll(rememberScrollState())
                         .padding(vertical = 8.dp)
                 ) {
                     actions.forEachIndexed { index, action ->
-                        GlassMenuItem(index, menuOpen, action.label, action.icon, onSurface, ms) {
-                            state.menuOpen = false
-                            action.onClick()
+                        val shown = remember { MutableTransitionState(false).apply { targetState = true } }
+                        AnimatedVisibility(
+                            visibleState = shown,
+                            enter = fadeIn(tween(200, delayMillis = 60 + index * 32)) +
+                                slideInVertically(
+                                    animationSpec = tween(260, delayMillis = 60 + index * 32),
+                                    initialOffsetY = { it / 2 },
+                                ),
+                        ) {
+                            GlassMenuItem(action.label, action.icon, onSurface) {
+                                menuOpen = false
+                                action.onClick()
+                            }
                         }
                     }
                 }
@@ -242,38 +255,41 @@ fun HomeGlassBar(
 
             // + button, tinted glass.
             val plusTurn by animateFloatAsState(
-                targetValue = if (menuOpen) 45f else 0f,
-                animationSpec = tween(durationMillis = ms(260), easing = FastOutSlowInEasing),
+                targetValue = if (menuOpen) 135f else 0f,
+                animationSpec = spring(dampingRatio = 0.5f, stiffness = Spring.StiffnessMedium),
                 label = "plusTurn",
             )
-            val plusInteraction = remember { MutableInteractionSource() }
-            val plusPressed by plusInteraction.collectIsPressedAsState()
-            val plusScale by animateFloatAsState(if (plusPressed) 0.86f else 1f, tween(ms(120)), label = "plusPress")
+            val plusScale by animateFloatAsState(
+                targetValue = if (menuOpen) 0.92f else 1f,
+                animationSpec = spring(dampingRatio = 0.4f, stiffness = Spring.StiffnessMedium),
+                label = "plusScale",
+            )
             Box(
                 Modifier
                     .drawBackdrop(
                         backdrop = backdrop,
                         shape = { CircleShape },
                         effects = {
-                            if (glass.enabled) {
-                                vibrancy()
-                                if (blurScale > 0.01f) blur(4f.dp.toPx() * blurScale)
-                                lens(12f.dp.toPx(), 24f.dp.toPx())
-                            }
+                            vibrancy()
+                            blur(4f.dp.toPx())
+                            lens(12f.dp.toPx(), 24f.dp.toPx())
                         },
                         onDrawSurface = {
-                            if (glass.enabled) drawRect(primary, blendMode = BlendMode.Hue)
-                            drawRect(primary.copy(alpha = if (glass.enabled) 0.75f else 1f))
+                            drawRect(primary, blendMode = BlendMode.Hue)
+                            drawRect(primary.copy(alpha = 0.75f))
                         },
                     )
-                    .border(1.dp, Color.White.copy(alpha = 0.35f * rim), CircleShape)
                     .size(60.dp)
+                    .graphicsLayer {
+                        scaleX = plusScale
+                        scaleY = plusScale
+                    }
                     .combinedClickable(
-                        interactionSource = plusInteraction,
+                        interactionSource = remember { MutableInteractionSource() },
                         indication = null,
-                        onClick = { state.menuOpen = !state.menuOpen },
+                        onClick = { menuOpen = !menuOpen },
                         onLongClick = {
-                            state.menuOpen = false
+                            menuOpen = false
                             onOpenPdfIncognito()
                         },
                     ),
@@ -284,12 +300,12 @@ fun HomeGlassBar(
                     tint = onPrimary,
                     modifier = Modifier
                         .size(26.dp)
-                        .graphicsLayer {
-                            rotationZ = plusTurn
-                            scaleX = plusScale
-                            scaleY = plusScale
-                        },
+                        .graphicsLayer { rotationZ = plusTurn },
                 )
+            }
+
+            } else {
+                SelectionBar(backdrop, surface, onSurface, selection, onSelectionAction, onSelectionClose)
             }
 
             Row(
@@ -306,15 +322,12 @@ fun HomeGlassBar(
                         backdrop = backdrop,
                         shape = { CircleShape },
                         effects = {
-                            if (glass.enabled) {
-                                vibrancy()
-                                if (blurScale > 0.01f) blur(8f.dp.toPx() * blurScale)
-                                lens(16f.dp.toPx(), 32f.dp.toPx())
-                            }
+                            vibrancy()
+                            blur(8f.dp.toPx())
+                            lens(16f.dp.toPx(), 32f.dp.toPx())
                         },
-                        onDrawSurface = { drawRect(surface.copy(alpha = fill)) },
+                        onDrawSurface = { drawRect(surface.copy(alpha = 0.6f)) },
                     )
-                    .border(1.dp, rimColor, CircleShape)
             ) {
                 BoxWithConstraints(Modifier.fillMaxSize().padding(5.dp)) {
                     val count = titles.size.coerceAtLeast(1)
@@ -326,11 +339,7 @@ fun HomeGlassBar(
                     var dragOffsetPx by remember { mutableStateOf<Float?>(null) }
                     val settledX by animateDpAsState(
                         targetValue = itemWidth * selected,
-                        animationSpec = if (animationsOn) {
-                            spring(dampingRatio = 0.7f, stiffness = Spring.StiffnessMediumLow * speed)
-                        } else {
-                            tween(durationMillis = 0)
-                        },
+                        animationSpec = spring(dampingRatio = 0.7f, stiffness = Spring.StiffnessMediumLow),
                         label = "glassTabIndicator",
                     )
                     val indicatorX = dragOffsetPx?.let { with(density) { it.toDp() } } ?: settledX
@@ -345,10 +354,8 @@ fun HomeGlassBar(
                                 backdrop = backdrop,
                                 shape = { CircleShape },
                                 effects = {
-                                    if (glass.enabled) {
-                                        vibrancy()
-                                        lens(6f.dp.toPx(), 12f.dp.toPx())
-                                    }
+                                    vibrancy()
+                                    lens(6f.dp.toPx(), 12f.dp.toPx())
                                 },
                                 onDrawSurface = { drawRect(onSurface.copy(alpha = 0.14f)) },
                             )
@@ -410,10 +417,7 @@ fun HomeGlassBar(
                 }
             }
 
-            // Search: a separate round glass button next to the dock. Opens the glass search popup.
-            val searchInteraction = remember { MutableInteractionSource() }
-            val searchPressed by searchInteraction.collectIsPressedAsState()
-            val searchScale by animateFloatAsState(if (searchPressed) 0.86f else 1f, tween(ms(120)), label = "searchPress")
+            // Search: a separate round glass button next to the dock.
             Box(
                 Modifier
                     .size(68.dp)
@@ -421,17 +425,14 @@ fun HomeGlassBar(
                         backdrop = backdrop,
                         shape = { CircleShape },
                         effects = {
-                            if (glass.enabled) {
-                                vibrancy()
-                                if (blurScale > 0.01f) blur(8f.dp.toPx() * blurScale)
-                                lens(16f.dp.toPx(), 32f.dp.toPx())
-                            }
+                            vibrancy()
+                            blur(8f.dp.toPx())
+                            lens(16f.dp.toPx(), 32f.dp.toPx())
                         },
-                        onDrawSurface = { drawRect(surface.copy(alpha = fill)) },
+                        onDrawSurface = { drawRect(surface.copy(alpha = 0.6f)) },
                     )
-                    .border(1.dp, rimColor, CircleShape)
                     .combinedClickable(
-                        interactionSource = searchInteraction,
+                        interactionSource = remember { MutableInteractionSource() },
                         indication = null,
                         onClick = onSearch,
                     ),
@@ -440,12 +441,7 @@ fun HomeGlassBar(
                 DrawableIcon(
                     res = com.gitlab.mudlej.MjPdfReader.R.drawable.ic_search,
                     tint = onSurface,
-                    modifier = Modifier
-                        .size(26.dp)
-                        .graphicsLayer {
-                            scaleX = searchScale
-                            scaleY = searchScale
-                        },
+                    modifier = Modifier.size(26.dp),
                 )
             }
             }
@@ -455,56 +451,94 @@ fun HomeGlassBar(
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun GlassMenuItem(
-    index: Int,
-    open: Boolean,
-    label: String,
-    @DrawableRes icon: Int,
-    color: Color,
-    ms: (Int) -> Int,
-    onClick: () -> Unit,
-) {
-    // Items appear one after another when the menu opens and leave together when it closes.
-    val appear by animateFloatAsState(
-        targetValue = if (open) 1f else 0f,
-        animationSpec = tween(
-            durationMillis = ms(220),
-            delayMillis = if (open) ms(70 + index * 32) else 0,
-            easing = FastOutSlowInEasing,
-        ),
-        label = "plusMenuItem",
-    )
-    val interaction = remember { MutableInteractionSource() }
-    val pressed by interaction.collectIsPressedAsState()
-    val pressTint by animateFloatAsState(if (pressed) 0.12f else 0f, tween(ms(90)), label = "plusMenuItemPress")
+private fun GlassMenuItem(label: String, @DrawableRes icon: Int, color: Color, onClick: () -> Unit) {
     Row(
         Modifier
-            .graphicsLayer {
-                alpha = appear
-                translationY = (1f - appear) * 10.dp.toPx()
-            }
-            .fillMaxWidth()
-            .background(color.copy(alpha = pressTint))
             .combinedClickable(
-                interactionSource = interaction,
+                interactionSource = remember { MutableInteractionSource() },
                 indication = null,
                 onClick = onClick,
             )
-            .padding(horizontal = 20.dp, vertical = 12.dp),
+            .padding(horizontal = 20.dp, vertical = 13.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(14.dp),
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        DrawableIcon(res = icon, tint = color, modifier = Modifier.size(22.dp))
+        DrawableIcon(res = icon, tint = color, modifier = Modifier.size(24.dp))
         BasicText(
             text = label,
-            style = TextStyle(color = color, fontSize = 15.sp, fontWeight = FontWeight.Medium),
+            style = TextStyle(color = color, fontSize = 19.sp, fontWeight = FontWeight.Medium),
         )
     }
 }
 
-/** Open/closed state of the + menu. Shared with the activity so Back can close the menu. */
-class GlassBarState {
-    var menuOpen by mutableStateOf(false)
+/** The actions of a multi-selection (set status, hide, delete...) in one glass bar above the dock. */
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun SelectionBar(
+    backdrop: com.kyant.backdrop.Backdrop,
+    surface: Color,
+    onSurface: Color,
+    selection: SelectionUi,
+    onAction: (Int) -> Unit,
+    onClose: () -> Unit,
+) {
+    val context = LocalContext.current
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .height(60.dp)
+            .drawBackdrop(
+                backdrop = backdrop,
+                shape = { RoundedCornerShape(30.dp) },
+                effects = {
+                    vibrancy()
+                    blur(8f.dp.toPx())
+                    lens(12f.dp.toPx(), 24f.dp.toPx())
+                },
+                onDrawSurface = { drawRect(surface.copy(alpha = 0.72f)) },
+            )
+            .padding(horizontal = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(
+            Modifier
+                .size(48.dp)
+                .combinedClickable(
+                    interactionSource = remember { MutableInteractionSource() },
+                    indication = null,
+                    onClick = onClose,
+                ),
+            contentAlignment = Alignment.Center,
+        ) {
+            DrawableIcon(com.gitlab.mudlej.MjPdfReader.R.drawable.ic_close, onSurface, Modifier.size(24.dp))
+        }
+        BasicText(
+            text = context.getString(com.gitlab.mudlej.MjPdfReader.R.string.home_selected_count, selection.count),
+            modifier = Modifier.weight(1f).padding(start = 4.dp),
+            maxLines = 1,
+            style = TextStyle(color = onSurface, fontSize = 17.sp, fontWeight = FontWeight.Medium),
+        )
+        selection.actions.forEach { action ->
+            val icon = remember(action.icon) { action.icon?.constantState?.newDrawable()?.mutate() ?: action.icon }
+            Box(
+                Modifier
+                    .size(48.dp)
+                    .combinedClickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null,
+                        onClick = { onAction(action.id) },
+                    ),
+                contentAlignment = Alignment.Center,
+            ) {
+                Canvas(Modifier.size(24.dp)) {
+                    val d = icon ?: return@Canvas
+                    d.setTint(onSurface.toArgb())
+                    d.setBounds(0, 0, size.width.toInt(), size.height.toInt())
+                    drawIntoCanvas { d.draw(it.nativeCanvas) }
+                }
+            }
+        }
+    }
 }
 
 /** One entry of the + menu. */
@@ -512,7 +546,7 @@ class GlassAction(val label: String, @DrawableRes val icon: Int, val onClick: ()
 
 /** Draws a regular Android drawable (vector or bitmap) tinted with [tint]. */
 @Composable
-private fun DrawableIcon(@DrawableRes res: Int, tint: Color, modifier: Modifier) {
+internal fun DrawableIcon(@DrawableRes res: Int, tint: Color, modifier: Modifier) {
     val context = LocalContext.current
     val drawable = remember(res, context) { AppCompatResources.getDrawable(context, res)?.mutate() }
     Canvas(modifier) {

@@ -42,9 +42,6 @@ import com.gitlab.mudlej.MjPdfReader.ui.homescreen.HomeScreenPin
 import com.gitlab.mudlej.MjPdfReader.ui.homescreen.HomeScreenPinner
 import com.gitlab.mudlej.MjPdfReader.core.debug.DebugRootDescription
 import com.gitlab.mudlej.MjPdfReader.core.ui.AppSnackbar
-import com.gitlab.mudlej.MjPdfReader.core.ui.GlassMotion
-import com.gitlab.mudlej.MjPdfReader.core.ui.GlassStyle
-import com.gitlab.mudlej.MjPdfReader.core.ui.ImmersiveBars
 import com.gitlab.mudlej.MjPdfReader.core.ui.WindowChrome
 import com.gitlab.mudlej.MjPdfReader.data.AppDatabase
 import com.gitlab.mudlej.MjPdfReader.ui.about.WhatsNewActivity
@@ -60,6 +57,7 @@ import com.gitlab.mudlej.MjPdfReader.ui.home.scan.ScanPhase
 import com.gitlab.mudlej.MjPdfReader.ui.home.scan.ScanRefreshReason
 import com.google.android.material.color.MaterialColors
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.search.SearchView
 import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.tabs.TabLayoutMediator
 import java.io.File
@@ -89,10 +87,7 @@ class HomeActivity : AppCompatActivity(), HomeItemFunctions {
     private lateinit var menuDialog: HomeMenuDialog
     private lateinit var scanSetupDialog: ScanSetupDialog
     private lateinit var recordOptionsDialog: RecordOptionsDialog
-    private lateinit var searchResultsAdapter: LibraryAdapter
-    private lateinit var searchPopup: GlassSearchPopup
-    private val glassBarState = GlassBarState()
-    private var lastReaderLaunchAt = 0L
+    private val selectionUi = androidx.compose.runtime.mutableStateOf<SelectionUi?>(null)
     private lateinit var recentTab: RecentTabController
     private lateinit var libraryTab: LibraryTabController
     private lateinit var foldersTab: FoldersTabController
@@ -110,7 +105,6 @@ class HomeActivity : AppCompatActivity(), HomeItemFunctions {
     private val homeBackCallback = object : OnBackPressedCallback(false) {
         override fun handleOnBackPressed() {
             when {
-                glassBarState.menuOpen -> glassBarState.menuOpen = false
                 selectionController.wantsBackButton -> selectionController.finish()
                 foldersCanGoBack() -> foldersTab.goBack()
             }
@@ -178,13 +172,13 @@ class HomeActivity : AppCompatActivity(), HomeItemFunctions {
         }
         binding = ActivityHomeBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        hideStatusBar()
+        styleHarshTitle()
         DebugRootDescription.attachLayoutDirection(binding.root)
         setupWindowChrome()
-        applyGlassStyle()
         val initialAccess = createCoreServices()
         createControllers()
         setupPager()
-        setupSearch()
         rendering = HomeRendering(
             activity = this,
             binding = binding,
@@ -196,8 +190,6 @@ class HomeActivity : AppCompatActivity(), HomeItemFunctions {
             recentTab = recentTab,
             libraryTab = libraryTab,
             foldersTab = foldersTab,
-            searchResultsAdapter = searchResultsAdapter,
-            searchPopup = searchPopup,
             initialAccess = initialAccess,
         )
         setupMenuAndNavigation()
@@ -261,31 +253,16 @@ class HomeActivity : AppCompatActivity(), HomeItemFunctions {
 
     private fun setupWindowChrome() {
         WindowChrome.matchSystemBarIcons(this, window)
-        ImmersiveBars.apply(this, window)
-        val menuButtonMargin = (12 * resources.displayMetrics.density).toInt()
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { view, insets ->
             val bars = insets.getInsets(
                 WindowInsetsCompat.Type.navigationBars() or WindowInsetsCompat.Type.displayCutout()
             )
             view.updatePadding(left = bars.left, right = bars.right, bottom = bars.bottom)
-            // With the status bar hidden only the camera cut-out is left at the top, so keep both in account.
-            val topInset = insets.getInsets(
-                WindowInsetsCompat.Type.statusBars() or WindowInsetsCompat.Type.displayCutout()
-            ).top
+            val topInset = insets.getInsets(WindowInsetsCompat.Type.statusBars()).top
             binding.appBarLayout.updatePadding(top = topInset)
             binding.homeStatusBarScrim.updateLayoutParams { height = topInset }
-            binding.homeMenuButton.updateLayoutParams<android.view.ViewGroup.MarginLayoutParams> {
-                topMargin = topInset + menuButtonMargin
-            }
             insets
         }
-    }
-
-    /** Re-applies the Liquid Glass look to the parts of Home that are plain Views. */
-    private fun applyGlassStyle() {
-        GlassStyle.apply(binding.homeAppName, 100f)
-        binding.homeMenuButton.background = GlassStyle.circle(this)
-        GlassMotion.attachPress(binding.homeMenuButton, 0.9f)
     }
 
     private fun createCoreServices(): Boolean {
@@ -497,10 +474,34 @@ class HomeActivity : AppCompatActivity(), HomeItemFunctions {
         }
     }
 
+    private fun styleHarshTitle() {
+        binding.homeAppName.post {
+            val text = binding.homeAppName.text.toString()
+            val width = binding.homeAppName.paint.measureText(text)
+            binding.homeAppName.paint.shader = android.graphics.LinearGradient(
+                0f, 0f, width, 0f,
+                intArrayOf(0xFF3B82F6.toInt(), 0xFF8B5CF6.toInt(), 0xFFEC4899.toInt()),
+                null, android.graphics.Shader.TileMode.CLAMP,
+            )
+            binding.homeAppName.invalidate()
+        }
+    }
+
+    private fun hideStatusBar() {
+        val controller = androidx.core.view.WindowInsetsControllerCompat(window, window.decorView)
+        controller.systemBarsBehavior =
+            androidx.core.view.WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+        controller.hide(androidx.core.view.WindowInsetsCompat.Type.statusBars())
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) hideStatusBar()
+    }
+
     private fun setupOpenFab() {
         binding.homeGlassBar.setContent {
             HomeGlassBar(
-                state = glassBarState,
                 pager = binding.homePager,
                 titles = listOf(
                     getString(R.string.home_tab_recent),
@@ -511,7 +512,6 @@ class HomeActivity : AppCompatActivity(), HomeItemFunctions {
                 fabDescription = getString(R.string.home_open_pdf),
                 actions = listOf(
                     GlassAction(getString(R.string.home_open_pdf), R.drawable.ic_open_pdf) { binding.openPdfFab.performClick() },
-                    GlassAction(getString(R.string.home_open_pdf_incognito), R.drawable.ic_incognito) { binding.openPdfFab.performLongClick() },
                     GlassAction(getString(R.string.images_to_pdf), R.drawable.ic_images_to_pdf) { launchImagesPicker() },
                     GlassAction("Extract pages", R.drawable.ic_tool_extract) { tools.extractPages() },
                     GlassAction("Delete pages", R.drawable.ic_tool_delete) { tools.deletePages() },
@@ -522,9 +522,11 @@ class HomeActivity : AppCompatActivity(), HomeItemFunctions {
                     GlassAction("Export pages as JPEG", R.drawable.ic_images_to_pdf) { tools.exportJpeg() },
                 ),
                 onOpenPdfIncognito = { binding.openPdfFab.performLongClick() },
-                onSearch = { showSearch() },
+                selection = selectionUi.value,
+                onSelectionAction = { selectionController.perform(it) },
+                onSelectionClose = { selectionController.finish() },
+                onSearch = { openSearch() },
                 onMenuToggle = { open ->
-                    updateBackState()
                     val params = binding.homeGlassBar.layoutParams
                     params.height = if (open) android.view.ViewGroup.LayoutParams.MATCH_PARENT
                     else resources.getDimensionPixelSize(R.dimen.home_glass_bar_height)
@@ -601,7 +603,7 @@ class HomeActivity : AppCompatActivity(), HomeItemFunctions {
     }
 
     private fun updateBackState() {
-        homeBackCallback.isEnabled = glassBarState.menuOpen || selectionController.wantsBackButton || foldersCanGoBack()
+        homeBackCallback.isEnabled = selectionController.wantsBackButton || foldersCanGoBack()
     }
 
     private fun foldersCanGoBack(): Boolean {
@@ -655,7 +657,6 @@ class HomeActivity : AppCompatActivity(), HomeItemFunctions {
 
     override fun onResume() {
         super.onResume()
-        applyGlassStyle()
         rendering.onResume()
         showBackupNoticesIfNeeded()
     }
@@ -692,33 +693,21 @@ class HomeActivity : AppCompatActivity(), HomeItemFunctions {
         snackbar.show()
     }
 
-    private fun setupSearch() {
-        searchPopup = GlassSearchPopup(this) {
-            selectionController.finish()
-            rendering.republishDebugState()
+    /** The new search: a glass panel that rises from the bottom, above the keyboard. */
+    private fun openSearch() {
+        lifecycleScope.launch {
+            val library = rendering.searchableItems()
+            fun color(attr: Int, fallback: Int) = MaterialColors.getColor(binding.root, attr, fallback)
+            HomeSearchDialog(
+                activity = this@HomeActivity,
+                library = library,
+                surface = color(com.google.android.material.R.attr.colorSurface, android.graphics.Color.WHITE),
+                onSurface = color(com.google.android.material.R.attr.colorOnSurface, android.graphics.Color.BLACK),
+                accent = color(androidx.appcompat.R.attr.colorPrimary, android.graphics.Color.DKGRAY),
+                rim = color(com.google.android.material.R.attr.colorOutlineVariant, android.graphics.Color.GRAY),
+                onOpen = { onItemClicked(it) },
+            ).show()
         }
-
-        searchResultsAdapter = LibraryAdapter(
-            coverCache = coverCache,
-            scope = lifecycleScope,
-            functions = this,
-            pref = pref,
-            selection = { selectionController.selectedKeys },
-        )
-        searchResultsAdapter.viewMode = HomeViewMode.LIST
-        searchPopup.results.layoutManager = LinearLayoutManager(this)
-        searchPopup.results.adapter = searchResultsAdapter
-
-        searchPopup.editText.doOnTextChanged { _, _, _, _ ->
-            rendering.submitSearchResults()
-        }
-    }
-
-    private fun showSearch() {
-        glassBarState.menuOpen = false
-        searchPopup.show()
-        rendering.submitSearchResults()
-        rendering.republishDebugState()
     }
 
     private fun setupPullToRefresh(swipeRefresh: SwipeRefreshLayout) {
@@ -753,10 +742,6 @@ class HomeActivity : AppCompatActivity(), HomeItemFunctions {
     }
 
     private fun openInReader(uri: Uri, hash: String? = null, incognito: Boolean = false) {
-        // A quick double tap must not stack two readers on top of each other.
-        val now = android.os.SystemClock.uptimeMillis()
-        if (now - lastReaderLaunchAt < READER_LAUNCH_GUARD_MS) return
-        lastReaderLaunchAt = now
         Intent(this, MainActivity::class.java).also { intent ->
             intent.data = uri
             intent.putExtra(EXTRA_FROM_HOME, true)
@@ -773,9 +758,6 @@ class HomeActivity : AppCompatActivity(), HomeItemFunctions {
         if (selectionController.active) {
             selectionController.toggle(item)
             return
-        }
-        if (searchPopup.isShowing) {
-            searchPopup.hide()
         }
         when (item.availability) {
             Availability.AVAILABLE -> {
@@ -796,18 +778,10 @@ class HomeActivity : AppCompatActivity(), HomeItemFunctions {
     }
 
     override fun onItemLongClicked(item: HomeItem): Boolean {
-        if (searchPopup.isShowing) {
-            // The selection toolbar would sit behind the popup, so show the item's options instead.
-            recordOptionsDialog.show(item)
-            return true
-        }
         return selectionController.begin(item)
     }
 
     private fun selectableItems(): List<HomeItem> {
-        if (searchPopup.isShowing) {
-            return searchResultsAdapter.currentList
-        }
         return when (currentTab()) {
             HomeTab.RECENT -> recentTab.currentItems()
             HomeTab.LIBRARY -> libraryTab.currentGridItems()
@@ -816,9 +790,6 @@ class HomeActivity : AppCompatActivity(), HomeItemFunctions {
     }
 
     private fun selectionContext(): SelectionContext {
-        if (searchPopup.isShowing) {
-            return SelectionContext.SEARCH
-        }
         return when (currentTab()) {
             HomeTab.RECENT -> SelectionContext.RECENT
             HomeTab.LIBRARY -> SelectionContext.LIBRARY
@@ -831,7 +802,7 @@ class HomeActivity : AppCompatActivity(), HomeItemFunctions {
         recentTab.notifySelectionChanged()
         libraryTab.notifySelectionChanged()
         foldersTab.notifySelectionChanged()
-        searchResultsAdapter.notifySelectionChanged()
+        selectionUi.value = if (selectionController.active) selectionController.ui() else null
     }
 
     override fun onItemOptionsClicked(item: HomeItem) {
@@ -913,7 +884,6 @@ class HomeActivity : AppCompatActivity(), HomeItemFunctions {
 
     companion object {
         const val EXTRA_FROM_HOME = "fromHome"
-        private const val READER_LAUNCH_GUARD_MS = 900L
         const val EXTRA_RECORD_HASH = "recordHash"
         const val EXTRA_RELOCATE_HASH = "relocateHash"
         const val EXTRA_OPEN_ONLINE_DIALOG = "openOnlineDialog"

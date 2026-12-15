@@ -13,26 +13,23 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="?attr/colorSurface"
-        android:elevation="0dp"
-        android:outlineProvider="none"
-        android:stateListAnimator="@null"
         app:elevation="0dp"
         app:liftOnScroll="false">
 
         <TextView
             android:id="@+id/homeAppName"
             style="@style/Widget.App.Overline"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/screen_margin"
-            android:layout_marginTop="@dimen/home_overline_padding_top"
-            android:letterSpacing="0.14"
-            android:paddingStart="12dp"
-            android:paddingTop="4dp"
-            android:paddingEnd="12dp"
-            android:paddingBottom="4dp"
-            android:text="@string/mj_app_name"
-            android:textColor="?attr/colorPrimary"
+            android:paddingStart="@dimen/screen_margin"
+            android:paddingTop="@dimen/home_overline_padding_top"
+            android:paddingEnd="@dimen/screen_margin"
+            android:fontFamily="serif"
+            android:letterSpacing="0.06"
+            android:text="Harsh"
+            android:textAlignment="viewStart"
+            android:textAllCaps="false"
+            android:textSize="24sp"
             android:textStyle="bold"
             app:layout_scrollFlags="scroll|enterAlways|snap" />
 
@@ -41,12 +38,11 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:paddingHorizontal="@dimen/screen_margin"
-            android:paddingTop="@dimen/spacing_small"
+            android:paddingTop="@dimen/spacing_hairline"
             android:paddingBottom="@dimen/home_headline_padding_bottom"
             android:textAppearance="?attr/textAppearanceDisplaySmall"
             android:textAlignment="viewStart"
             android:textColor="?attr/colorOnSurface"
-            android:textStyle="bold"
             app:layout_scrollFlags="scroll|enterAlways|snap"
             tools:text="Library" />
 
@@ -55,11 +51,12 @@
             android:layout_height="wrap_content"
             app:layout_scrollFlags="scroll|enterAlways|snap|snapMargins">
 
+
             <com.google.android.material.appbar.MaterialToolbar
                 android:id="@+id/selectionToolbar"
                 style="@style/Widget.App.Home.SelectionBar"
                 android:layout_width="match_parent"
-                android:layout_height="?attr/actionBarSize"
+                android:layout_height="0dp"
                 android:visibility="gone"
                 app:navigationContentDescription="@string/cancel"
                 app:navigationIcon="@drawable/ic_close" />
@@ -94,7 +91,7 @@
         android:layout_width="44dp"
         android:layout_height="44dp"
         android:layout_gravity="top|end"
-        android:layout_marginTop="12dp"
+        android:layout_marginTop="40dp"
         android:layout_marginEnd="@dimen/screen_margin"
         android:background="@drawable/bg_glass_circle"
         android:contentDescription="@string/home_menu_title"

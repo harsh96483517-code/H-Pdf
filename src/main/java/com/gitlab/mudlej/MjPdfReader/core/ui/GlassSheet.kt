@@ -2,28 +2,21 @@
 
 package com.gitlab.mudlej.MjPdfReader.core.ui
 
+import android.os.Build
 import android.view.View
+import androidx.appcompat.content.res.AppCompatResources
+import com.gitlab.mudlej.MjPdfReader.R
 import com.google.android.material.bottomsheet.BottomSheetDialog
 
-/**
- * Gives a bottom sheet a Liquid Glass surface and blurs the screen behind it (Android 12+, when the
- * device allows window blur). Surface, blur strength and the on/off switch come from Settings >
- * Liquid Glass, and the sheet fades its content in unless animations are turned off.
- */
+/** Gives a bottom sheet a translucent glass surface and blurs the screen behind it (Android 12+). */
 object GlassSheet {
     fun apply(dialog: BottomSheetDialog) {
-        val context = dialog.context
-        val sheet = dialog.findViewById<View>(com.google.android.material.R.id.design_bottom_sheet)
-        sheet?.background = GlassStyle.surface(context, 28f, 28f, 0f, 0f)
-        GlassStyle.blurWindow(dialog.window, context)
-        ImmersiveBars.apply(context, dialog.window)
-        if (sheet != null && GlassMotion.enabled(context)) {
-            sheet.alpha = 0f
-            sheet.animate()
-                .alpha(1f)
-                .setDuration(GlassMotion.duration(context, GlassMotion.POPUP_IN))
-                .setInterpolator(GlassMotion.enter)
-                .start()
+        dialog.findViewById<View>(com.google.android.material.R.id.design_bottom_sheet)?.background =
+            AppCompatResources.getDrawable(dialog.context, R.drawable.bg_glass_sheet)
+        // Lighter dim so the screen behind the sheet stays visible through the glass.
+        dialog.window?.setDimAmount(0.12f)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            dialog.window?.setBackgroundBlurRadius(100)
         }
     }
 }
